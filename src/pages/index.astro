@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { calculadoras } from '../data/calculators';
+import { categorias, paises } from '../data/countries';
+import roadmap from '../data/roadmap.json';
+
+const publicadas = new Set(calculadoras.map((c) => c.slug));
+const proximas = roadmap.filter((r) => !publicadas.has(r.slug));
+const nombrePais = (codigo: string) => paises[codigo as keyof typeof paises].nombre;
+---
+<BaseLayout
+  titulo="Calculadoras financieras y fiscales en español"
+  descripcion="Calculadoras gratuitas de sueldo neto, impuestos y ahorro para Uruguay, Argentina, México y España, con fuentes oficiales."
+>
+  <h1>Calculadoras financieras y fiscales</h1>
+  <p>Sueldos, impuestos y ahorro con fórmulas documentadas y fuentes oficiales.</p>
+
+  <div class="filtros" data-filtro="pais" role="group" aria-label="Filtrar por país">
+    <button type="button" data-valor="" aria-pressed="true">Todos</button>
+    {Object.entries(paises).map(([codigo, p]) => <button type="button" data-valor={codigo} aria-pressed="false">{p.nombre}</button>)}
+  </div>
+  <div class="filtros" data-filtro="categoria" role="group" aria-label="Filtrar por categoría">
+    <button type="button" data-valor="" aria-pressed="true">Todas las categorías</button>
+    {categorias.map((c) => <button type="button" data-valor={c} aria-pressed="false">{c}</button>)}
+  </div>
+
+  <h2>Disponibles</h2>
+  <div class="grilla">
+    {calculadoras.map((c) => (
+      <article class="tarjeta" data-item data-pais={c.pais} data-categoria={c.categoria}>
+        <p class="suave">{paises[c.pais].nombre} · {c.categoria}</p>
+        <h3><a href={`/calculadoras/${c.slug}/`}>{c.titulo}</a></h3>
+        <p>{c.descripcion}</p>
+      </article>
+    ))}
+  </div>
+  <p id="sin-resultados" class="suave" hidden>Todavía no hay calculadoras publicadas para este filtro.</p>
+
+  <h2>Próximamente</h2>
+  <ul>
+    {proximas.map((r) => <li data-proxima data-pais={r.pais}>{nombrePais(r.pais)}: {r.titulo}</li>)}
+  </ul>
+</BaseLayout>
+
+<script>
+  const estado: Record<string, string> = { pais: '', categoria: '' };
+  const coincide = (el: HTMLElement, clave: string) => !estado[clave] || el.dataset[clave] === estado[clave];
+
+  document.querySelectorAll<HTMLElement>('[data-filtro]').forEach((grupo) => {
+    grupo.addEventListener('click', (ev) => {
+      const boton = (ev.target as HTMLElement).closest('button');
+      if (!boton) return;
+      estado[grupo.dataset.filtro!] = boton.dataset.valor ?? '';
+      grupo.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
+
+      let visibles = 0;
+      document.querySelectorAll<HTMLElement>('[data-item]').forEach((el) => {
+        el.hidden = !(coincide(el, 'pais') && coincide(el, 'categoria'));
+        if (!el.hidden) visibles++;
+      });
+      document.querySelectorAll<HTMLElement>('[data-proxima]').forEach((el) => (el.hidden = !coincide(el, 'pais')));
+      document.getElementById('sin-resultados')!.hidden = visibles > 0;
+    });
+  });
+</script>

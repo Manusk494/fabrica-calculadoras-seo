@@ -1,0 +1,11 @@
+{
+  "isExampleData": true,
+  "fuente": "Datos inventados de ejemplo. Google Search Console todavía no está conectado.",
+  "periodo": null,
+  "paginas": [
+    { "slug": "uruguay-salario-liquido-irpf", "clics": 120, "impresiones": 2400, "posicion": 14.2 },
+    { "slug": "argentina-plazo-fijo-tea", "clics": 95, "impresiones": 3100, "posicion": 18.7 },
+    { "slug": "mexico-salario-neto-isr", "clics": 80, "impresiones": 2900, "posicion": 21.3 },
+    { "slug": "espana-sueldo-neto-irpf", "clics": 60, "impresiones": 2700, "posicion": 25.9 }
+  ]
+}

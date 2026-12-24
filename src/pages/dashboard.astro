@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import analytics from '../data/analytics.json';
+import { calculadoras } from '../data/calculators';
+import { paises } from '../data/countries';
+
+interface Metricas { clics: number; impresiones: number; posicion: number }
+
+const num = (n: number) => n.toLocaleString('es-ES', { maximumFractionDigits: 1 });
+const ctr = (m: Metricas) => (m.impresiones ? `${num((m.clics / m.impresiones) * 100)} %` : '—');
+const pos = (m: Metricas) => (m.impresiones ? num(m.posicion) : '—');
+
+/** Suma clics e impresiones; la posición promedio se pondera por impresiones. */
+const sumar = (lista: Metricas[]): Metricas => {
+  const impresiones = lista.reduce((t, m) => t + m.impresiones, 0);
+  return {
+    clics: lista.reduce((t, m) => t + m.clics, 0),
+    impresiones,
+    posicion: impresiones ? lista.reduce((t, m) => t + m.posicion * m.impresiones, 0) / impresiones : 0,
+  };
+};
+
+const ranking = calculadoras
+  .map((c) => ({
+    ...c,
+    m: analytics.paginas.find((p) => p.slug === c.slug) ?? { clics: 0, impresiones: 0, posicion: 0 },
+  }))
+  .sort((a, b) => b.m.clics - a.m.clics || b.m.impresiones - a.m.impresiones);
+
+const porPais = Object.entries(paises)
+  .map(([codigo, pais]) => {
+    const propias = ranking.filter((c) => c.pais === codigo);
+    return { nombre: pais.nombre, cantidad: propias.length, m: sumar(propias.map((c) => c.m)) };
+  })
+  .filter((p) => p.cantidad)
+  .sort((a, b) => b.m.clics - a.m.clics);
+
+const total = sumar(ranking.map((c) => c.m));
+const periodo = analytics.periodo as { desde: string; hasta: string } | null;
+---
+<BaseLayout titulo="Dashboard | Calculadoras Fiscales" descripcion="Panel de rendimiento de las calculadoras." noindex>
+  <h1>Dashboard orgánico</h1>
+  {analytics.isExampleData && (
+    <p class="tarjeta error" role="alert"><strong>Datos de ejemplo (pendiente de conectar Google Search Console)</strong></p>
+  )}
+  {periodo && <p>Fuente: {analytics.fuente}. Período: {periodo.desde} a {periodo.hasta}.</p>}
+  <p>Total: {num(total.clics)} clics · {num(total.impresiones)} impresiones · CTR {ctr(total)} · posición promedio {pos(total)}</p>
+
+  <h2>Resumen por país</h2>
+  <div class="tarjeta" style="overflow-x:auto">
+    <table class="tabla">
+      <thead><tr><th>País</th><th>Calculadoras</th><th>Clics</th><th>Impresiones</th><th>CTR</th><th>Posición promedio</th></tr></thead>
+      <tbody>
+        {porPais.map((p) => (
+          <tr><th scope="row">{p.nombre}</th><td>{p.cantidad}</td><td>{num(p.m.clics)}</td><td>{num(p.m.impresiones)}</td><td>{ctr(p.m)}</td><td>{pos(p.m)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Ranking de calculadoras</h2>
+  <div class="tarjeta" style="overflow-x:auto">
+    <table class="tabla">
+      <thead><tr><th>#</th><th>Calculadora</th><th>Clics</th><th>Impresiones</th><th>CTR</th><th>Posición promedio</th></tr></thead>
+      <tbody>
+        {ranking.map((c, i) => (
+          <tr><td>{i + 1}</td><th scope="row"><a href={`/calculadoras/${c.slug}/`}>{c.titulo}</a></th><td>{num(c.m.clics)}</td><td>{num(c.m.impresiones)}</td><td>{ctr(c.m)}</td><td>{pos(c.m)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Cuota de deploy en Cloudflare Pages</h2>
+  <div class="tarjeta">
+    <p>El plan gratuito permite <strong>500 builds por mes</strong>. La fábrica trabaja por lotes: valida cada calculadora en local, crea un commit por cada una y hace <strong>un solo push por lote</strong>, es decir, un solo build.</p>
+    <ul>
+      <li>1 o 2 lotes por día: estimación de 30 a 60 builds al mes (6 % a 12 % del cupo).</li>
+      <li>Nunca se hace push ni deploy por cada calculadora individual.</li>
+    </ul>
+    <p>Es una estimación del plan de trabajo, no el consumo medido: ese se consulta en el panel de Cloudflare.</p>
+  </div>
+</BaseLayout>

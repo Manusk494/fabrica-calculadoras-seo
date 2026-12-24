@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { calculadoras, type Calculadora } from '../../data/calculators';
+import { paises } from '../../data/countries';
+import { motores } from '../../lib/calculators/registry';
+import { formatear } from '../../lib/format';
+
+export function getStaticPaths() {
+  return calculadoras.map((c) => ({ params: { slug: c.slug }, props: { calc: c } }));
+}
+const { calc } = Astro.props as { calc: Calculadora };
+const pais = paises[calc.pais];
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const inicial = motores[calc.slug]!(Object.fromEntries(calc.campos.map((c) => [c.id, c.valor])));
+const ver = (f: typeof inicial.principal) => formatear(f, pais.hreflang, pais.moneda);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebApplication',
+    name: calc.titulo, description: calc.descripcion, url, inLanguage: pais.hreflang,
+    applicationCategory: 'FinanceApplication', operatingSystem: 'Web',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: pais.moneda },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: calc.faqs.map((f) => ({
+      '@type': 'Question', name: f.pregunta, acceptedAnswer: { '@type': 'Answer', text: f.respuesta },
+    })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: calc.titulo, item: url },
+    ],
+  },
+];
+---
+<BaseLayout titulo={calc.tituloSeo} descripcion={calc.descripcion} locale={pais.hreflang} jsonLd={jsonLd}>
+  <p class="suave"><a href="/">Inicio</a> › {pais.nombre} › {calc.categoria}</p>
+  <h1>{calc.titulo}</h1>
+  <p>{calc.descripcion}</p>
+  <p class="suave">Parámetros vigentes: {calc.vigencia}</p>
+
+  <div class="grilla">
+    <form class="tarjeta" id="formulario" data-slug={calc.slug} data-locale={pais.hreflang} data-moneda={pais.moneda} novalidate>
+      {calc.campos.map((c) =>
+        c.tipo === 'checkbox' ? (
+          <label class="casilla"><input type="checkbox" name={c.id} checked={c.valor} /> {c.etiqueta}</label>
+        ) : (
+          <label>
+            {c.etiqueta}
+            {c.tipo === 'select' ? (
+              <select name={c.id}>{c.opciones.map((o) => <option value={o.valor} selected={o.valor === c.valor}>{o.texto}</option>)}</select>
+            ) : (
+              <input type="number" inputmode="decimal" name={c.id} value={c.valor} min={c.min} max={c.max} step={c.paso} />
+            )}
+            {c.ayuda && <small>{c.ayuda}</small>}
+          </label>
+        ),
+      )}
+      <noscript>Activa JavaScript para calcular con tus datos; se muestra un ejemplo.</noscript>
+    </form>
+
+    <section class="tarjeta" aria-live="polite">
+      <h2 id="principal-etiqueta">{inicial.principal.etiqueta}</h2>
+      <p class="destacado" id="principal-valor">{ver(inicial.principal)}</p>
+      <p class="error" id="error" hidden></p>
+      <table class="tabla">
+        <tbody id="filas">
+          {inicial.filas.map((f) => <tr><th scope="row">{f.etiqueta}</th><td>{ver(f)}</td></tr>)}
+        </tbody>
+      </table>
+      <p class="suave" id="nota">{inicial.nota}</p>
+    </section>
+  </div>
+
+  {calc.secciones.map((s) => (
+    <section>
+      <h2>{s.titulo}</h2>
+      {s.parrafos.map((t) => <p>{t}</p>)}
+    </section>
+  ))}
+
+  <h2>Fuentes oficiales</h2>
+  <ul>{calc.fuentes.map((f) => <li><a href={f.url} rel="noopener" target="_blank">{f.nombre}</a></li>)}</ul>
+
+  <h2>Preguntas frecuentes</h2>
+  {calc.faqs.map((f) => (
+    <details class="tarjeta">
+      <summary>{f.pregunta}</summary>
+      <p>{f.respuesta}</p>
+    </details>
+  ))}
+</BaseLayout>
+
+<script>
+  import { motores, type Fila } from '../../lib/calculators/registry';
+  import { formatear } from '../../lib/format';
+
+  const form = document.getElementById('formulario') as HTMLFormElement;
+  const { slug, locale, moneda } = form.dataset as Record<string, string>;
+  const el = (id: string) => document.getElementById(id)!;
+  const ver = (f: Fila) => formatear(f, locale!, moneda!);
+
+  function recalcular() {
+    const valores: Record<string, number | boolean> = {};
+    for (const campo of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select')) {
+      valores[campo.name] =
+        campo instanceof HTMLInputElement && campo.type === 'checkbox'
+          ? campo.checked
+          : campo.value.trim() === '' ? NaN : Number(campo.value);
+    }
+    try {
+      const r = motores[slug!]!(valores);
+      el('error').hidden = true;
+      el('principal-etiqueta').textContent = r.principal.etiqueta;
+      el('principal-valor').textContent = ver(r.principal);
+      el('nota').textContent = r.nota ?? '';
+      el('filas').replaceChildren(
+        ...r.filas.map((f) => {
+          const tr = document.createElement('tr');
+          const th = document.createElement('th');
+          th.scope = 'row';
+          th.textContent = f.etiqueta;
+          const td = document.createElement('td');
+          td.textContent = ver(f);
+          tr.append(th, td);
+          return tr;
+        }),
+      );
+    } catch (e) {
+      el('error').textContent = e instanceof Error ? e.message : 'Revisa los datos ingresados.';
+      el('error').hidden = false;
+      el('principal-valor').textContent = '—';
+      el('filas').replaceChildren();
+      el('nota').textContent = '';
+    }
+  }
+
+  form.addEventListener('input', recalcular);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  recalcular();
+</script>

@@ -1,0 +1,8 @@
+[
+  { "slug": "colombia-salario-neto", "pais": "CO", "titulo": "Salario neto y retención en la fuente" },
+  { "slug": "chile-sueldo-liquido", "pais": "CL", "titulo": "Sueldo líquido e impuesto de segunda categoría" },
+  { "slug": "uruguay-aguinaldo", "pais": "UY", "titulo": "Aguinaldo" },
+  { "slug": "argentina-sueldo-neto", "pais": "AR", "titulo": "Sueldo neto en relación de dependencia" },
+  { "slug": "mexico-aguinaldo", "pais": "MX", "titulo": "Aguinaldo" },
+  { "slug": "espana-finiquito", "pais": "ES", "titulo": "Finiquito" }
+]

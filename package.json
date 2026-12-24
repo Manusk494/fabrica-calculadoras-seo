@@ -1,0 +1,26 @@
+{
+  "name": "fabrica-calculadoras-seo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "factory:dry": "node scripts/factory.mjs --dry-run",
+    "sync:gsc": "node scripts/sync-gsc.mjs",
+    "factory:run": "node scripts/factory.mjs --batch-size 3 --deploy"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,33 @@
+---
+import SeoHead from '../components/SeoHead.astro';
+import '../styles/global.css';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  locale?: string;
+  noindex?: boolean;
+  jsonLd?: object[];
+}
+const { locale = 'es-ES' } = Astro.props;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SeoHead {...Astro.props} />
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Principal">
+        <a href="/" class="marca">Calculadoras Fiscales</a>
+        <span><a href="/">Inicio</a> <a href="/dashboard/">Dashboard</a></span>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <p>Resultados orientativos: no sustituyen el asesoramiento profesional ni la liquidación oficial.</p>
+    </footer>
+  </body>
+</html>

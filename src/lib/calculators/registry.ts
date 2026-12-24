@@ -1,0 +1,90 @@
+/** Mapa de motores: adapta los valores del formulario a cada motor y describe cómo mostrar el resultado. */
+import { calcularUruguay } from './uruguay-salario-liquido-irpf';
+import { calcularPlazoFijo } from './argentina-plazo-fijo-tea';
+import { calcularMexico } from './mexico-salario-neto-isr';
+import { calcularEspana } from './espana-sueldo-neto-irpf';
+
+export type Valores = Record<string, number | boolean>;
+export type Formato = 'moneda' | 'porcentaje';
+export interface Fila { etiqueta: string; valor: number; formato: Formato }
+export interface Resultado { principal: Fila; filas: Fila[]; nota?: string }
+
+const m = (etiqueta: string, valor: number): Fila => ({ etiqueta, valor, formato: 'moneda' });
+const p = (etiqueta: string, valor: number): Fila => ({ etiqueta, valor, formato: 'porcentaje' });
+const n = (v: Valores, k: string): number => Number(v[k]);
+
+export const motores: Record<string, (v: Valores) => Resultado> = {
+  'uruguay-salario-liquido-irpf': (v) => {
+    const r = calcularUruguay({
+      salarioNominal: n(v, 'salarioNominal'),
+      hijos: n(v, 'hijos'),
+      conyugeACargo: Boolean(v.conyugeACargo),
+      porcentajeDeduccionHijos: n(v, 'porcentajeDeduccionHijos') as 50 | 100,
+    });
+    return {
+      principal: m('Salario líquido mensual', r.liquido),
+      filas: [
+        m('Salario nominal', r.nominal),
+        m('Aporte jubilatorio (15 %)', -r.jubilatorio),
+        m(`FONASA (${(r.fonasaTasa * 100).toLocaleString('es-UY')} %)`, -r.fonasa),
+        m('FRL (0,1 %)', -r.frl),
+        m('IRPF', -r.irpf),
+        m('Total de descuentos', r.totalDescuentos),
+      ],
+    };
+  },
+  'argentina-plazo-fijo-tea': (v) => {
+    const r = calcularPlazoFijo({
+      capital: n(v, 'capital'),
+      tna: n(v, 'tna'),
+      dias: n(v, 'dias'),
+      renovar: Boolean(v.renovar),
+      cantidadPlazos: v.renovar ? n(v, 'cantidadPlazos') : 1,
+    });
+    return {
+      principal: m('Monto final', r.montoFinal),
+      filas: [
+        m('Capital inicial', r.capital),
+        m('Interés ganado', r.interes),
+        p(`Rendimiento efectivo en ${r.diasTotales} días`, r.rendimientoEfectivo),
+        p('TEA (tasa efectiva anual)', r.tea),
+        p('TEM (tasa efectiva mensual, 30 días)', r.tem),
+      ],
+    };
+  },
+  'mexico-salario-neto-isr': (v) => {
+    const r = calcularMexico({ salarioBruto: n(v, 'salarioBruto') });
+    return {
+      principal: m('Salario neto mensual', r.neto),
+      filas: [
+        m('Salario bruto', r.bruto),
+        m('ISR según tarifa', r.isrTarifa),
+        m('Subsidio para el empleo aplicado', r.subsidio),
+        m('ISR retenido', -r.isr),
+        m('Cuota obrera IMSS (estimada)', -r.imss),
+        p('Tasa efectiva de descuentos', r.tasaEfectiva),
+      ],
+      nota: r.esMinimo ? 'Con un ingreso de hasta un salario mínimo general no se retiene ISR ni cuota obrera.' : undefined,
+    };
+  },
+  'espana-sueldo-neto-irpf': (v) => {
+    const r = calcularEspana({
+      brutoAnual: n(v, 'brutoAnual'),
+      pagas: n(v, 'pagas') as 12 | 14,
+      hijos: n(v, 'hijos'),
+      hijosMenoresDeTres: n(v, 'hijosMenoresDeTres'),
+      porcentajeMinimoHijos: n(v, 'porcentajeMinimoHijos') as 50 | 100,
+    });
+    return {
+      principal: m(`Neto por paga (${r.pagas} pagas)`, r.netoPorPaga),
+      filas: [
+        m('Salario bruto anual', r.bruto),
+        m('Seguridad Social del trabajador', -r.seguridadSocial),
+        m('IRPF anual estimado', -r.irpf),
+        p('Retención efectiva de IRPF', r.retencionEfectiva),
+        m('Sueldo neto anual', r.netoAnual),
+        m('Neto mensual promedio (anual / 12)', r.netoMensualPromedio),
+      ],
+    };
+  },
+};
