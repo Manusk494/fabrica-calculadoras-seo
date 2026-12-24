@@ -16,7 +16,7 @@ const alternativas = [...Object.values(paises).map((p) => p.hreflang), 'x-defaul
 <meta name="description" content={descripcion} />
 <link rel="canonical" href={canonical} />
 {alternativas.map((lang) => <link rel="alternate" hreflang={lang} href={canonical} />)}
-{noindex && <meta name="robots" content="noindex" />}
+{noindex && <meta name="robots" content="noindex, nofollow" />}
 <meta property="og:title" content={titulo} />
 <meta property="og:description" content={descripcion} />
 <meta property="og:type" content="website" />

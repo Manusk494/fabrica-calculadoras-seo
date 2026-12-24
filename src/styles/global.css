@@ -26,3 +26,9 @@ label.casilla { display: flex; gap: .5rem; align-items: flex-start; font-weight:
 .filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
 .filtros button { font: inherit; padding: .35rem .9rem; border: 1px solid var(--borde); border-radius: 999px; background: #fff; cursor: pointer; }
 .filtros button[aria-pressed=true] { background: var(--acento); border-color: var(--acento); color: #fff; }
+.tabla-datos { width: 100%; border-collapse: collapse; }
+.tabla-datos th, .tabla-datos td { padding: .65rem .9rem; border-bottom: 1px solid var(--borde); font-weight: 400; vertical-align: middle; }
+.tabla-datos thead th { font-weight: 600; color: var(--suave); border-bottom: 2px solid var(--borde); white-space: nowrap; }
+.tabla-datos .col-texto { text-align: left; }
+.tabla-datos .col-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabla-datos .col-rank { text-align: right; font-variant-numeric: tabular-nums; width: 3rem; padding-right: 1.25rem; color: var(--suave); white-space: nowrap; }
