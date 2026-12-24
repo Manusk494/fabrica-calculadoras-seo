@@ -32,3 +32,7 @@ label.casilla { display: flex; gap: .5rem; align-items: flex-start; font-weight:
 .tabla-datos .col-texto { text-align: left; }
 .tabla-datos .col-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tabla-datos .col-rank { text-align: right; font-variant-numeric: tabular-nums; width: 3rem; padding-right: 1.25rem; color: var(--suave); white-space: nowrap; }
+footer { border-top: 1px solid var(--borde); margin-top: 2rem; }
+.footer-enlaces { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-bottom: .5rem; }
+.footer-enlaces a { text-decoration: none; color: var(--suave); }
+.footer-enlaces a:hover { color: var(--acento); text-decoration: underline; }

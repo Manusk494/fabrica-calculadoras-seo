@@ -28,6 +28,12 @@ const { locale = 'es-ES' } = Astro.props;
     </header>
     <main><slot /></main>
     <footer>
+      <div class="footer-enlaces" aria-label="Enlaces legales e institucionales">
+        <a href="/">Inicio</a>
+        <a href="/acerca/">Acerca de</a>
+        <a href="/privacidad/">Política de Privacidad</a>
+        <a href="/aviso-legal/">Aviso Legal</a>
+      </div>
       <p>Resultados orientativos: no sustituyen el asesoramiento profesional ni la liquidación oficial.</p>
     </footer>
   </body>
