@@ -3,6 +3,7 @@ import { calcularUruguay } from './uruguay-salario-liquido-irpf';
 import { calcularPlazoFijo } from './argentina-plazo-fijo-tea';
 import { calcularMexico } from './mexico-salario-neto-isr';
 import { calcularEspana } from './espana-sueldo-neto-irpf';
+import { calcularArgentina } from './argentina-sueldo-neto';
 
 export type Valores = Record<string, number | boolean>;
 export type Formato = 'moneda' | 'porcentaje';
@@ -84,6 +85,26 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         p('Retención efectiva de IRPF', r.retencionEfectiva),
         m('Sueldo neto anual', r.netoAnual),
         m('Neto mensual promedio (anual / 12)', r.netoMensualPromedio),
+      ],
+    };
+  },
+  'argentina-sueldo-neto': (v) => {
+    const r = calcularArgentina({
+      sueldoBruto: n(v, 'sueldoBruto'),
+      conyugeACargo: Boolean(v.conyugeACargo),
+      hijos: n(v, 'hijos'),
+      porcentajeDeduccionHijos: n(v, 'porcentajeDeduccionHijos') as 50 | 100,
+    });
+    return {
+      principal: m('Sueldo neto mensual', r.neto),
+      filas: [
+        m('Sueldo bruto', r.bruto),
+        m('Jubilación (11 %)', -r.jubilacion),
+        m('INSSJP - PAMI (3 %)', -r.inssjp),
+        m('Obra social (3 %)', -r.obraSocial),
+        m('Impuesto a las Ganancias (estimado)', -r.ganancias),
+        m('Total de descuentos', r.totalDescuentos),
+        p('Descuentos sobre el bruto', r.tasaEfectiva),
       ],
     };
   },

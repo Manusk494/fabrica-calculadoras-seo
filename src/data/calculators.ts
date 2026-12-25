@@ -189,4 +189,48 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Cómo influyen los hijos en el IRPF?', respuesta: 'Aumentan el mínimo personal y familiar: 2.400 € el primero, 2.700 € el segundo, 4.000 € el tercero y 4.500 € los siguientes, normalmente repartidos entre ambos progenitores.' },
     ],
   },
+  {
+    slug: 'argentina-sueldo-neto',
+    pais: 'AR',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de sueldo neto en relación de dependencia (Argentina)',
+    tituloSeo: 'Sueldo neto Argentina 2026: calculadora con Ganancias',
+    descripcion: 'Calculá tu sueldo en mano en Argentina: jubilación, PAMI, obra social e Impuesto a las Ganancias con los valores de 2026.',
+    vigencia: 'julio a diciembre de 2026 (tope de aportes de diciembre de 2026)',
+    campos: [
+      { id: 'sueldoBruto', etiqueta: 'Sueldo bruto mensual (ARS)', tipo: 'number', valor: 4000000, min: 0, paso: 1 },
+      { id: 'hijos', etiqueta: 'Hijos menores de 18 a cargo', tipo: 'number', valor: 0, min: 0, max: 20, paso: 1 },
+      { id: 'porcentajeDeduccionHijos', etiqueta: 'Deducción por hijos que te corresponde', tipo: 'select', valor: 100, opciones: reparto },
+      { id: 'conyugeACargo', etiqueta: 'Tengo cónyuge a cargo', tipo: 'checkbox', valor: false },
+    ],
+    secciones: [
+      {
+        titulo: '¿Qué descuentos tiene un sueldo en relación de dependencia?',
+        parrafos: [
+          'Del sueldo bruto se descuentan el 11 % de jubilación, el 3 % para el INSSJP (PAMI) y el 3 % de obra social: 17 % en total.',
+          'Los tres aportes se calculan hasta una base máxima, que en diciembre de 2026 es de $ 4.967.183,95. ANSES la actualiza todos los meses.',
+        ],
+      },
+      {
+        titulo: 'Cómo se estima el Impuesto a las Ganancias',
+        parrafos: [
+          'Al bruto se le restan los aportes, la ganancia no imponible, la deducción especial y las cargas de familia. Se suma la doceava parte por el aguinaldo y se aplica la escala progresiva del 5 % al 35 %.',
+          'Es una estimación para un mes del segundo semestre de 2026 con sueldo estable. La retención de tu recibo se calcula sobre lo acumulado en el año y puede ser distinta.',
+          'El resultado no incluye el cobro del aguinaldo, cuota sindical, prepaga, alquiler, servicio doméstico y otras deducciones, hijos incapacitados para el trabajo, el adicional del 22 % de la zona patagónica ni topes o mínimos especiales de tu convenio.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'ARCA: deducciones del artículo 30, período anual 2026', url: 'https://arca.gob.ar/gananciasYBienes/ganancias/personas-humanas-sucesiones-indivisas/deducciones/documentos/Deducciones-personales-art-30-liq-anual-2026.pdf' },
+      { nombre: 'ARCA: escala del artículo 94, período anual 2026', url: 'https://arca.gob.ar/gananciasYBienes/ganancias/personas-humanas-sucesiones-indivisas/declaracion-jurada/documentos/Tabla-Art-94-LIG-liquidacion-anual-y-final-2026.pdf' },
+      { nombre: 'Boletín Oficial: Resolución ANSES 327/2026', url: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/351086/20261201' },
+      { nombre: 'ARCA: aportes y base imponible máxima', url: 'https://servicioscf.afip.gob.ar/publico/abc/ABCpaso2.aspx?cat=743' },
+      { nombre: 'InfoLEG: Ley de Impuesto a las Ganancias', url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/40000-44999/44911/texact.htm' },
+    ],
+    faqs: [
+      { pregunta: '¿Desde qué sueldo se paga Ganancias en Argentina?', respuesta: 'Con los valores del segundo semestre de 2026, una persona sin cargas de familia empieza a pagar con un bruto mensual estable de aproximadamente $ 3.505.431.' },
+      { pregunta: '¿Cuánto se descuenta de aportes?', respuesta: 'El 17 % del bruto (11 % jubilación, 3 % PAMI y 3 % obra social), hasta la base imponible máxima vigente.' },
+      { pregunta: '¿Los hijos reducen Ganancias?', respuesta: 'Sí. Cada hijo menor de 18 años suma una deducción de $ 2.859.060,31 anuales, que puede tomar un progenitor por completo o repartirse al 50 %.' },
+    ],
+  },
 ];
