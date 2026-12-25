@@ -5,6 +5,7 @@ import { calcularMexico } from './mexico-salario-neto-isr';
 import { calcularEspana } from './espana-sueldo-neto-irpf';
 import { calcularArgentina } from './argentina-sueldo-neto';
 import { calcularAguinaldoMexico } from './mexico-aguinaldo';
+import { calcularAguinaldoUruguay } from './uruguay-aguinaldo';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -129,6 +130,25 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
       nota: r.isr > 0 && salarioMensual <= LIMITE_SUBSIDIO
         ? 'No se aplica el subsidio para el empleo al aguinaldo: con tu ingreso, la retención real puede ser menor.'
         : undefined,
+    };
+  },
+  'uruguay-aguinaldo': (v) => {
+    const r = calcularAguinaldoUruguay({
+      totalSemestre: n(v, 'totalSemestre'),
+      salarioMensual: n(v, 'salarioMensual'),
+      hijos: n(v, 'hijos'),
+      conyugeACargo: Boolean(v.conyugeACargo),
+    });
+    return {
+      principal: m('Aguinaldo líquido (sin ajuste de IRPF)', r.liquido),
+      filas: [
+        m('Aguinaldo nominal', r.nominal),
+        m('Aporte jubilatorio (15 %)', -r.jubilatorio),
+        m(`FONASA (${(r.fonasaTasa * 100).toLocaleString('es-UY')} %)`, -r.fonasa),
+        m('FRL (0,1 %)', -r.frl),
+        m('Total de descuentos', r.totalDescuentos),
+      ],
+      nota: 'No incluye el IRPF del aguinaldo, que se liquida en el ajuste anual y puede reducir lo que cobrás en diciembre.',
     };
   },
 };

@@ -278,4 +278,52 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Por qué mi retención no coincide con la calculada?', respuesta: 'La empresa puede sumar el aguinaldo gravado al sueldo del mes en lugar de usar el artículo 174, o considerar otros ingresos y el subsidio para el empleo.' },
     ],
   },
+  {
+    slug: 'uruguay-aguinaldo',
+    pais: 'UY',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de aguinaldo (Uruguay)',
+    tituloSeo: 'Calculadora de aguinaldo Uruguay 2026: líquido',
+    descripcion: 'Calculá tu aguinaldo en Uruguay: monto nominal del semestre, aporte jubilatorio, FONASA, FRL y líquido antes del ajuste de IRPF.',
+    vigencia: '2026 (BPC $ 6.864)',
+    campos: [
+      { id: 'totalSemestre', etiqueta: 'Total nominal cobrado en el semestre (UYU)', ayuda: 'Junio: de diciembre a mayo. Diciembre: de junio a noviembre. No sumes el aguinaldo anterior.', tipo: 'number', valor: 480000, min: 0, paso: 1 },
+      { id: 'salarioMensual', etiqueta: 'Sueldo nominal del mes en que cobrás (UYU)', ayuda: 'Sin el aguinaldo. Define tu tasa de FONASA.', tipo: 'number', valor: 80000, min: 0, paso: 1 },
+      { id: 'hijos', etiqueta: 'Hijos a cargo', tipo: 'number', valor: 0, min: 0, max: 20, paso: 1 },
+      { id: 'conyugeACargo', etiqueta: 'Tengo cónyuge o concubino a cargo (sin cobertura SNIS propia)', tipo: 'checkbox', valor: false },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se calcula el aguinaldo',
+        parrafos: [
+          'El aguinaldo es la doceava parte de los salarios pagados en dinero en los doce meses anteriores al 1 de diciembre. Se cobra en dos partes: en junio, lo generado de diciembre a mayo; en diciembre, lo generado de junio a noviembre.',
+          'Para cada parte, sumá lo cobrado en el semestre y dividilo entre 12. No se computan el propio aguinaldo, las participaciones en las ganancias ni las prestaciones en especie.',
+        ],
+      },
+      {
+        titulo: 'Qué descuentos tiene',
+        parrafos: [
+          'Se descuentan el aporte jubilatorio (15 %), el FRL (0,1 %) y el FONASA (entre 3 % y 8 % según tu sueldo mensual y tu familia).',
+          'El aporte jubilatorio tiene un tope propio, separado del sueldo: cada medio aguinaldo aporta como máximo sobre $ 144.418 en 2026. La calculadora aplica ese tope, que corresponde al régimen mixto (con AFAP).',
+          'El IRPF no se descuenta en este cálculo: el aguinaldo queda fuera de la retención mensual y su impuesto, con la tasa marginal más alta de tus otros ingresos, se salda en el ajuste anual.',
+          'No contempla regímenes especiales como el de la construcción.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'MTSS: sueldo anual complementario (Ley 12.840)', url: 'https://www.gub.uy/ministerio-trabajo-seguridad-social/politicas-y-gestion/derecho-reglamentacion-laboral/derecho-laboral-uruguayo/sueldo-anual-complementario-aguinaldo' },
+      { nombre: 'IMPO: Decreto 113/026, fechas de pago 2026', url: 'https://www.impo.com.uy/bases/decretos/113-2026/1' },
+      { nombre: 'BPS: Manual de materia gravada', url: 'https://www.bps.gub.uy/bps/file/11618/6/manual-de-materia-gravada.pdf' },
+      { nombre: 'IMPO: Decreto 440/997, tope del aguinaldo', url: 'https://www.impo.com.uy/bases/decretos/440-1997' },
+      { nombre: 'BPS: valores actuales', url: 'https://www.bps.gub.uy/5478/valores-actuales.html' },
+      { nombre: 'BPS: tasas FONASA', url: 'https://www.bps.gub.uy/10314/tasas-fonasa.html' },
+      { nombre: 'IMPO: Decreto 148/007, IRPF', url: 'https://www.impo.com.uy/bases/decretos/148-2007' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuándo se paga el aguinaldo en Uruguay?', respuesta: 'En 2026, para la actividad privada: la primera parte en junio y la segunda hasta el 20 de diciembre.' },
+      { pregunta: '¿Cómo calculo el aguinaldo si no trabajé todo el semestre?', respuesta: 'Sumá solo lo que efectivamente cobraste en el semestre y dividilo entre 12.' },
+      { pregunta: '¿El aguinaldo paga IRPF?', respuesta: 'Sí, pero por separado, con la tasa marginal más alta de tus otros ingresos del trabajo; si esos ingresos no generan impuesto, la tasa es cero. Se salda en el ajuste anual, por lo que puede reflejarse en el sueldo de diciembre.' },
+      { pregunta: '¿Qué FONASA se descuenta del aguinaldo?', respuesta: 'La tasa que te corresponde según tu familia y según si tu remuneración del mes, sin contar el aguinaldo, supera 2,5 BPC ($ 17.160).' },
+    ],
+  },
 ];
