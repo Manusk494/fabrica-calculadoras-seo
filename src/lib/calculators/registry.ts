@@ -4,6 +4,8 @@ import { calcularPlazoFijo } from './argentina-plazo-fijo-tea';
 import { calcularMexico } from './mexico-salario-neto-isr';
 import { calcularEspana } from './espana-sueldo-neto-irpf';
 import { calcularArgentina } from './argentina-sueldo-neto';
+import { calcularAguinaldoMexico } from './mexico-aguinaldo';
+import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
 export type Formato = 'moneda' | 'porcentaje';
@@ -106,6 +108,27 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         m('Total de descuentos', r.totalDescuentos),
         p('Descuentos sobre el bruto', r.tasaEfectiva),
       ],
+    };
+  },
+  'mexico-aguinaldo': (v) => {
+    const salarioMensual = n(v, 'salarioMensual');
+    const r = calcularAguinaldoMexico({
+      salarioMensual,
+      diasAguinaldo: n(v, 'diasAguinaldo'),
+      diasTrabajados: n(v, 'diasTrabajados'),
+    });
+    return {
+      principal: m('Aguinaldo neto', r.neto),
+      filas: [
+        m('Aguinaldo bruto', r.bruto),
+        m('Parte exenta de ISR', r.exento),
+        m('Parte gravada', r.gravado),
+        m('ISR retenido (estimado)', -r.isr),
+        p('ISR sobre el aguinaldo bruto', r.tasaEfectiva),
+      ],
+      nota: r.isr > 0 && salarioMensual <= LIMITE_SUBSIDIO
+        ? 'No se aplica el subsidio para el empleo al aguinaldo: con tu ingreso, la retención real puede ser menor.'
+        : undefined,
     };
   },
 };

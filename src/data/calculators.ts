@@ -233,4 +233,49 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Los hijos reducen Ganancias?', respuesta: 'Sí. Cada hijo menor de 18 años suma una deducción de $ 2.859.060,31 anuales, que puede tomar un progenitor por completo o repartirse al 50 %.' },
     ],
   },
+  {
+    slug: 'mexico-aguinaldo',
+    pais: 'MX',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de aguinaldo e ISR (México)',
+    tituloSeo: 'Calculadora de aguinaldo 2026 México: neto e ISR',
+    descripcion: 'Calcula tu aguinaldo 2026 en México: monto proporcional, parte exenta de 30 UMA, ISR retenido y cantidad neta que recibes.',
+    vigencia: '2026 (UMA $ 117.31)',
+    campos: [
+      { id: 'salarioMensual', etiqueta: 'Salario bruto mensual (MXN)', tipo: 'number', valor: 15000, min: 0, paso: 1 },
+      { id: 'diasAguinaldo', etiqueta: 'Días de aguinaldo que da tu empresa', ayuda: 'La ley exige al menos 15.', tipo: 'number', valor: 15, min: 15, max: 365, paso: 1 },
+      { id: 'diasTrabajados', etiqueta: 'Días trabajados en 2026', ayuda: '365 si trabajaste todo el año.', tipo: 'number', valor: 365, min: 0, max: 365, paso: 1 },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se calcula el aguinaldo',
+        parrafos: [
+          'La Ley Federal del Trabajo fija un mínimo de 15 días de salario, que se paga antes del 20 de diciembre.',
+          'El salario diario es el sueldo mensual entre 30. Si no trabajaste el año completo, te toca la parte proporcional: salario diario × días de aguinaldo × días trabajados ÷ 365.',
+        ],
+      },
+      {
+        titulo: 'Cuánto ISR paga el aguinaldo',
+        parrafos: [
+          'Está exento hasta el equivalente a 30 UMA: $ 3,519.30 en 2026. La calculadora supone que no recibiste otras gratificaciones exentas en el año.',
+          'Sobre la parte gravada se usa el procedimiento opcional del artículo 174 del Reglamento de la LISR: se mensualiza el monto, se obtiene una tasa con la tarifa mensual 2026 y se aplica a toda la parte gravada.',
+          'Tu patrón puede usar el procedimiento general del artículo 96 de la LISR, por lo que la retención de tu recibo puede ser distinta. No se calcula el subsidio para el empleo ni el ajuste anual.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'Ley Federal del Trabajo, arts. 87 y 89', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
+      { nombre: 'Ley del ISR, arts. 93 fracción XIV y 96', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf' },
+      { nombre: 'Reglamento de la Ley del ISR, art. 174', url: 'https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LISR_060516.pdf' },
+      { nombre: 'SAT: Anexo 8 de la RMF 2026', url: 'https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf' },
+      { nombre: 'INEGI: valor de la UMA 2026', url: 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf' },
+      { nombre: 'DOF: decreto de desindexación del salario mínimo', url: 'https://dof.gob.mx/nota_detalle.php?codigo=5423663&fecha=27/01/2016' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuándo deben pagarme el aguinaldo?', respuesta: 'Antes del 20 de diciembre.' },
+      { pregunta: '¿Me toca aguinaldo si no cumplí un año o ya no trabajo ahí?', respuesta: 'Sí. Te corresponde la parte proporcional al tiempo trabajado, aunque ya no labores en la empresa en la fecha de pago.' },
+      { pregunta: '¿Cuánto del aguinaldo está libre de ISR en 2026?', respuesta: 'Hasta $ 3,519.30, que equivale a 30 UMA de $ 117.31.' },
+      { pregunta: '¿Por qué mi retención no coincide con la calculada?', respuesta: 'La empresa puede sumar el aguinaldo gravado al sueldo del mes en lugar de usar el artículo 174, o considerar otros ingresos y el subsidio para el empleo.' },
+    ],
+  },
 ];
