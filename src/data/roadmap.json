@@ -4,5 +4,46 @@
   { "slug": "uruguay-aguinaldo", "pais": "UY", "titulo": "Aguinaldo" },
   { "slug": "argentina-sueldo-neto", "pais": "AR", "titulo": "Sueldo neto en relación de dependencia" },
   { "slug": "mexico-aguinaldo", "pais": "MX", "titulo": "Aguinaldo" },
-  { "slug": "espana-finiquito", "pais": "ES", "titulo": "Finiquito" }
+  { "slug": "espana-finiquito", "pais": "ES", "titulo": "Finiquito" },
+
+  { "slug": "uruguay-licencia-salario-vacacional", "pais": "UY", "titulo": "Licencia y salario vacacional" },
+  { "slug": "argentina-aguinaldo-sac", "pais": "AR", "titulo": "Aguinaldo (SAC)" },
+  { "slug": "mexico-finiquito-liquidacion", "pais": "MX", "titulo": "Finiquito y liquidación laboral" },
+  { "slug": "espana-indemnizacion-despido", "pais": "ES", "titulo": "Indemnización por despido" },
+  { "slug": "colombia-prima-servicios", "pais": "CO", "titulo": "Prima de servicios" },
+  { "slug": "chile-finiquito", "pais": "CL", "titulo": "Finiquito laboral" },
+
+  { "slug": "uruguay-despido-indemnizacion", "pais": "UY", "titulo": "Indemnización por despido" },
+  { "slug": "argentina-indemnizacion-despido", "pais": "AR", "titulo": "Indemnización por despido" },
+  { "slug": "mexico-prima-vacacional", "pais": "MX", "titulo": "Vacaciones y prima vacacional" },
+  { "slug": "espana-hipoteca", "pais": "ES", "titulo": "Cuota de hipoteca (sistema francés)" },
+  { "slug": "colombia-cesantias-intereses", "pais": "CO", "titulo": "Cesantías e intereses sobre cesantías" },
+  { "slug": "chile-boleta-honorarios", "pais": "CL", "titulo": "Boleta de honorarios y retención SII" },
+
+  { "slug": "uruguay-iva", "pais": "UY", "titulo": "IVA (22 % y tasa mínima 10 %)" },
+  { "slug": "argentina-vacaciones", "pais": "AR", "titulo": "Vacaciones y plus vacacional" },
+  { "slug": "mexico-iva", "pais": "MX", "titulo": "IVA (16 % y tasa fronteriza 8 %)" },
+  { "slug": "espana-iva", "pais": "ES", "titulo": "IVA (21 %, 10 % y 4 %)" },
+  { "slug": "colombia-liquidacion-laboral", "pais": "CO", "titulo": "Liquidación laboral definitiva" },
+  { "slug": "chile-iva", "pais": "CL", "titulo": "IVA (19 %) neto y bruto" },
+
+  { "slug": "uruguay-horas-extras", "pais": "UY", "titulo": "Horas extras y recargos laborales" },
+  { "slug": "argentina-monotributo", "pais": "AR", "titulo": "Categoría y cuota de Monotributo" },
+  { "slug": "mexico-horas-extras", "pais": "MX", "titulo": "Horas extras dobles y triples" },
+  { "slug": "espana-cuota-autonomos", "pais": "ES", "titulo": "Cuota de autónomos por ingresos reales" },
+  { "slug": "colombia-horas-extras-recargos", "pais": "CO", "titulo": "Horas extras y recargos nocturnos y festivos" },
+  { "slug": "chile-horas-extras", "pais": "CL", "titulo": "Horas extras laborales" },
+
+  { "slug": "uruguay-prestamo-cuota-tea", "pais": "UY", "titulo": "Cuota de préstamo y TEA" },
+  { "slug": "argentina-iva", "pais": "AR", "titulo": "IVA (21 %, 10,5 % y 27 %)" },
+  { "slug": "mexico-cetes-rendimiento", "pais": "MX", "titulo": "Rendimiento de CETES" },
+  { "slug": "espana-prestacion-desempleo", "pais": "ES", "titulo": "Prestación por desempleo (paro)" },
+  { "slug": "colombia-iva", "pais": "CO", "titulo": "IVA (19 % y 5 %)" },
+  { "slug": "chile-credito-hipotecario-uf", "pais": "CL", "titulo": "Crédito hipotecario en UF" },
+
+  { "slug": "uruguay-alquiler-garantia-ajuste", "pais": "UY", "titulo": "Ajuste de alquiler por URA e IPC" },
+  { "slug": "argentina-alquiler-icl", "pais": "AR", "titulo": "Actualización de alquiler por ICL e IPC" },
+  { "slug": "mexico-credito-hipotecario", "pais": "MX", "titulo": "Crédito hipotecario y tabla de amortización" },
+  { "slug": "espana-paga-extra", "pais": "ES", "titulo": "Paga extra y prorrateo salarial" },
+  { "slug": "colombia-cdt-rendimiento", "pais": "CO", "titulo": "Rendimiento de CDT y retención en la fuente" }
 ]
