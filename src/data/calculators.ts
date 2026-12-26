@@ -388,4 +388,60 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Se pueden pagar las vacaciones no disfrutadas?', respuesta: 'Mientras sigues trabajando no pueden cambiarse por dinero, pero al terminar la relación laboral las pendientes se compensan económicamente.' },
     ],
   },
+  {
+    slug: 'colombia-salario-neto',
+    pais: 'CO',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Salario neto y retención en la fuente (Colombia)',
+    tituloSeo: 'Salario neto Colombia 2026 y retención en la fuente',
+    descripcion: 'Calcula tu salario neto en Colombia: salud, pensión, Fondo de Solidaridad y retención en la fuente con la UVT 2026.',
+    vigencia: '2026 (UVT $ 52.374, SMMLV $ 1.750.905)',
+    campos: [
+      { id: 'salario', etiqueta: 'Salario mensual (COP)', tipo: 'number', valor: 5000000, min: 1750905, paso: 1 },
+      { id: 'salarioIntegral', etiqueta: 'Tengo salario integral', tipo: 'checkbox', valor: false },
+      { id: 'dependientes', etiqueta: 'Tengo dependientes (art. 387 del Estatuto Tributario)', tipo: 'checkbox', valor: false },
+      { id: 'medicinaPrepagada', etiqueta: 'Medicina prepagada o seguro de salud al mes (COP)', tipo: 'number', valor: 0, min: 0, paso: 1 },
+      { id: 'interesesVivienda', etiqueta: 'Intereses de crédito de vivienda al mes (COP)', tipo: 'number', valor: 0, min: 0, paso: 1 },
+    ],
+    secciones: [
+      {
+        titulo: '¿Qué le descuentan a un salario en Colombia?',
+        parrafos: [
+          'El trabajador aporta 4 % a salud y 4 % a pensión sobre el ingreso base de cotización, con un tope de 25 salarios mínimos. Con salario integral se cotiza sobre el 70 %.',
+          'Desde 4 salarios mínimos se suma el Fondo de Solidaridad Pensional: 1 %, que sube gradualmente hasta 2 % por encima de 20 salarios mínimos.',
+          'Quien gana hasta dos salarios mínimos ($ 3.501.810) recibe además el auxilio de transporte de $ 249.095, cuando en su lugar de trabajo hay transporte público. La calculadora lo suma automáticamente.',
+        ],
+      },
+      {
+        titulo: 'Cómo se calcula la retención en la fuente',
+        parrafos: [
+          'Al ingreso se le restan los aportes obligatorios, las deducciones (dependientes, salud prepagada e intereses de vivienda, cada una con tope) y una renta exenta del 25 %, limitada a 790 UVT al año.',
+          'Deducciones y rentas exentas no pueden superar el 40 % del ingreso neto ni 1.340 UVT al año. Aquí los topes anuales se aplican por doceavas partes. Sobre la base se usa la tabla del artículo 383: no se retiene hasta 95 UVT ($ 4.975.530).',
+          'Se usa el procedimiento 1. No se incluyen prima, cesantías, horas extra, aportes voluntarios a pensión o cuentas AFC, ni el redondeo que haga tu nómina.',
+        ],
+      },
+      {
+        titulo: 'Vigencia de los parámetros',
+        parrafos: [
+          'Los valores corresponden a 2026. En 2027 cambian el salario mínimo, el auxilio de transporte y la UVT, y desde el 1 de abril de 2027 rige la reforma pensional (Ley 2381 de 2024).',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'DIAN: Resolución 238 de 2025, UVT 2026', url: 'https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0238_2025.htm' },
+      { nombre: 'Decreto 159 de 2026: salario mínimo', url: 'https://www.cancilleria.gov.co/normograma/compilacion/docs/decreto_0159_2026.htm' },
+      { nombre: 'Decreto 1470 de 2025: auxilio de transporte', url: 'https://www.cancilleria.gov.co/normograma/compilacion/docs/decreto_1470_2025.htm' },
+      { nombre: 'Ley 1122 de 2007: aporte a salud', url: 'http://www.secretariasenado.gov.co/senado/basedoc/ley_1122_2007.html' },
+      { nombre: 'Ley 797 de 2003: pensión y Fondo de Solidaridad', url: 'https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=7223' },
+      { nombre: 'Estatuto Tributario: arts. 383, 387 y 388', url: 'http://www.secretariasenado.gov.co/senado/basedoc/estatuto_tributario_pr015.html' },
+      { nombre: 'Decreto 359 de 2020: tabla de retención', url: 'https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=110434' },
+      { nombre: 'Decreto 2231 de 2023: renta exenta y límites', url: 'https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=227330' },
+    ],
+    faqs: [
+      { pregunta: '¿Desde qué salario hay retención en la fuente en 2026?', respuesta: 'Se retiene cuando la base depurada supera 95 UVT ($ 4.975.530). Como antes se restan aportes y la renta exenta, sin otras deducciones ocurre con salarios de alrededor de $ 7,3 millones.' },
+      { pregunta: '¿Cuánto es el salario neto de un mínimo en 2026?', respuesta: 'Con auxilio de transporte se reciben $ 1.859.927,60: $ 2.000.000 menos $ 140.072,40 de salud y pensión.' },
+      { pregunta: '¿El auxilio de transporte paga salud y pensión?', respuesta: 'No entra en la base de cotización, pero sí se suma a los ingresos laborales al calcular la retención.' },
+      { pregunta: '¿Cuánto vale la UVT en 2026?', respuesta: 'La Unidad de Valor Tributario de 2026 es de $ 52.374, según la Resolución 238 de 2025 de la DIAN.' },
+    ],
+  },
 ];

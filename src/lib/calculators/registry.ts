@@ -7,6 +7,7 @@ import { calcularArgentina } from './argentina-sueldo-neto';
 import { calcularAguinaldoMexico } from './mexico-aguinaldo';
 import { calcularAguinaldoUruguay } from './uruguay-aguinaldo';
 import { calcularFiniquito, TIPOS_CESE, type TipoCese } from './espana-finiquito';
+import { calcularColombia } from './colombia-salario-neto';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -184,6 +185,29 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
       nota: n(v, 'tipoCese') === TIPOS_CESE.improcedente
         ? 'Importes brutos. La exención de IRPF exige que la improcedencia se reconozca en conciliación o por sentencia.'
         : 'Importes brutos, antes de IRPF y Seguridad Social.',
+    };
+  },
+  'colombia-salario-neto': (v) => {
+    const r = calcularColombia({
+      salario: n(v, 'salario'),
+      salarioIntegral: Boolean(v.salarioIntegral),
+      dependientes: Boolean(v.dependientes),
+      medicinaPrepagada: n(v, 'medicinaPrepagada'),
+      interesesVivienda: n(v, 'interesesVivienda'),
+    });
+    return {
+      principal: m('Salario neto mensual', r.neto),
+      filas: [
+        m('Salario mensual', r.salario),
+        m('Auxilio de transporte', r.auxilio),
+        m('Salud (4 %)', -r.salud),
+        m('Pensión (4 %)', -r.pension),
+        m(`Fondo de Solidaridad Pensional (${(r.fspTasa * 100).toLocaleString('es-CO')} %)`, -r.fsp),
+        m('Base gravable de retención', r.base),
+        m('Retención en la fuente', -r.retencion),
+        m('Total de descuentos', r.totalDescuentos),
+      ],
+      nota: 'Estimación mensual con el procedimiento 1 y parámetros 2026, sin redondeos de nómina.',
     };
   },
 };

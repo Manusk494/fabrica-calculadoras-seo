@@ -6,4 +6,5 @@ export * from './argentina-sueldo-neto';
 export * from './mexico-aguinaldo';
 export * from './uruguay-aguinaldo';
 export * from './espana-finiquito';
+export * from './colombia-salario-neto';
 export * from './registry';
