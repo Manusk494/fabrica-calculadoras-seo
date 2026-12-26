@@ -8,6 +8,7 @@ import { calcularAguinaldoMexico } from './mexico-aguinaldo';
 import { calcularAguinaldoUruguay } from './uruguay-aguinaldo';
 import { calcularFiniquito, TIPOS_CESE, type TipoCese } from './espana-finiquito';
 import { calcularColombia } from './colombia-salario-neto';
+import { calcularChile } from './chile-sueldo-liquido';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -208,6 +209,30 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         m('Total de descuentos', r.totalDescuentos),
       ],
       nota: 'Estimación mensual con el procedimiento 1 y parámetros 2026, sin redondeos de nómina.',
+    };
+  },
+  'chile-sueldo-liquido': (v) => {
+    const r = calcularChile({
+      sueldoImponible: n(v, 'sueldoImponible'),
+      noImponible: n(v, 'noImponible'),
+      afp: n(v, 'afp'),
+      planIsapreUf: n(v, 'planIsapreUf'),
+      cotizaCesantia: n(v, 'contrato') === 1,
+    });
+    return {
+      principal: m('Sueldo líquido mensual', r.liquido),
+      filas: [
+        m('Sueldo imponible', r.imponible),
+        m('Haberes no imponibles', r.noImponible),
+        m('Cotización AFP (10 %)', -r.pension),
+        m(`Comisión AFP ${r.afp} (${(r.comisionTasa * 100).toLocaleString('es-CL')} %)`, -r.comision),
+        m('Salud', -r.salud),
+        m('Seguro de cesantía', -r.cesantia),
+        m('Base tributable', r.baseTributable),
+        m('Impuesto de segunda categoría', -r.impuesto),
+        m('Total de descuentos', r.totalDescuentos),
+      ],
+      nota: 'Estimación con parámetros de diciembre de 2026 (UF del 31/12 y tabla del SII de ese mes).',
     };
   },
 };

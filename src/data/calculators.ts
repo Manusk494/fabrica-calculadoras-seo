@@ -444,4 +444,76 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Cuánto vale la UVT en 2026?', respuesta: 'La Unidad de Valor Tributario de 2026 es de $ 52.374, según la Resolución 238 de 2025 de la DIAN.' },
     ],
   },
+  {
+    slug: 'chile-sueldo-liquido',
+    pais: 'CL',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Sueldo líquido e impuesto de segunda categoría (Chile)',
+    tituloSeo: 'Sueldo líquido Chile 2026 e impuesto de 2.ª categoría',
+    descripcion: 'Calcula tu sueldo líquido en Chile: AFP, salud, seguro de cesantía e Impuesto Único de Segunda Categoría con la tabla del SII.',
+    vigencia: 'Diciembre 2026 (UF $ 41.678,50, UTM $ 72.802)',
+    campos: [
+      { id: 'sueldoImponible', etiqueta: 'Sueldo imponible mensual (CLP)', ayuda: 'Incluye gratificación, comisiones y horas extra.', tipo: 'number', valor: 1500000, min: 1, paso: 1 },
+      { id: 'noImponible', etiqueta: 'Colación, movilización y otros no imponibles (CLP)', tipo: 'number', valor: 0, min: 0, paso: 1 },
+      {
+        id: 'afp', etiqueta: 'Tu AFP', tipo: 'select', valor: 2,
+        opciones: [
+          { valor: 0, texto: 'Capital (1,44 %)' },
+          { valor: 1, texto: 'Cuprum (1,44 %)' },
+          { valor: 2, texto: 'Habitat (1,27 %)' },
+          { valor: 3, texto: 'Modelo (0,58 %)' },
+          { valor: 4, texto: 'PlanVital (1,16 %)' },
+          { valor: 5, texto: 'Provida (1,45 %)' },
+          { valor: 6, texto: 'Uno (0,46 %)' },
+        ],
+      },
+      { id: 'planIsapreUf', etiqueta: 'Plan de Isapre en UF (0 si estás en Fonasa)', tipo: 'number', valor: 0, min: 0, max: 100, paso: 0.001 },
+      {
+        id: 'contrato', etiqueta: 'Tipo de contrato', tipo: 'select', valor: 1,
+        opciones: [
+          { valor: 1, texto: 'Indefinido (menos de 11 años)' },
+          { valor: 0, texto: 'Plazo fijo, por obra, casa particular o más de 11 años' },
+        ],
+      },
+    ],
+    secciones: [
+      {
+        titulo: '¿Qué descuentos tiene un sueldo en Chile?',
+        parrafos: [
+          'De la remuneración imponible se descuentan el 10 % para tu cuenta de AFP, la comisión de la AFP, el 7 % de salud (o el valor de tu plan de Isapre, si es mayor) y, con contrato indefinido, el 0,6 % del seguro de cesantía.',
+          'La AFP y la salud se calculan hasta un tope de 90 UF ($ 3.751.065) y la cesantía hasta 135,2 UF ($ 5.634.933). El seguro de invalidez y sobrevivencia y la cotización de la reforma previsional los paga el empleador.',
+        ],
+      },
+      {
+        titulo: 'Cómo se calcula el Impuesto Único de Segunda Categoría',
+        parrafos: [
+          'La base tributable es el sueldo imponible menos las cotizaciones de AFP, comisión, cesantía y salud. La salud se rebaja como máximo hasta el 7 % del tope imponible ($ 262.575).',
+          'A esa base se le aplica el factor del tramo y se resta la cantidad a rebajar de la tabla del SII. No se paga impuesto hasta 13,5 UTM ($ 982.827) y la tasa marginal máxima es 40 %.',
+          'No se incluyen APV, trabajo pesado, rebajas por zona extrema, pensionados ni otros descuentos como créditos o cuotas sindicales. Se supone que los haberes no imponibles tampoco tributan.',
+        ],
+      },
+      {
+        titulo: 'Vigencia de los parámetros',
+        parrafos: [
+          'Los montos corresponden a las remuneraciones de diciembre de 2026. La tabla del impuesto cambia cada mes con la UTM, los topes en pesos varían con la UF y el tope en UF se reajusta cada año.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'SII: Impuesto Único de Segunda Categoría 2026', url: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm' },
+      { nombre: 'SII: valor de la UF 2026', url: 'https://www.sii.cl/valores_y_fechas/uf/uf2026.htm' },
+      { nombre: 'Superintendencia de Pensiones: topes imponibles 2026', url: 'https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html' },
+      { nombre: 'Superintendencia de Pensiones: cotización obligatoria', url: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9908.html' },
+      { nombre: 'Superintendencia de Pensiones: comisiones de las AFP', url: 'https://www.spensiones.cl/portal/institucional/594/w3-article-2815.html' },
+      { nombre: 'Ley 19.728: seguro de cesantía', url: 'https://www.bcn.cl/leychile/navegar?idNorma=184979' },
+      { nombre: 'SII: Circular 59 de 2001, cesantía e impuesto', url: 'https://www.sii.cl/documentos/circulares/2001/circu59.htm' },
+      { nombre: 'SII: rebaja de la cotización de salud', url: 'https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_1468.htm' },
+    ],
+    faqs: [
+      { pregunta: '¿Desde qué sueldo se paga impuesto de segunda categoría?', respuesta: 'En diciembre de 2026, cuando la base tributable supera $ 982.827 (13,5 UTM). Como antes se restan las cotizaciones, en general corresponde a un sueldo imponible de alrededor de $ 1,2 millones.' },
+      { pregunta: '¿Qué AFP cobra la comisión más baja?', respuesta: 'De las comisiones usadas en esta calculadora, la menor es la de Uno (0,46 %) y la mayor la de Provida (1,45 %). La comisión no es el único factor para elegir AFP.' },
+      { pregunta: '¿El plan de Isapre reduce el impuesto?', respuesta: 'Sí, pero solo hasta el 7 % del tope imponible. Lo que pagues por sobre ese monto se descuenta de tu líquido sin rebajar la base tributable.' },
+      { pregunta: '¿Se descuenta seguro de cesantía con contrato a plazo fijo?', respuesta: 'No. En los contratos a plazo fijo o por obra lo financia el empleador. Con contrato indefinido pagas 0,6 %, por un máximo de 11 años en cada relación laboral.' },
+    ],
+  },
 ];
