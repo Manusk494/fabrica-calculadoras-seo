@@ -6,6 +6,7 @@ import { calcularEspana } from './espana-sueldo-neto-irpf';
 import { calcularArgentina } from './argentina-sueldo-neto';
 import { calcularAguinaldoMexico } from './mexico-aguinaldo';
 import { calcularAguinaldoUruguay } from './uruguay-aguinaldo';
+import { calcularFiniquito, TIPOS_CESE, type TipoCese } from './espana-finiquito';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -149,6 +150,40 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         m('Total de descuentos', r.totalDescuentos),
       ],
       nota: 'No incluye el IRPF del aguinaldo, que se liquida en el ajuste anual y puede reducir lo que cobrás en diciembre.',
+    };
+  },
+  'espana-finiquito': (v) => {
+    const r = calcularFiniquito({
+      brutoAnual: n(v, 'brutoAnual'),
+      pagas: n(v, 'pagas') as 12 | 14,
+      tipoCese: n(v, 'tipoCese') as TipoCese,
+      anios: n(v, 'anios'),
+      meses: n(v, 'meses'),
+      dias: n(v, 'dias'),
+      mesesAntes2012: n(v, 'mesesAntes2012'),
+      diasSalarioPendiente: n(v, 'diasSalarioPendiente'),
+      devengoPagas: n(v, 'devengoPagas') as 1 | 2,
+      diasPagaExtra1: n(v, 'diasPagaExtra1'),
+      diasPagaExtra2: n(v, 'diasPagaExtra2'),
+      diasVacacionesAnuales: n(v, 'diasVacacionesAnuales'),
+      diasTrabajadosAnio: n(v, 'diasTrabajadosAnio'),
+      diasVacacionesDisfrutados: n(v, 'diasVacacionesDisfrutados'),
+    });
+    const vac = r.vacacionesPendientes.toLocaleString('es-ES');
+    const dias = r.diasIndemnizacion.toLocaleString('es-ES');
+    return {
+      principal: m('Total bruto a percibir', r.total),
+      filas: [
+        m('Salario pendiente', r.salarioPendiente),
+        m('Pagas extra proporcionales', r.pagasExtra),
+        m(`Vacaciones no disfrutadas (${vac} días)`, r.vacaciones),
+        m('Subtotal finiquito', r.finiquito),
+        m(`Indemnización (${dias} días de salario)`, r.indemnizacion),
+        m('Indemnización exenta de IRPF', r.indemnizacionExenta),
+      ],
+      nota: n(v, 'tipoCese') === TIPOS_CESE.improcedente
+        ? 'Importes brutos. La exención de IRPF exige que la improcedencia se reconozca en conciliación o por sentencia.'
+        : 'Importes brutos, antes de IRPF y Seguridad Social.',
     };
   },
 };

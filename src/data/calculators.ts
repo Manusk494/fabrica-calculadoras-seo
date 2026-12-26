@@ -326,4 +326,66 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Qué FONASA se descuenta del aguinaldo?', respuesta: 'La tasa que te corresponde según tu familia y según si tu remuneración del mes, sin contar el aguinaldo, supera 2,5 BPC ($ 17.160).' },
     ],
   },
+  {
+    slug: 'espana-finiquito',
+    pais: 'ES',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de finiquito (España)',
+    tituloSeo: 'Calculadora de finiquito e indemnización España 2026',
+    descripcion: 'Calcula tu finiquito en España: salario pendiente, pagas extra, vacaciones no disfrutadas e indemnización por despido o fin de contrato.',
+    vigencia: '2026',
+    campos: [
+      { id: 'brutoAnual', etiqueta: 'Salario bruto anual (EUR)', ayuda: 'Incluidas las pagas extra.', tipo: 'number', valor: 30000, min: 0, paso: 1 },
+      { id: 'pagas', etiqueta: 'Número de pagas', tipo: 'select', valor: 12, opciones: [{ valor: 12, texto: '12 (extras prorrateadas)' }, { valor: 14, texto: '14 (extras aparte)' }] },
+      { id: 'tipoCese', etiqueta: 'Motivo del fin del contrato', tipo: 'select', valor: 3, opciones: [{ valor: 1, texto: 'Baja voluntaria o despido disciplinario procedente' }, { valor: 2, texto: 'Despido objetivo o colectivo procedente' }, { valor: 3, texto: 'Despido improcedente' }, { valor: 4, texto: 'Fin de contrato temporal' }] },
+      { id: 'anios', etiqueta: 'Antigüedad: años completos', ayuda: 'Desde el 12/02/2012, o desde tu alta si es posterior.', tipo: 'number', valor: 3, min: 0, max: 60, paso: 1 },
+      { id: 'meses', etiqueta: 'Antigüedad: meses adicionales', tipo: 'number', valor: 0, min: 0, max: 11, paso: 1 },
+      { id: 'dias', etiqueta: 'Antigüedad: días adicionales', tipo: 'number', valor: 0, min: 0, max: 31, paso: 1 },
+      { id: 'mesesAntes2012', etiqueta: 'Meses trabajados antes del 12/02/2012', ayuda: 'Solo si ya estabas en la empresa. Un mes incompleto cuenta entero.', tipo: 'number', valor: 0, min: 0, max: 720, paso: 1 },
+      { id: 'diasSalarioPendiente', etiqueta: 'Días del último mes sin cobrar', tipo: 'number', valor: 15, min: 0, max: 31, paso: 1 },
+      { id: 'devengoPagas', etiqueta: 'Devengo de las pagas extra (si son 14)', ayuda: 'Lo fija tu convenio.', tipo: 'select', valor: 1, opciones: [{ valor: 1, texto: 'Anual' }, { valor: 2, texto: 'Semestral' }] },
+      { id: 'diasPagaExtra1', etiqueta: 'Días generados de la primera paga extra', ayuda: 'Días desde que empezó su devengo sin haberla cobrado. Solo con 14 pagas.', tipo: 'number', valor: 0, min: 0, max: 366, paso: 1 },
+      { id: 'diasPagaExtra2', etiqueta: 'Días generados de la segunda paga extra', ayuda: 'Con devengo semestral suele ser 0. Solo con 14 pagas.', tipo: 'number', valor: 0, min: 0, max: 366, paso: 1 },
+      { id: 'diasVacacionesAnuales', etiqueta: 'Días naturales de vacaciones al año', tipo: 'number', valor: 30, min: 30, max: 365, paso: 1 },
+      { id: 'diasTrabajadosAnio', etiqueta: 'Días naturales trabajados este año', tipo: 'number', valor: 180, min: 0, max: 366, paso: 1 },
+      { id: 'diasVacacionesDisfrutados', etiqueta: 'Días de vacaciones ya disfrutados', tipo: 'number', valor: 0, min: 0, max: 365, paso: 1 },
+    ],
+    secciones: [
+      {
+        titulo: 'Qué incluye el finiquito',
+        parrafos: [
+          'El finiquito liquida lo que la empresa te debe al terminar el contrato: los días de salario sin cobrar, la parte generada de las pagas extra y las vacaciones no disfrutadas. Se cobra aunque te vayas voluntariamente.',
+          'La indemnización es un concepto distinto y solo corresponde en algunos casos. La calculadora muestra ambos por separado y su suma, siempre en importes brutos.',
+        ],
+      },
+      {
+        titulo: 'Indemnización según el motivo',
+        parrafos: [
+          'Despido improcedente: 33 días de salario por año, con un máximo de 24 mensualidades (720 días). El tiempo anterior al 12 de febrero de 2012 se calcula a 45 días por año; el total no supera 720 días, salvo que ese periodo anterior ya diera una cifra mayor, con un límite de 42 mensualidades.',
+          'Despido objetivo o colectivo: 20 días por año, con un máximo de 12 mensualidades (360 días). Fin de contrato temporal: 12 días por año, salvo en contratos formativos y de sustitución, que no tienen indemnización.',
+          'El salario diario es el bruto anual dividido entre 365. En los despidos, un mes incompleto cuenta como entero; en los contratos temporales se calcula por días.',
+        ],
+      },
+      {
+        titulo: 'Qué no contempla esta estimación',
+        parrafos: [
+          'No descuenta IRPF ni cotizaciones a la Seguridad Social. No incluye salarios de tramitación, preaviso no respetado, horas extra, mejoras de convenio ni regímenes especiales (alta dirección, empleados del hogar), ni contratos temporales anteriores a 2015 ni contratos de fomento de la contratación indefinida.',
+          'El salario pendiente se calcula con meses de 30 días y las vacaciones con el salario anual entre 365. Tu convenio puede establecer otro criterio.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'BOE: Estatuto de los Trabajadores', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430' },
+      { nombre: 'CGPJ: guía de cálculo de indemnizaciones (julio 2026)', url: 'https://www.poderjudicial.es/stfls/CGPJ/UTILIDADES/Guia_pr%C3%A1ctica_legal_y_jurisprudencial_calculo_indemnizaciones_v06_actualizada_a_julio_2026.pdf' },
+      { nombre: 'BOE: Ley 35/2006 del IRPF', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764' },
+      { nombre: 'AEAT: cuadro de indemnizaciones exentas', url: 'https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c02-irpf-cuestiones-generales/sujecion-irpf-aspectos-materiales/delimitacion-negativa-hecho-imponible-rentas-sujetas/rentas-exentas-articulo-7-ley-irpf/indemnizaciones-despido-cese-trabajador/cuadro-resumen.html' },
+      { nombre: 'BOE: Directiva 2003/88/CE, vacaciones', url: 'https://www.boe.es/buscar/doc.php?id=DOUE-L-2003-81852' },
+    ],
+    faqs: [
+      { pregunta: '¿Tengo finiquito si me voy voluntariamente?', respuesta: 'Sí. Cobras los días trabajados, la parte de las pagas extra y las vacaciones pendientes, pero no indemnización. Si no respetas el preaviso de tu convenio, la empresa puede descontarlo.' },
+      { pregunta: '¿La indemnización por despido paga IRPF?', respuesta: 'La cuantía obligatoria por despido está exenta hasta 180.000 €. En un despido improcedente debe reconocerse en conciliación o por sentencia. La de fin de contrato temporal tributa íntegramente.' },
+      { pregunta: '¿El finiquito tributa?', respuesta: 'Sí. El salario pendiente, las pagas extra y las vacaciones tributan como rendimientos del trabajo y cotizan a la Seguridad Social.' },
+      { pregunta: '¿Se pueden pagar las vacaciones no disfrutadas?', respuesta: 'Mientras sigues trabajando no pueden cambiarse por dinero, pero al terminar la relación laboral las pendientes se compensan económicamente.' },
+    ],
+  },
 ];
