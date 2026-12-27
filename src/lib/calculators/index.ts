@@ -10,4 +10,5 @@ export * from './colombia-salario-neto';
 export * from './chile-sueldo-liquido';
 export * from './argentina-aguinaldo-sac';
 export * from './mexico-finiquito-liquidacion';
+export * from './argentina-indemnizacion-despido';
 export * from './registry';

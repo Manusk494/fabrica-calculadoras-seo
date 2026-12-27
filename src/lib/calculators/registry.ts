@@ -11,6 +11,7 @@ import { calcularColombia } from './colombia-salario-neto';
 import { calcularChile } from './chile-sueldo-liquido';
 import { calcularAguinaldoArgentina } from './argentina-aguinaldo-sac';
 import { calcularFiniquitoMexico, TIPOS_BAJA } from './mexico-finiquito-liquidacion';
+import { calcularDespidoArgentina } from './argentina-indemnizacion-despido';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -287,6 +288,39 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         m('ISR estimado', -r.isr),
       ],
       nota: 'Estimación para bajas del 01/02/2026 al 31/12/2026. No incluye salarios vencidos ni el subsidio para el empleo.',
+    };
+  },
+  'argentina-indemnizacion-despido': (v) => {
+    const r = calcularDespidoArgentina({
+      mejorRemuneracion: n(v, 'mejorRemuneracion'),
+      sueldoActual: n(v, 'sueldoActual'),
+      topeConvenio: n(v, 'topeConvenio'),
+      anios: n(v, 'anios'),
+      meses: n(v, 'meses'),
+      dias: n(v, 'dias'),
+      diaDespido: n(v, 'diaDespido'),
+      mesDespido: n(v, 'mesDespido'),
+      mesesPrueba: n(v, 'mesesPrueba') as 6 | 8 | 12,
+      preavisoOtorgado: Boolean(v.preavisoOtorgado),
+      incluirSac: Boolean(v.incluirSac),
+    });
+    return {
+      principal: m('Total bruto estimado', r.total),
+      filas: [
+        m('Base de cálculo (art. 245)', r.base),
+        m(`Indemnización por antigüedad (${r.periodos} sueldos)`, r.antiguedad),
+        m(`Preaviso (${r.mesesPreaviso} meses)`, r.preaviso),
+        m('Integración del mes de despido', r.integracion),
+        m('Días trabajados del mes', r.diasTrabajados),
+        m('Aguinaldo proporcional', r.sacProporcional),
+        m(`Vacaciones proporcionales (${r.diasVacaciones.toLocaleString('es-AR')} días)`, r.vacaciones),
+        m('Aguinaldo sobre preaviso, integración y vacaciones', r.sacSobreRubros),
+      ],
+      nota: r.enPrueba
+        ? 'Estás dentro del período de prueba: no corresponde indemnización, preaviso ni integración.'
+        : n(v, 'topeConvenio') === 0
+          ? 'Importes brutos. No se aplicó el tope de convenio: si tu sueldo lo supera, la indemnización por antigüedad será menor.'
+          : 'Importes brutos, antes de aportes y retenciones que correspondan.',
     };
   },
 };

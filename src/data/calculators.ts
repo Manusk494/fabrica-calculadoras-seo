@@ -635,4 +635,62 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿La liquidación paga ISR?', respuesta: 'Solo la parte que exceda 90 UMA por año de servicio, que en 2026 son $ 10,557.90 por año.' },
     ],
   },
+  {
+    slug: 'argentina-indemnizacion-despido',
+    pais: 'AR',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de indemnización por despido (Argentina)',
+    tituloSeo: 'Indemnización por despido Argentina 2026: calculadora',
+    descripcion: 'Calculá tu indemnización por despido sin causa con la Ley 27.802: antigüedad, preaviso, integración del mes, aguinaldo y vacaciones.',
+    vigencia: '2026 (Ley 27.802, desde el 6 de marzo de 2026)',
+    campos: [
+      { id: 'mejorRemuneracion', etiqueta: 'Mejor sueldo bruto mensual, normal y habitual del último año (ARS)', tipo: 'number', valor: 1500000, min: 0, paso: 1, ayuda: 'No incluyas aguinaldo, vacaciones ni premios que no sean mensuales.' },
+      { id: 'sueldoActual', etiqueta: 'Sueldo bruto mensual actual (ARS)', tipo: 'number', valor: 1500000, min: 0, paso: 1 },
+      { id: 'topeConvenio', etiqueta: 'Tope indemnizatorio de tu convenio (ARS, 0 si no lo sabés)', tipo: 'number', valor: 0, min: 0, paso: 1, ayuda: 'Es 3 veces el salario promedio del convenio. Con 0 no se aplica tope.' },
+      { id: 'anios', etiqueta: 'Antigüedad: años completos', tipo: 'number', valor: 3, min: 0, max: 60, paso: 1 },
+      { id: 'meses', etiqueta: 'Antigüedad: meses adicionales', tipo: 'number', valor: 4, min: 0, max: 11, paso: 1 },
+      { id: 'dias', etiqueta: 'Antigüedad: días adicionales', tipo: 'number', valor: 0, min: 0, max: 30, paso: 1 },
+      { id: 'diaDespido', etiqueta: 'Día del despido', tipo: 'number', valor: 15, min: 1, max: 31, paso: 1 },
+      { id: 'mesDespido', etiqueta: 'Mes del despido', tipo: 'select', valor: 6, opciones: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'].map((texto, i) => ({ valor: i + 1, texto })) },
+      { id: 'mesesPrueba', etiqueta: 'Período de prueba según tu convenio', tipo: 'select', valor: 6, opciones: [{ valor: 6, texto: '6 meses (regla general)' }, { valor: 8, texto: '8 meses (empresas de 6 a 100 trabajadores)' }, { valor: 12, texto: '12 meses (empresas de hasta 5 trabajadores)' }] },
+      { id: 'preavisoOtorgado', etiqueta: 'Me dieron el preaviso completo', tipo: 'checkbox', valor: false },
+      { id: 'incluirSac', etiqueta: 'Sumar aguinaldo sobre preaviso, integración y vacaciones', tipo: 'checkbox', valor: true, ayuda: 'Criterio de liquidación habitual; no figura en los artículos de indemnización.' },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se calcula la indemnización por antigüedad',
+        parrafos: [
+          'El artículo 245 de la Ley de Contrato de Trabajo fija un mes de sueldo por cada año de servicio o fracción mayor de tres meses, con un mínimo de un mes.',
+          'La base es la mejor remuneración mensual, normal y habitual del último año. Desde la Ley 27.802 no inciden el aguinaldo, las vacaciones ni los premios que no sean mensuales.',
+          'La base no puede superar 3 veces el salario mensual promedio del convenio colectivo, pero el tope nunca puede dejarla por debajo del 67 % de tu remuneración.',
+        ],
+      },
+      {
+        titulo: 'Qué más se paga al despedir sin causa',
+        parrafos: [
+          'Si no hubo preaviso, se paga un mes de sueldo (hasta 5 años de antigüedad) o dos meses (más de 5), más la integración: los días que faltan para terminar el mes.',
+          'Además corresponden los días trabajados del mes, el aguinaldo proporcional del semestre y las vacaciones proporcionales, calculadas como sueldo dividido 25 por día.',
+          'Durante el período de prueba no hay indemnización por antigüedad, preaviso ni integración del mes.',
+        ],
+      },
+      {
+        titulo: 'Qué no incluye esta estimación',
+        parrafos: [
+          'Los montos son brutos, antes de aportes, retenciones u otros descuentos que correspondan. El cálculo usa un año de 365 días.',
+          'No contempla agravantes (discriminación, embarazo, matrimonio, tutela sindical), fondos de cese laboral por convenio, estatutos especiales, contratos a plazo fijo ni despidos por fuerza mayor.',
+          'La Ley 27.802 fue cuestionada judicialmente. Ante un despido, consultá con un abogado laboralista o con tu sindicato, sobre todo si ocurrió antes del 6 de marzo de 2026.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'InfoLEG: Ley de Contrato de Trabajo (texto actualizado)', url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm' },
+      { nombre: 'InfoLEG: Ley 27.802 de Modernización Laboral', url: 'https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=423680' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuánto me corresponde por año trabajado?', respuesta: 'Un mes de la mejor remuneración mensual, normal y habitual por cada año o fracción mayor de tres meses, sujeto al tope de tu convenio.' },
+      { pregunta: '¿El aguinaldo entra en la base de la indemnización?', respuesta: 'No. El artículo 245, según la Ley 27.802, excluye el aguinaldo, las vacaciones y los premios que no se pagan todos los meses.' },
+      { pregunta: '¿Cuál es el tope de la indemnización en 2026?', respuesta: 'No hay un monto único: depende de cada convenio colectivo y equivale a 3 veces su salario mensual promedio, excluida la antigüedad. La base nunca baja del 67 % de tu remuneración por efecto del tope.' },
+      { pregunta: '¿Me pagan indemnización si estoy en período de prueba?', respuesta: 'No corresponde indemnización por antigüedad ni preaviso. Sí los días trabajados, el aguinaldo y las vacaciones proporcionales.' },
+    ],
+  },
 ];
