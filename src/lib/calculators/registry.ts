@@ -9,6 +9,7 @@ import { calcularAguinaldoUruguay } from './uruguay-aguinaldo';
 import { calcularFiniquito, TIPOS_CESE, type TipoCese } from './espana-finiquito';
 import { calcularColombia } from './colombia-salario-neto';
 import { calcularChile } from './chile-sueldo-liquido';
+import { calcularAguinaldoArgentina } from './argentina-aguinaldo-sac';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -233,6 +234,24 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         m('Total de descuentos', r.totalDescuentos),
       ],
       nota: 'Estimación con parámetros de diciembre de 2026 (UF del 31/12 y tabla del SII de ese mes).',
+    };
+  },
+  'argentina-aguinaldo-sac': (v) => {
+    const r = calcularAguinaldoArgentina({
+      mejorSueldo: n(v, 'mejorSueldo'),
+      diasTrabajados: n(v, 'diasTrabajados'),
+    });
+    return {
+      principal: m('Aguinaldo neto (antes de Ganancias)', r.neto),
+      filas: [
+        m('Aguinaldo bruto', r.bruto),
+        m('Base de cálculo de aportes', r.baseAportes),
+        m('Jubilación (11 %)', -r.jubilacion),
+        m('INSSJP - PAMI (3 %)', -r.inssjp),
+        m('Obra social (3 %)', -r.obraSocial),
+        m('Total de descuentos', r.totalDescuentos),
+      ],
+      nota: 'No descuenta el Impuesto a las Ganancias: si te corresponde pagarlo, vas a cobrar menos.',
     };
   },
 };

@@ -8,4 +8,5 @@ export * from './uruguay-aguinaldo';
 export * from './espana-finiquito';
 export * from './colombia-salario-neto';
 export * from './chile-sueldo-liquido';
+export * from './argentina-aguinaldo-sac';
 export * from './registry';

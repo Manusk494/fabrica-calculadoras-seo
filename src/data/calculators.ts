@@ -516,4 +516,48 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Se descuenta seguro de cesantía con contrato a plazo fijo?', respuesta: 'No. En los contratos a plazo fijo o por obra lo financia el empleador. Con contrato indefinido pagas 0,6 %, por un máximo de 11 años en cada relación laboral.' },
     ],
   },
+  {
+    slug: 'argentina-aguinaldo-sac',
+    pais: 'AR',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de aguinaldo (SAC) en Argentina',
+    tituloSeo: 'Aguinaldo Argentina: calculadora SAC diciembre 2026',
+    descripcion: 'Calculá tu aguinaldo de diciembre de 2026: SAC completo o proporcional, con jubilación, PAMI, obra social y tope de aportes.',
+    vigencia: 'segundo semestre de 2026 (tope de aportes de diciembre de 2026)',
+    campos: [
+      { id: 'mejorSueldo', etiqueta: 'Mejor sueldo bruto mensual de julio a diciembre (ARS)', tipo: 'number', valor: 2000000, min: 0, paso: 1 },
+      { id: 'diasTrabajados', etiqueta: 'Días trabajados en el semestre', tipo: 'number', valor: 184, min: 0, max: 184, paso: 1, ayuda: 'Semestre completo: 184 días corridos.' },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se calcula el aguinaldo',
+        parrafos: [
+          'El Sueldo Anual Complementario se paga en dos cuotas. Cada una es el 50 % de la mayor remuneración mensual devengada por todo concepto en el semestre.',
+          'Si no trabajaste el semestre completo, se paga en proporción al tiempo trabajado. Esta calculadora usa días corridos sobre los 184 del semestre julio-diciembre; tu liquidación puede usar otro criterio (por ejemplo, meses o base de 180 días) y dar una pequeña diferencia.',
+          'La segunda cuota vence el 18 de diciembre. Si el sueldo de diciembre resulta distinto del estimado, la diferencia se paga junto con el sueldo de diciembre.',
+        ],
+      },
+      {
+        titulo: 'Qué descuentos tiene',
+        parrafos: [
+          'Sobre el aguinaldo se aportan el 11 % de jubilación, el 3 % de INSSJP (PAMI) y el 3 % de obra social.',
+          'El tope se calcula aparte del sueldo del mes: para el semestre completo es la mitad de la base imponible máxima de diciembre de 2026 ($ 4.967.183,95). Si es proporcional, es esa base dividida 360 y multiplicada por los días trabajados, sin superar la mitad.',
+          'El resultado no incluye el Impuesto a las Ganancias, cuota sindical ni otros descuentos de convenio, y no contempla el régimen de personal de casas particulares.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'InfoLEG: Ley de Contrato de Trabajo, arts. 121 a 123', url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm' },
+      { nombre: 'InfoLEG: Decreto 1078/84, reglamentario de la Ley 23.041', url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/105000-109999/105143/norma.htm' },
+      { nombre: 'InfoLEG: Ley 24.241 y reglamentación del art. 9', url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/10000-14999/10844/texact.htm' },
+      { nombre: 'ARCA: Guía 31 de Libro de Sueldos Digital, topes de aportes', url: 'https://www.afip.gob.ar/librodesueldosdigital/documentos/nuevos/g31-topes-lsd.pdf' },
+      { nombre: 'Boletín Oficial: Resolución ANSES 327/2026', url: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/351086/20261201' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuándo se cobra el aguinaldo de diciembre?', respuesta: 'La segunda cuota vence el 18 de diciembre de cada año y la primera el 30 de junio.' },
+      { pregunta: '¿Cómo se calcula si entré a trabajar a mitad del semestre?', respuesta: 'Se toma el 50 % del mejor sueldo y se paga la proporción del tiempo trabajado dentro del semestre.' },
+      { pregunta: '¿Qué pasa con el aguinaldo si renuncio o me despiden?', respuesta: 'Cualquiera sea la causa de la extinción, corresponde el aguinaldo proporcional a la parte del semestre trabajada hasta que dejás el puesto.' },
+      { pregunta: '¿El aguinaldo tiene descuentos?', respuesta: 'Sí. Se descuenta el 17 % de aportes (jubilación, PAMI y obra social) hasta su tope propio, y puede corresponder Ganancias.' },
+    ],
+  },
 ];
