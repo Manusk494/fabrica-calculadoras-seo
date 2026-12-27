@@ -10,6 +10,7 @@ import { calcularFiniquito, TIPOS_CESE, type TipoCese } from './espana-finiquito
 import { calcularColombia } from './colombia-salario-neto';
 import { calcularChile } from './chile-sueldo-liquido';
 import { calcularAguinaldoArgentina } from './argentina-aguinaldo-sac';
+import { calcularFiniquitoMexico, TIPOS_BAJA } from './mexico-finiquito-liquidacion';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -252,6 +253,40 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         m('Total de descuentos', r.totalDescuentos),
       ],
       nota: 'No descuenta el Impuesto a las Ganancias: si te corresponde pagarlo, vas a cobrar menos.',
+    };
+  },
+  'mexico-finiquito-liquidacion': (v) => {
+    const r = calcularFiniquitoMexico({
+      salarioMensual: n(v, 'salarioMensual'),
+      tipoBaja: TIPOS_BAJA[n(v, 'tipoBaja') as keyof typeof TIPOS_BAJA],
+      aniosCompletos: n(v, 'aniosCompletos'),
+      diasDesdeAniversario: n(v, 'diasDesdeAniversario'),
+      diasTrabajadosAnio: n(v, 'diasTrabajadosAnio'),
+      diasSalarioPendiente: n(v, 'diasSalarioPendiente'),
+      diasAguinaldo: n(v, 'diasAguinaldo'),
+      porcentajePrimaVacacional: n(v, 'porcentajePrimaVacacional'),
+      diasVacacionesPendientes: n(v, 'diasVacacionesPendientes'),
+      diasVacacionesDisfrutados: n(v, 'diasVacacionesDisfrutados'),
+      zonaFronteraNorte: Boolean(v.zonaFronteraNorte),
+      incluirVeinteDias: Boolean(v.incluirVeinteDias),
+    });
+    return {
+      principal: m('Total neto estimado', r.neto),
+      filas: [
+        m('Salario pendiente', r.salarioPendiente),
+        m('Aguinaldo proporcional', r.aguinaldo),
+        m('Vacaciones', r.vacaciones),
+        m('Prima vacacional', r.primaVacacional),
+        m('Subtotal finiquito', r.finiquito),
+        m('Indemnización de 3 meses', r.tresMeses),
+        m('20 días por año', r.veinteDias),
+        m('Prima de antigüedad', r.primaAntiguedad),
+        m('Subtotal liquidación', r.liquidacion),
+        m('Total bruto', r.total),
+        m('Parte exenta de ISR', r.exento),
+        m('ISR estimado', -r.isr),
+      ],
+      nota: 'Estimación para bajas del 01/02/2026 al 31/12/2026. No incluye salarios vencidos ni el subsidio para el empleo.',
     };
   },
 };

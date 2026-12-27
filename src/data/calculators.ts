@@ -560,4 +560,79 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿El aguinaldo tiene descuentos?', respuesta: 'Sí. Se descuenta el 17 % de aportes (jubilación, PAMI y obra social) hasta su tope propio, y puede corresponder Ganancias.' },
     ],
   },
+  {
+    slug: 'mexico-finiquito-liquidacion',
+    pais: 'MX',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de finiquito y liquidación laboral (México)',
+    tituloSeo: 'Calculadora de finiquito y liquidación México 2026',
+    descripcion: 'Calcula tu finiquito o liquidación en México 2026: aguinaldo, vacaciones, prima de antigüedad, indemnización de 3 meses e ISR estimado.',
+    vigencia: 'bajas del 01/02/2026 al 31/12/2026',
+    campos: [
+      { id: 'salarioMensual', etiqueta: 'Salario bruto mensual, cuota diaria × 30 (MXN)', tipo: 'number', valor: 15000, min: 0, paso: 1 },
+      { id: 'tipoBaja', etiqueta: 'Motivo de la baja', tipo: 'select', valor: 3, opciones: [{ valor: 1, texto: 'Renuncia voluntaria' }, { valor: 2, texto: 'Despido justificado' }, { valor: 3, texto: 'Despido injustificado' }, { valor: 4, texto: 'Rescisión por culpa del patrón' }] },
+      { id: 'aniosCompletos', etiqueta: 'Antigüedad: años completos', tipo: 'number', valor: 3, min: 0, max: 60, paso: 1 },
+      { id: 'diasDesdeAniversario', etiqueta: 'Días desde tu último aniversario laboral', ayuda: 'Con menos de un año, los días desde tu ingreso.', tipo: 'number', valor: 180, min: 0, max: 364, paso: 1 },
+      { id: 'diasTrabajadosAnio', etiqueta: 'Días trabajados en 2026', tipo: 'number', valor: 180, min: 0, max: 365, paso: 1 },
+      { id: 'diasSalarioPendiente', etiqueta: 'Días de salario sin cobrar', tipo: 'number', valor: 15, min: 0, max: 31, paso: 1 },
+      { id: 'diasAguinaldo', etiqueta: 'Días de aguinaldo al año', ayuda: 'La ley exige al menos 15.', tipo: 'number', valor: 15, min: 15, max: 365, paso: 1 },
+      { id: 'porcentajePrimaVacacional', etiqueta: 'Prima vacacional (%)', ayuda: 'La ley exige al menos 25 %.', tipo: 'number', valor: 25, min: 25, max: 100, paso: 1 },
+      { id: 'diasVacacionesPendientes', etiqueta: 'Vacaciones de años anteriores sin disfrutar (días)', tipo: 'number', valor: 0, min: 0, max: 365, paso: 1 },
+      { id: 'diasVacacionesDisfrutados', etiqueta: 'Vacaciones ya disfrutadas desde tu último aniversario (días)', tipo: 'number', valor: 0, min: 0, max: 365, paso: 1 },
+      { id: 'zonaFronteraNorte', etiqueta: 'Trabajo en la Zona Libre de la Frontera Norte', tipo: 'checkbox', valor: false },
+      { id: 'incluirVeinteDias', etiqueta: 'Incluir 20 días por año en el despido injustificado', ayuda: 'Solo procede en los casos de los arts. 49 y 50 de la LFT.', tipo: 'checkbox', valor: false },
+    ],
+    secciones: [
+      {
+        titulo: 'Diferencia entre finiquito y liquidación',
+        parrafos: [
+          'El finiquito es lo que ya ganaste y te deben al salir, sea cual sea el motivo: salario pendiente, aguinaldo proporcional, vacaciones y prima vacacional.',
+          'La liquidación agrega los pagos por separación: indemnización de 3 meses, 20 días por año cuando corresponde y prima de antigüedad de 12 días por año.',
+        ],
+      },
+      {
+        titulo: 'Qué te toca según el motivo',
+        parrafos: [
+          'Renuncia: finiquito, y prima de antigüedad si tienes al menos 15 años de servicio.',
+          'Despido justificado: finiquito y prima de antigüedad.',
+          'Despido injustificado: finiquito, 3 meses de salario integrado y prima de antigüedad. Los 20 días por año no son automáticos: proceden, por ejemplo, cuando el patrón queda eximido de reinstalarte.',
+          'Rescisión por culpa del patrón: finiquito, 3 meses, 20 días por año y prima de antigüedad.',
+        ],
+      },
+      {
+        titulo: 'Cómo se calculan los montos',
+        parrafos: [
+          'El salario diario es el mensual entre 30. Para la indemnización se integra con el aguinaldo y la prima vacacional; no se consideran otras prestaciones, como vales, bonos o comisiones.',
+          'La prima de antigüedad usa la cuota diaria, con un mínimo de un salario mínimo y un tope de dos: $ 630.08 en la zona general y $ 881.74 en la frontera norte en 2026. Las fracciones de año se pagan en proporción.',
+        ],
+      },
+      {
+        titulo: 'ISR estimado',
+        parrafos: [
+          'Están exentos hasta 30 UMA de aguinaldo, 15 UMA de prima vacacional y, en los pagos por separación, 90 UMA por año de servicio (una fracción de más de seis meses cuenta como año). La UMA 2026 es de $ 117.31. Se supone que no usaste antes esas exenciones en el año.',
+          'El aguinaldo y la prima vacacional gravados siguen el artículo 174 del Reglamento de la LISR; los pagos por separación, la tasa del último sueldo mensual; el salario y las vacaciones, la tasa media de la tarifa mensual. No se calcula el subsidio para el empleo ni el ajuste anual, así que la retención real puede diferir.',
+        ],
+      },
+      {
+        titulo: 'Qué no incluye',
+        parrafos: [
+          'No incluye salarios vencidos ni intereses de un juicio, contratos por tiempo determinado, trabajo en plataformas digitales, muerte o incapacidad, ni mejoras de tu contrato. Las bajas a partir del 1 de enero de 2027 usan salarios mínimos distintos ($ 348.12 general y $ 462.91 en la frontera).',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'Ley Federal del Trabajo', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
+      { nombre: 'Ley del ISR, arts. 93, 95 y 96', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf' },
+      { nombre: 'Reglamento de la Ley del ISR, arts. 172 y 174', url: 'https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LISR_060516.pdf' },
+      { nombre: 'SAT: Anexo 8 de la RMF 2026', url: 'https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf' },
+      { nombre: 'INEGI: valor de la UMA 2026', url: 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf' },
+      { nombre: 'CONASAMI: salarios mínimos 2026', url: 'https://www.gob.mx/cms/uploads/attachment/file/1041936/Resoluci_n_SM_2026_DOF251209.pdf' },
+    ],
+    faqs: [
+      { pregunta: '¿Qué me pagan si renuncio?', respuesta: 'El salario pendiente, el aguinaldo proporcional, las vacaciones y su prima. La prima de antigüedad solo si cumpliste 15 años de servicio.' },
+      { pregunta: '¿Siempre me tocan 20 días por año si me despiden?', respuesta: 'No. La Ley Federal del Trabajo los prevé cuando el patrón queda eximido de reinstalarte (art. 49) o cuando tú rescindes por culpa del patrón (art. 52).' },
+      { pregunta: '¿Cuántos días de vacaciones me corresponden?', respuesta: '12 el primer año, 2 más cada año hasta 20 en el quinto, y a partir del sexto 2 días más por cada 5 años de servicio.' },
+      { pregunta: '¿La liquidación paga ISR?', respuesta: 'Solo la parte que exceda 90 UMA por año de servicio, que en 2026 son $ 10,557.90 por año.' },
+    ],
+  },
 ];
