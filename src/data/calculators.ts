@@ -693,4 +693,59 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Me pagan indemnización si estoy en período de prueba?', respuesta: 'No corresponde indemnización por antigüedad ni preaviso. Sí los días trabajados, el aguinaldo y las vacaciones proporcionales.' },
     ],
   },
+  {
+    slug: 'espana-indemnizacion-despido',
+    pais: 'ES',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de indemnización por despido (España)',
+    tituloSeo: 'Indemnización por despido 2026: calculadora España',
+    descripcion: 'Calcula tu indemnización por despido en España a partir de tus fechas: improcedente (33 y 45 días), objetivo (20 días), topes y exención de IRPF.',
+    vigencia: '2026',
+    campos: [
+      { id: 'brutoAnual', etiqueta: 'Salario bruto anual (EUR)', ayuda: 'Incluidas las pagas extra.', tipo: 'number', valor: 30000, min: 0, paso: 1 },
+      { id: 'causa', etiqueta: 'Tipo de despido', tipo: 'select', valor: 2, opciones: [{ valor: 2, texto: 'Improcedente' }, { valor: 1, texto: 'Objetivo o colectivo (procedente)' }, { valor: 3, texto: 'Disciplinario procedente' }] },
+      { id: 'diaAlta', etiqueta: 'Alta en la empresa: día', tipo: 'number', valor: 1, min: 1, max: 31, paso: 1 },
+      { id: 'mesAlta', etiqueta: 'Alta en la empresa: mes', tipo: 'number', valor: 1, min: 1, max: 12, paso: 1 },
+      { id: 'anioAlta', etiqueta: 'Alta en la empresa: año', tipo: 'number', valor: 2019, min: 1950, max: 2100, paso: 1 },
+      { id: 'diaCese', etiqueta: 'Fecha del despido: día', ayuda: 'Último día de contrato.', tipo: 'number', valor: 31, min: 1, max: 31, paso: 1 },
+      { id: 'mesCese', etiqueta: 'Fecha del despido: mes', tipo: 'number', valor: 12, min: 1, max: 12, paso: 1 },
+      { id: 'anioCese', etiqueta: 'Fecha del despido: año', tipo: 'number', valor: 2026, min: 2012, max: 2100, paso: 1 },
+      { id: 'diasPreavisoIncumplido', etiqueta: 'Días de preaviso no concedidos', ayuda: 'Solo en despido objetivo: de 0 a 15.', tipo: 'number', valor: 0, min: 0, max: 15, paso: 1 },
+    ],
+    secciones: [
+      {
+        titulo: 'Cuánto corresponde según el tipo de despido',
+        parrafos: [
+          'Despido improcedente: 33 días de salario por año de servicio, con un máximo de 24 mensualidades (720 días).',
+          'Despido objetivo o colectivo procedente: 20 días por año, con un máximo de 12 mensualidades (360 días). Además, el despido objetivo exige 15 días de preaviso; si no se conceden, se pagan.',
+          'Despido disciplinario declarado procedente: no hay indemnización, aunque sí se cobra el finiquito.',
+        ],
+      },
+      {
+        titulo: 'Contratos anteriores al 12 de febrero de 2012',
+        parrafos: [
+          'En el despido improcedente, el tiempo trabajado hasta el 11 de febrero de 2012 se calcula a 45 días por año y el posterior a 33. Cada periodo se redondea por separado a meses completos.',
+          'El total no supera 720 días, salvo que el periodo anterior a 2012 ya diera una cifra mayor. En ese caso, esa cifra es el máximo, sin pasar de 42 mensualidades (1.260 días).',
+        ],
+      },
+      {
+        titulo: 'Cómo se calcula y qué no incluye',
+        parrafos: [
+          'El salario diario es el bruto anual dividido entre 365. La antigüedad se cuenta desde el alta hasta el último día, y un mes incompleto cuenta como entero.',
+          'No incluye el finiquito (salario pendiente, pagas extra y vacaciones), salarios de tramitación, despidos nulos, mejoras de convenio, alta dirección, empleados del hogar, fin de contrato temporal ni reglas especiales de los contratos de fomento de la contratación indefinida. Es una estimación orientativa.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'BOE: Estatuto de los Trabajadores (arts. 53, 56 y DT 11.ª)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430' },
+      { nombre: 'CGPJ: guía de cálculo de indemnizaciones (julio 2026)', url: 'https://www.poderjudicial.es/stfls/CGPJ/UTILIDADES/Guia_pr%C3%A1ctica_legal_y_jurisprudencial_calculo_indemnizaciones_v06_actualizada_a_julio_2026.pdf' },
+      { nombre: 'BOE: Ley 35/2006 del IRPF (art. 7.e)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764' },
+    ],
+    faqs: [
+      { pregunta: '¿La indemnización por despido paga IRPF?', respuesta: 'La cuantía obligatoria según el Estatuto está exenta hasta 180.000 €. El exceso tributa, igual que las mejoras pactadas. En un despido improcedente, debe reconocerse en conciliación administrativa o por resolución judicial.' },
+      { pregunta: '¿Qué plazo tengo para reclamar un despido?', respuesta: '20 días hábiles desde el despido. La solicitud de conciliación interrumpe el plazo.' },
+      { pregunta: '¿La indemnización es lo mismo que el finiquito?', respuesta: 'No. El finiquito liquida lo que ya has generado (salario, pagas extra y vacaciones) y se cobra siempre. La indemnización solo corresponde en algunos ceses.' },
+      { pregunta: '¿Quién decide entre readmisión e indemnización?', respuesta: 'En un despido improcedente decide la empresa, en los cinco días siguientes a la notificación de la sentencia. Si la persona despedida es representante legal de los trabajadores o delegado sindical, decide ella.' },
+    ],
+  },
 ];

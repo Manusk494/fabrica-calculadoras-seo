@@ -12,6 +12,7 @@ import { calcularChile } from './chile-sueldo-liquido';
 import { calcularAguinaldoArgentina } from './argentina-aguinaldo-sac';
 import { calcularFiniquitoMexico, TIPOS_BAJA } from './mexico-finiquito-liquidacion';
 import { calcularDespidoArgentina } from './argentina-indemnizacion-despido';
+import { calcularIndemnizacionDespido, CAUSAS_DESPIDO, type CausaDespido } from './espana-indemnizacion-despido';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -321,6 +322,32 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         : n(v, 'topeConvenio') === 0
           ? 'Importes brutos. No se aplicó el tope de convenio: si tu sueldo lo supera, la indemnización por antigüedad será menor.'
           : 'Importes brutos, antes de aportes y retenciones que correspondan.',
+    };
+  },
+  'espana-indemnizacion-despido': (v) => {
+    const causa = n(v, 'causa') as CausaDespido;
+    const r = calcularIndemnizacionDespido({
+      brutoAnual: n(v, 'brutoAnual'),
+      causa,
+      alta: { anio: n(v, 'anioAlta'), mes: n(v, 'mesAlta'), dia: n(v, 'diaAlta') },
+      cese: { anio: n(v, 'anioCese'), mes: n(v, 'mesCese'), dia: n(v, 'diaCese') },
+      diasPreavisoIncumplido: n(v, 'diasPreavisoIncumplido'),
+    });
+    const dias = r.diasIndemnizacion.toLocaleString('es-ES');
+    return {
+      principal: m('Total bruto estimado', r.total),
+      filas: [
+        m('Salario diario', r.salarioDiario),
+        m(`Indemnización (${dias} días de salario${r.topeAplicado ? ', tope aplicado' : ''})`, r.indemnizacion),
+        m('Parte exenta de IRPF', r.exenta),
+        m('Parte sujeta a IRPF', r.sujetaIrpf),
+        m('Preaviso no concedido (tributa)', r.preaviso),
+      ],
+      nota: causa === CAUSAS_DESPIDO.improcedente
+        ? 'La exención de IRPF exige que la improcedencia se reconozca en conciliación o por resolución judicial. No incluye el finiquito.'
+        : causa === CAUSAS_DESPIDO.objetivo
+          ? 'Importe bruto. Si el despido se declara improcedente, la indemnización es mayor. No incluye el finiquito.'
+          : 'Un despido disciplinario procedente no da derecho a indemnización, pero sí a finiquito.',
     };
   },
 };
