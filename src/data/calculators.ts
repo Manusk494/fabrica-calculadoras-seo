@@ -748,4 +748,57 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Quién decide entre readmisión e indemnización?', respuesta: 'En un despido improcedente decide la empresa, en los cinco días siguientes a la notificación de la sentencia. Si la persona despedida es representante legal de los trabajadores o delegado sindical, decide ella.' },
     ],
   },
+  {
+    slug: 'mexico-prima-vacacional',
+    pais: 'MX',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de vacaciones y prima vacacional (México)',
+    tituloSeo: 'Vacaciones y prima vacacional 2026 México: calculadora',
+    descripcion: 'Calcula cuántos días de vacaciones te tocan en México, cuánto te pagan de prima vacacional y el ISR que te retienen en 2026.',
+    vigencia: '2026 (UMA $ 117.31)',
+    campos: [
+      { id: 'salarioMensual', etiqueta: 'Salario bruto mensual (MXN)', tipo: 'number', valor: 15000, min: 0, paso: 1 },
+      { id: 'aniosServicio', etiqueta: 'Años cumplidos en la empresa', ayuda: 'Al menos 1.', tipo: 'number', valor: 1, min: 1, max: 60, paso: 1 },
+      { id: 'porcentajePrima', etiqueta: 'Prima vacacional (%)', ayuda: 'La ley exige al menos 25 %.', tipo: 'number', valor: 25, min: 25, max: 100, paso: 1 },
+    ],
+    secciones: [
+      {
+        titulo: 'Cuántos días de vacaciones te tocan',
+        parrafos: [
+          'Con un año cumplido son al menos 12 días laborables. Aumentan 2 días por año hasta llegar a 20 en el quinto.',
+          'A partir del sexto año suben 2 días por cada cinco de servicio: 22 días de los 6 a los 10 años, 24 de los 11 a los 15, 26 de los 16 a los 20, y así sucesivamente.',
+        ],
+      },
+      {
+        titulo: 'Cómo se calcula la prima vacacional',
+        parrafos: [
+          'Salario diario (sueldo mensual entre 30) × días de vacaciones × porcentaje de prima. El mínimo legal es 25 %, y es un pago adicional al salario de los días que descansas.',
+          'Con $ 15,000 al mes y un año de antigüedad: $ 500 diarios × 12 días = $ 6,000 de vacaciones, y la prima del 25 % es de $ 1,500.',
+        ],
+      },
+      {
+        titulo: 'Cuánto ISR paga la prima vacacional',
+        parrafos: [
+          'Está exenta hasta el equivalente a 15 UMA al año: $ 1,759.65 en 2026. La calculadora supone que no recibiste otra prima vacacional exenta en el año.',
+          'Sobre el excedente se usa el procedimiento opcional del artículo 174 del Reglamento de la LISR con la tarifa mensual 2026. Tu patrón puede usar el procedimiento general, por lo que tu recibo puede ser distinto.',
+          'No se calcula el ISR del salario de los días de vacaciones ni el subsidio para el empleo.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'Ley Federal del Trabajo, arts. 76 a 81 y 89', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf' },
+      { nombre: 'Ley del ISR, arts. 93 fracción XIV y 96', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf' },
+      { nombre: 'Reglamento de la Ley del ISR, art. 174', url: 'https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LISR_060516.pdf' },
+      { nombre: 'SAT: Anexo 8 de la RMF 2026', url: 'https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf' },
+      { nombre: 'INEGI: valor de la UMA', url: 'https://www.inegi.org.mx/temas/uma/' },
+      { nombre: 'DOF: decreto de desindexación del salario mínimo', url: 'https://dof.gob.mx/nota_detalle.php?codigo=5423663&fecha=27/01/2016' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuándo puedo tomar mis vacaciones?', respuesta: 'La empresa debe concederlas dentro de los seis meses siguientes a cada aniversario laboral.' },
+      { pregunta: '¿Me pueden pagar las vacaciones en lugar de darme los días?', respuesta: 'No. Las vacaciones no pueden cambiarse por dinero. Solo si la relación de trabajo termina se paga la parte proporcional.' },
+      { pregunta: '¿Tengo que tomar todos los días seguidos?', respuesta: 'La ley prevé al menos 12 días continuos, pero tú puedes pedir que se distribuyan en la forma y tiempo que necesites.' },
+      { pregunta: '¿Qué pasa si salgo antes de cumplir un año?', respuesta: 'Te corresponden vacaciones y prima proporcionales al tiempo trabajado. Puedes estimarlas con la calculadora de finiquito.' },
+      { pregunta: '¿Cuánto de la prima vacacional está libre de ISR en 2026?', respuesta: 'Hasta $ 1,759.65, que equivale a 15 UMA de $ 117.31.' },
+    ],
+  },
 ];

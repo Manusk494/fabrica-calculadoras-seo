@@ -13,6 +13,7 @@ import { calcularAguinaldoArgentina } from './argentina-aguinaldo-sac';
 import { calcularFiniquitoMexico, TIPOS_BAJA } from './mexico-finiquito-liquidacion';
 import { calcularDespidoArgentina } from './argentina-indemnizacion-despido';
 import { calcularIndemnizacionDespido, CAUSAS_DESPIDO, type CausaDespido } from './espana-indemnizacion-despido';
+import { calcularPrimaVacacional } from './mexico-prima-vacacional';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -348,6 +349,28 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         : causa === CAUSAS_DESPIDO.objetivo
           ? 'Importe bruto. Si el despido se declara improcedente, la indemnización es mayor. No incluye el finiquito.'
           : 'Un despido disciplinario procedente no da derecho a indemnización, pero sí a finiquito.',
+    };
+  },
+  'mexico-prima-vacacional': (v) => {
+    const salarioMensual = n(v, 'salarioMensual');
+    const r = calcularPrimaVacacional({
+      salarioMensual,
+      aniosServicio: n(v, 'aniosServicio'),
+      porcentajePrima: n(v, 'porcentajePrima'),
+    });
+    return {
+      principal: m('Prima vacacional neta', r.primaNeta),
+      filas: [
+        m('Salario diario', r.salarioDiario),
+        m(`Pago de tus vacaciones (${r.dias} días)`, r.vacaciones),
+        m('Prima vacacional bruta', r.prima),
+        m('Parte exenta de ISR', r.exento),
+        m('Parte gravada', r.gravado),
+        m('ISR estimado de la prima', -r.isr),
+      ],
+      nota: r.isr > 0 && salarioMensual <= LIMITE_SUBSIDIO
+        ? 'No se aplicó el subsidio para el empleo: tu retención real puede ser menor.'
+        : 'El pago de las vacaciones es tu salario normal de esos días y tributa con tu nómina.',
     };
   },
 };
