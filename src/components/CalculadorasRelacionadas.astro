@@ -1,0 +1,32 @@
+---
+import type { Calculadora } from '../data/calculators';
+import { paises } from '../data/countries';
+import { calculadorasRelacionadas } from '../data/relacionadas';
+
+interface Props {
+  calc: Calculadora;
+}
+const { calc } = Astro.props;
+const relacionadas = calculadorasRelacionadas(calc);
+---
+<section class="relacionadas" aria-labelledby="calculadoras-relacionadas">
+  <h2 id="calculadoras-relacionadas">Calculadoras relacionadas</h2>
+  <ul class="grilla">
+    {relacionadas.map((c) => (
+      <li class="tarjeta">
+        <p class="suave">{paises[c.pais].nombre} · {c.categoria}</p>
+        <h3><a href={`/calculadoras/${c.slug}/`}>{c.titulo}</a></h3>
+        <p>{c.descripcion}</p>
+      </li>
+    ))}
+  </ul>
+  <p><a href="/">Ver todas las calculadoras</a></p>
+</section>
+
+<style>
+  .relacionadas { margin-top: 2rem; }
+  ul { list-style: none; margin: 0; padding: 0; align-items: stretch; }
+  li p:first-child { margin: 0 0 .25rem; }
+  li p:last-child { margin-bottom: 0; }
+  li:hover { border-color: var(--acento); }
+</style>

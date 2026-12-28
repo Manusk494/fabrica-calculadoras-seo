@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CalculadorasRelacionadas from '../../components/CalculadorasRelacionadas.astro';
 import { calculadoras, type Calculadora } from '../../data/calculators';
 import { paises } from '../../data/countries';
 import { motores } from '../../lib/calculators/registry';
@@ -92,6 +93,8 @@ const jsonLd = [
       <p>{f.respuesta}</p>
     </details>
   ))}
+
+  <CalculadorasRelacionadas calc={calc} />
 </BaseLayout>
 
 <script>
