@@ -1,0 +1,82 @@
+<div id="banner-cookies" class="banner-cookies" role="dialog" aria-label="Preferencias de cookies" aria-describedby="banner-cookies-texto" tabindex="-1" hidden>
+  <p id="banner-cookies-texto">Usamos cookies analíticas opcionales (Google Analytics) para entender qué calculadoras son más útiles. Puedes cambiar tu elección cuando quieras desde el pie de página. Más información en la <a href="/privacidad/">Política de Privacidad</a>.</p>
+  <div class="banner-cookies-acciones">
+    <button type="button" data-cookies="rejected">Rechazar</button>
+    <button type="button" data-cookies="accepted">Aceptar</button>
+  </div>
+</div>
+
+<script is:inline>
+(function(){
+  var banner=document.getElementById('banner-cookies');
+  var abrir=document.getElementById('preferencias-cookies');
+  if(!banner||!abrir||!window.__actualizarConsentimientoCookies)return;
+  var reabierto=false;
+  function sincronizar(){
+    banner.hidden=window.__leerConsentimientoCookies()!==null;
+  }
+  sincronizar();
+  abrir.hidden=false;
+  abrir.addEventListener('click',function(){
+    reabierto=true;
+    banner.hidden=false;
+    banner.focus();
+  });
+  banner.querySelectorAll('[data-cookies]').forEach(function(boton){
+    boton.addEventListener('click',function(){
+      window.__actualizarConsentimientoCookies(boton.getAttribute('data-cookies'));
+      banner.hidden=true;
+      if(reabierto){reabierto=false;abrir.focus();}
+    });
+  });
+  banner.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&reabierto&&window.__leerConsentimientoCookies()!==null){
+      banner.hidden=true;
+      reabierto=false;
+      abrir.focus();
+    }
+  });
+  window.addEventListener('cookies:cambio',function(){
+    if(!reabierto)sincronizar();
+  });
+})();
+</script>
+
+<style>
+  .banner-cookies {
+    position: fixed; z-index: 1000; left: 50%; bottom: 1rem;
+    transform: translateX(-50%); width: calc(100% - 2rem); max-width: 960px;
+    max-height: calc(100vh - 2rem); overflow-y: auto;
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.25rem; background: var(--tarjeta); color: var(--texto);
+    border: 1px solid var(--borde); border-radius: 10px;
+    box-shadow: 0 4px 20px rgb(23 32 42 / 16%); font-size: .9rem;
+  }
+  .banner-cookies p { margin: 0; flex: 1; }
+  .banner-cookies-acciones { display: flex; gap: .5rem; flex-shrink: 0; }
+  .banner-cookies button {
+    flex: 1; min-width: 6rem; min-height: 44px; padding: .5rem 1rem;
+    font: inherit; font-weight: 600; color: var(--acento);
+    background: var(--tarjeta); border: 1px solid var(--acento);
+    border-radius: 8px; cursor: pointer;
+  }
+  .banner-cookies button:hover { background: var(--fondo); }
+  .banner-cookies button:focus-visible, .banner-cookies:focus-visible {
+    outline: 3px solid var(--acento); outline-offset: 2px;
+  }
+  @media (max-width: 640px) {
+    .banner-cookies {
+      bottom: 0; width: 100%; flex-direction: column; align-items: stretch;
+      gap: .75rem; padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+      border-radius: 10px 10px 0 0;
+    }
+    .banner-cookies-acciones { width: 100%; }
+  }
+  @media print { .banner-cookies { display: none; } }
+  @media screen {
+    :global(body:has(.banner-cookies:not([hidden]))) { padding-bottom: 10rem; }
+  }
+  @media screen and (max-width: 640px) {
+    :global(body:has(.banner-cookies:not([hidden]))) { padding-bottom: 15rem; }
+  }
+</style>

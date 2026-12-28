@@ -1,5 +1,7 @@
 ---
 import SeoHead from '../components/SeoHead.astro';
+import BannerCookies from '../components/BannerCookies.astro';
+import { usarAnalitica } from '../lib/analytics';
 import '../styles/global.css';
 
 interface Props {
@@ -9,7 +11,8 @@ interface Props {
   noindex?: boolean;
   jsonLd?: object[];
 }
-const { locale = 'es-ES' } = Astro.props;
+const { locale = 'es-ES', noindex = false } = Astro.props;
+const mostrarCookies = usarAnalitica(Astro.url.pathname, noindex);
 ---
 <!doctype html>
 <html lang={locale}>
@@ -33,8 +36,19 @@ const { locale = 'es-ES' } = Astro.props;
         <a href="/acerca/">Acerca de</a>
         <a href="/privacidad/">Política de Privacidad</a>
         <a href="/aviso-legal/">Aviso Legal</a>
+        {mostrarCookies && <button type="button" id="preferencias-cookies" class="preferencias-cookies" aria-controls="banner-cookies" hidden>Preferencias de cookies</button>}
       </div>
       <p>Resultados orientativos: no sustituyen el asesoramiento profesional ni la liquidación oficial.</p>
     </footer>
+    {mostrarCookies && <BannerCookies />}
   </body>
 </html>
+
+<style>
+  .preferencias-cookies {
+    padding: 0; border: 0; background: none; font: inherit;
+    color: var(--suave); cursor: pointer;
+  }
+  .preferencias-cookies:hover { color: var(--acento); text-decoration: underline; }
+  .preferencias-cookies:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+</style>

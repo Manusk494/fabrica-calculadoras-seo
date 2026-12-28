@@ -1,5 +1,6 @@
 ---
 import { paises } from '../data/countries';
+import { gaId, usarAnalitica, scriptConsentimiento } from '../lib/analytics';
 
 interface Props {
   titulo: string;
@@ -11,10 +12,7 @@ interface Props {
 const { titulo, descripcion, locale = 'es-ES', noindex = false, jsonLd = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const alternativas = [...Object.values(paises).map((p) => p.hreflang), 'x-default'];
-// El ID de medición de GA4 es público. Se puede reemplazar con PUBLIC_GA_MEASUREMENT_ID al compilar.
-const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID || 'G-CCFQR8H48L').trim();
-const esDashboard = /^\/dashboard(?:\/|\.html|$)/.test(Astro.url.pathname);
-const usarGa = !noindex && !esDashboard && /^G-[A-Z0-9]+$/.test(gaId);
+const usarGa = usarAnalitica(Astro.url.pathname, noindex);
 ---
 <title>{titulo}</title>
 <meta name="description" content={descripcion} />
@@ -33,9 +31,4 @@ const usarGa = !noindex && !esDashboard && /^G-[A-Z0-9]+$/.test(gaId);
   <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
 ))}
 
-{usarGa && (
-  <Fragment>
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-    <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`} />
-  </Fragment>
-)}
+{usarGa && <script is:inline id="consentimiento-ga4" set:html={scriptConsentimiento(gaId)} />}
