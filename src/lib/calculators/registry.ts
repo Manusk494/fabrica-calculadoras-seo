@@ -14,6 +14,7 @@ import { calcularFiniquitoMexico, TIPOS_BAJA } from './mexico-finiquito-liquidac
 import { calcularDespidoArgentina } from './argentina-indemnizacion-despido';
 import { calcularIndemnizacionDespido, CAUSAS_DESPIDO, type CausaDespido } from './espana-indemnizacion-despido';
 import { calcularPrimaVacacional } from './mexico-prima-vacacional';
+import { calcularVacacionesArgentina } from './argentina-vacaciones';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -371,6 +372,23 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
       nota: r.isr > 0 && salarioMensual <= LIMITE_SUBSIDIO
         ? 'No se aplicó el subsidio para el empleo: tu retención real puede ser menor.'
         : 'El pago de las vacaciones es tu salario normal de esos días y tributa con tu nómina.',
+    };
+  },
+  'argentina-vacaciones': (v) => {
+    const r = calcularVacacionesArgentina({
+      sueldoMensual: n(v, 'sueldoMensual'),
+      diasSegunAntiguedad: n(v, 'diasSegunAntiguedad'),
+      cumpleMinimo: Boolean(v.cumpleMinimo),
+      diasTrabajados: n(v, 'diasTrabajados'),
+    });
+    return {
+      principal: m('Pago de vacaciones (bruto)', r.pagoVacaciones),
+      filas: [
+        m(`Valor de cada día de vacaciones (${r.dias} días en total)`, r.valorDia),
+        m('Sueldo normal por esos días', r.sueldoMismosDias),
+        m('Plus vacacional (bruto)', r.plusVacacional),
+      ],
+      nota: 'Importes brutos: no descuentan aportes ni Impuesto a las Ganancias. El pago de vacaciones reemplaza al sueldo de esos días, no se suma a él.',
     };
   },
 };

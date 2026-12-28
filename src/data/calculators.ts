@@ -801,4 +801,53 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Cuánto de la prima vacacional está libre de ISR en 2026?', respuesta: 'Hasta $ 1,759.65, que equivale a 15 UMA de $ 117.31.' },
     ],
   },
+  {
+    slug: 'argentina-vacaciones',
+    pais: 'AR',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de vacaciones y plus vacacional (Argentina)',
+    tituloSeo: 'Vacaciones y plus vacacional Argentina 2026: calculadora',
+    descripcion: 'Calculá cuántos días de vacaciones te corresponden y cuánto se cobra, con el plus vacacional, según la Ley de Contrato de Trabajo.',
+    vigencia: 'vacaciones 2026 (LCT con las modificaciones de la Ley 27.802)',
+    campos: [
+      { id: 'sueldoMensual', etiqueta: 'Sueldo bruto mensual al tomar las vacaciones (ARS)', tipo: 'number', valor: 2000000, min: 0, paso: 1 },
+      { id: 'diasSegunAntiguedad', etiqueta: 'Antigüedad al 31 de diciembre', tipo: 'select', valor: 14, opciones: [
+        { valor: 14, texto: 'Hasta 5 años (14 días)' },
+        { valor: 21, texto: 'Más de 5 y hasta 10 años (21 días)' },
+        { valor: 28, texto: 'Más de 10 y hasta 20 años (28 días)' },
+        { valor: 35, texto: 'Más de 20 años (35 días)' },
+      ] },
+      { id: 'cumpleMinimo', etiqueta: 'Trabajé al menos la mitad de los días hábiles del año', tipo: 'checkbox', valor: true },
+      { id: 'diasTrabajados', etiqueta: 'Días efectivamente trabajados', tipo: 'number', valor: 100, min: 0, max: 183, paso: 1, ayuda: 'Solo se usa si no llegaste a la mitad de los días hábiles.' },
+    ],
+    secciones: [
+      {
+        titulo: 'Cuántos días de vacaciones te corresponden',
+        parrafos: [
+          'Son días corridos según la antigüedad que tengas al 31 de diciembre: 14 hasta 5 años, 21 con más de 5 y hasta 10, 28 con más de 10 y hasta 20, y 35 con más de 20.',
+          'Para acceder al plazo completo hay que haber trabajado al menos la mitad de los días hábiles del año. Si no, corresponde un día de descanso por cada 20 días de trabajo efectivo.',
+        ],
+      },
+      {
+        titulo: 'Cómo se calcula el pago y el plus vacacional',
+        parrafos: [
+          'Con sueldo mensual, cada día de vacaciones vale el sueldo dividido 25. El plus vacacional es la diferencia con el valor de esos mismos días calculados sobre 30.',
+          'Ejemplo: con $ 1.500.000 y 14 días, las vacaciones son $ 840.000; el sueldo normal por esos días sería $ 700.000 y el plus, $ 140.000.',
+          'El resultado es bruto y supone un sueldo fijo. No contempla comisiones u otros conceptos variables, pago por día o por hora, mejoras de convenio colectivo ni la indemnización por vacaciones no gozadas. Tu recibo puede usar otro criterio para descontar los días del mes.',
+          'No estima el neto: los aportes y su tope se aplican sobre toda la remuneración del mes, no solo sobre las vacaciones.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'InfoLEG: Ley de Contrato de Trabajo, arts. 150 a 157', url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm' },
+      { nombre: 'Argentina.gob.ar: Ley 27.802, art. 41', url: 'https://www.argentina.gob.ar/normativa/nacional/norma-423680/texto' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuándo se pueden tomar las vacaciones?', respuesta: 'El empleador debe otorgarlas entre el 1 de octubre y el 30 de abril del año siguiente, aunque las partes pueden acordar otro período. La fecha se avisa por escrito con al menos 30 días de anticipación, salvo que el convenio fije otro sistema.' },
+      { pregunta: '¿Se pueden fraccionar las vacaciones?', respuesta: 'Sí, siempre que cada tramo tenga al menos 7 días.' },
+      { pregunta: '¿Cuándo se cobran?', respuesta: 'La retribución de las vacaciones se paga al inicio del período de descanso.' },
+      { pregunta: '¿Puedo cobrarlas en lugar de tomarlas?', respuesta: 'No. Las vacaciones no se compensan en dinero. La excepción es la extinción del contrato, en la que se paga una indemnización proporcional al tiempo trabajado en el año.' },
+      { pregunta: '¿Qué día empiezan las vacaciones?', respuesta: 'Comienzan un lunes, o el siguiente día hábil si es feriado. Si trabajás en días inhábiles, empiezan al día siguiente de tu descanso semanal, o el siguiente hábil si es feriado.' },
+    ],
+  },
 ];
