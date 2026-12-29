@@ -15,6 +15,7 @@ import { calcularDespidoArgentina } from './argentina-indemnizacion-despido';
 import { calcularIndemnizacionDespido, CAUSAS_DESPIDO, type CausaDespido } from './espana-indemnizacion-despido';
 import { calcularPrimaVacacional } from './mexico-prima-vacacional';
 import { calcularVacacionesArgentina } from './argentina-vacaciones';
+import { calcularLicenciaUruguay } from './uruguay-licencia-salario-vacacional';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -389,6 +390,29 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         m('Plus vacacional (bruto)', r.plusVacacional),
       ],
       nota: 'Importes brutos: no descuentan aportes ni Impuesto a las Ganancias. El pago de vacaciones reemplaza al sueldo de esos días, no se suma a él.',
+    };
+  },
+  'uruguay-licencia-salario-vacacional': (v) => {
+    const r = calcularLicenciaUruguay({
+      salarioNominal: n(v, 'salarioNominal'),
+      aniosAntiguedad: n(v, 'aniosAntiguedad'),
+      mesesTrabajados: n(v, 'mesesTrabajados'),
+      diasATomar: n(v, 'diasATomar'),
+      hijos: n(v, 'hijos'),
+      porcentajeDeduccionHijos: n(v, 'porcentajeDeduccionHijos') as 50 | 100,
+      conyugeACargo: Boolean(v.conyugeACargo),
+    });
+    const dias = r.dias.toLocaleString('es-UY');
+    return {
+      principal: m('Salario vacacional (antes de IRPF)', r.salarioVacacional),
+      filas: [
+        m('Jornal líquido de vacaciones', r.jornalLiquido),
+        m(`Sueldo nominal de la licencia (${dias} días)`, r.pagoLicencia),
+        p('Tasa de IRPF del salario vacacional', r.tasaIrpf),
+        m('IRPF estimado del salario vacacional', -r.irpfVacacional),
+        m('Salario vacacional después de IRPF', r.vacacionalDespuesIrpf),
+      ],
+      nota: `Te corresponden ${r.diasCorresponden.toLocaleString('es-UY')} días de licencia. El sueldo de esos días reemplaza al habitual y tiene los descuentos normales.`,
     };
   },
 };

@@ -850,4 +850,61 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Qué día empiezan las vacaciones?', respuesta: 'Comienzan un lunes, o el siguiente día hábil si es feriado. Si trabajás en días inhábiles, empiezan al día siguiente de tu descanso semanal, o el siguiente hábil si es feriado.' },
     ],
   },
+  {
+    slug: 'uruguay-licencia-salario-vacacional',
+    pais: 'UY',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de licencia y salario vacacional (Uruguay)',
+    tituloSeo: 'Salario vacacional y licencia Uruguay 2026',
+    descripcion: 'Calculá tus días de licencia y tu salario vacacional en Uruguay, con antigüedad, año incompleto y el IRPF estimado.',
+    vigencia: '2026 (BPC $ 6.864)',
+    campos: [
+      { id: 'salarioNominal', etiqueta: 'Sueldo nominal mensual (UYU)', ayuda: 'Para trabajadores mensuales con sueldo fijo.', tipo: 'number', valor: 80000, min: 0, paso: 1 },
+      { id: 'aniosAntiguedad', etiqueta: 'Años de antigüedad', ayuda: 'Cumplidos en el año que generó la licencia.', tipo: 'number', valor: 0, min: 0, max: 60, paso: 1 },
+      { id: 'mesesTrabajados', etiqueta: 'Meses trabajados en el año que generó la licencia', tipo: 'number', valor: 12, min: 0, max: 12, paso: 1 },
+      { id: 'diasATomar', etiqueta: 'Días de licencia que vas a tomar', ayuda: 'Dejá 0 para calcular todos los que te corresponden.', tipo: 'number', valor: 0, min: 0, paso: 0.01 },
+      { id: 'hijos', etiqueta: 'Hijos menores a cargo', tipo: 'number', valor: 0, min: 0, max: 20, paso: 1 },
+      { id: 'porcentajeDeduccionHijos', etiqueta: 'Deducción por hijos que te corresponde', tipo: 'select', valor: 100, opciones: reparto },
+      { id: 'conyugeACargo', etiqueta: 'Tengo cónyuge o concubino a cargo (sin cobertura SNIS propia)', tipo: 'checkbox', valor: false },
+    ],
+    secciones: [
+      {
+        titulo: 'Cuántos días de licencia corresponden',
+        parrafos: [
+          'En la actividad privada son 20 días al año como mínimo. Si no trabajaste todos los meses, se calculan 1,66 días por mes trabajado.',
+          'Por antigüedad en la misma empresa se suma 1 día al quinto año, 2 al octavo, 3 al duodécimo y así cada cuatro años.',
+          'La licencia generada en un año se goza en el siguiente. Los feriados no se computan, salvo que un convenio colectivo disponga otra cosa.',
+        ],
+      },
+      {
+        titulo: 'Cómo se calcula el salario vacacional',
+        parrafos: [
+          'Es como mínimo el 100 % del jornal líquido de vacaciones: tu sueldo con los descuentos, dividido entre 30 y multiplicado por los días de licencia.',
+          'Se cobra además del sueldo de los días de licencia y no lleva aportes a la seguridad social.',
+          'Sí paga IRPF, por separado de tus otros ingresos, con tu tasa marginal más alta. Si tus otros ingresos no generan impuesto, la tasa es cero. La retención de tu recibo puede diferir de esta estimación y se corrige en el ajuste anual.',
+        ],
+      },
+      {
+        titulo: 'Qué no contempla',
+        parrafos: [
+          'No calcula jornaleros, sueldos variables, construcción, porcentajes mejorados por convenio, otros ingresos, la opción de núcleo familiar ni el egreso de la empresa.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'IMPO: Ley 12.590, licencias anuales', url: 'https://www.impo.com.uy/bases/leyes/12590-1958' },
+      { nombre: 'MTSS: preguntas frecuentes laborales', url: 'https://www.gub.uy/ministerio-trabajo-seguridad-social/institucional/preguntas-frecuentes/materia-laboral' },
+      { nombre: 'MTSS: régimen de licencia', url: 'https://www.gub.uy/ministerio-trabajo-seguridad-social/institucional/derecho-laboral-uruguayo/regimen-licencia' },
+      { nombre: 'IMPO: Decreto 615/989, salario vacacional', url: 'https://www.impo.com.uy/bases/decretos/615-1989' },
+      { nombre: 'IMPO: Decreto 148/007, art. 55 bis', url: 'https://www.impo.com.uy/bases/decretos/148-2007/55_BIS' },
+      { nombre: 'DGI: IRPF para trabajadores dependientes', url: 'https://www.gub.uy/direccion-general-impositiva/comunicacion/publicaciones/irpf-para-trabajadores-dependientes' },
+      { nombre: 'BPS: Comunicado 21/2026, ajuste anual de IRPF', url: 'https://www.bps.gub.uy/bps/file/24904/1/2026---comunicado-21---ajuste-anual-irpf-2026-trabajadores-dependientes.pdf' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuándo se paga el salario vacacional?', respuesta: 'Antes del inicio de la licencia. Si la licencia se fracciona, se paga en proporción a los días de cada período.' },
+      { pregunta: '¿El salario vacacional tiene descuentos?', respuesta: 'No lleva aportes a la seguridad social, pero sí paga IRPF cuando tus otros ingresos del trabajo generan impuesto.' },
+      { pregunta: '¿Puedo cobrar la licencia sin tomarla?', respuesta: 'No. La licencia es irrenunciable y no se puede cambiar por dinero mientras sigue la relación laboral. Si te vas de la empresa, se paga la licencia no gozada.' },
+      { pregunta: '¿Se puede fraccionar la licencia?', respuesta: 'Como regla se toma en un período continuo. Un convenio colectivo aprobado puede dividirla en dos, sin que ninguno tenga menos de 10 días. Los trabajadores rurales tienen reglas propias.' },
+    ],
+  },
 ];
