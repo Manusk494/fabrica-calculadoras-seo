@@ -17,6 +17,7 @@ import { calcularPrimaVacacional } from './mexico-prima-vacacional';
 import { calcularVacacionesArgentina } from './argentina-vacaciones';
 import { calcularLicenciaUruguay } from './uruguay-licencia-salario-vacacional';
 import { calcularHipoteca, type TipoInteres } from './espana-hipoteca';
+import { calcularIva } from './mexico-iva';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -436,6 +437,19 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         m('Total a devolver', r.totalPagado),
       ],
       nota: `TIN aplicado: ${r.tin.toLocaleString('es-ES')} % durante ${r.meses} meses. No incluye seguros, comisiones ni gastos.`,
+    };
+  },
+  'mexico-iva': (v) => {
+    const incluyeIva = Boolean(v.incluyeIva);
+    const r = calcularIva({ importe: n(v, 'importe'), tasa: n(v, 'tasa'), incluyeIva });
+    const subtotal = m('Precio sin IVA', r.subtotal);
+    const total = m('Total con IVA', r.total);
+    return {
+      principal: incluyeIva ? subtotal : total,
+      filas: [incluyeIva ? total : subtotal, m(`IVA (${r.tasa} %)`, r.iva)],
+      nota: r.tasa === 8
+        ? 'La tasa de 8 % solo aplica si se cumplen los requisitos del estímulo fronterizo.'
+        : undefined,
     };
   },
 };

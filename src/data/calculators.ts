@@ -957,4 +957,57 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Qué interés de demora se aplica si no pago?', respuesta: 'En préstamos a personas físicas garantizados con hipoteca sobre un inmueble residencial, el interés del préstamo más 3 puntos, solo sobre el principal vencido y pendiente.' },
     ],
   },
+  {
+    slug: 'mexico-iva',
+    pais: 'MX',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de IVA: 16 % y 8 % fronterizo (México)',
+    tituloSeo: 'Calculadora de IVA México 2027: 16 % y 8 % frontera',
+    descripcion: 'Agrega o desglosa el IVA en México con la tasa general de 16 % o la de 8 % de la región fronteriza norte y sur.',
+    vigencia: '2026 y 2027 (estímulo de 8 % hasta el 31/12/2027)',
+    campos: [
+      { id: 'importe', etiqueta: 'Importe (MXN)', tipo: 'number', valor: 1000, min: 0, paso: 0.01 },
+      { id: 'tasa', etiqueta: 'Tasa de IVA', tipo: 'select', valor: 16, opciones: [
+        { valor: 16, texto: '16 % (general)' },
+        { valor: 8, texto: '8 % (estímulo región fronteriza)' },
+      ] },
+      { id: 'incluyeIva', etiqueta: 'El importe ya incluye IVA', tipo: 'checkbox', valor: false },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo agregar o desglosar el IVA',
+        parrafos: [
+          'Para agregarlo, multiplica el precio sin impuesto por 0.16 (o 0.08) y súmalo. Con $ 1,000 al 16 %, el IVA es de $ 160 y el total de $ 1,160.',
+          'Para desglosarlo de un precio que ya lo incluye, divide entre 1.16 (o 1.08). Con $ 100 al 16 %, el precio sin IVA es de $ 86.21 y el impuesto de $ 13.79. No sirve restar el 16 % al total.',
+        ],
+      },
+      {
+        titulo: 'Cuándo aplica el 8 % en la frontera',
+        parrafos: [
+          'Es un estímulo fiscal para la venta de bienes, los servicios independientes y el arrendamiento en locales o establecimientos de la región fronteriza norte o sur. Está vigente hasta el 31 de diciembre de 2027.',
+          'La entrega del bien o la prestación del servicio debe ocurrir en la región, y quien cobra debe cumplir los requisitos, entre ellos presentar un aviso ante el SAT en el plazo señalado.',
+          'La región comprende solo ciertos municipios: en el norte, de Baja California, Sonora, Chihuahua, Coahuila, Nuevo León y Tamaulipas; en el sur, de Quintana Roo, Chiapas, Campeche y Tabasco. Consulta la lista en cada decreto.',
+          'No aplica, entre otros casos, a las importaciones, la venta de inmuebles o de bienes intangibles ni a los contenidos o servicios digitales previstos en los decretos. Hay más exclusiones según la región y el contribuyente.',
+        ],
+      },
+      {
+        titulo: 'Qué no calcula',
+        parrafos: [
+          'No determina si tu operación está gravada a tasa 0 % o exenta, ni calcula retenciones, IEPS, IVA acreditable o la declaración mensual. Redondea a centavos sobre el importe total; una factura con varios conceptos puede diferir en centavos.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'Ley del IVA, art. 1o', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf' },
+      { nombre: 'Decreto de estímulos fiscales región fronteriza norte', url: 'https://sidof.segob.gob.mx/notas/docFuente/5547485' },
+      { nombre: 'Decreto de estímulos fiscales región fronteriza sur', url: 'https://sidof.segob.gob.mx/notas/docFuente/5609182' },
+      { nombre: 'DOF 28/12/2026: prórroga de los estímulos hasta 2027', url: 'https://dof.gob.mx/nota_detalle.php?codigo=5809123&fecha=28/12/2026' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuál es la tasa de IVA en México?', respuesta: 'La tasa general es de 16 %. Algunos bienes y servicios tienen tasa 0 % o están exentos, y en la región fronteriza puede aplicarse un estímulo que deja la tasa en 8 %.' },
+      { pregunta: '¿Hasta cuándo está vigente el IVA de 8 % en la frontera?', respuesta: 'Hasta el 31 de diciembre de 2027, según el decreto publicado en el DOF el 28 de diciembre de 2026.' },
+      { pregunta: '¿Basta con estar en un municipio fronterizo para cobrar 8 %?', respuesta: 'No. Hay que cumplir los requisitos del decreto, como entregar el bien o prestar el servicio en la región y presentar el aviso ante el SAT, y no caer en sus exclusiones.' },
+      { pregunta: '¿Cómo saco el IVA de un total?', respuesta: 'Divide el total entre 1.16 para obtener el precio sin IVA y réstalo del total. Con la tasa fronteriza, divide entre 1.08.' },
+    ],
+  },
 ];
