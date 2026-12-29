@@ -15,4 +15,5 @@ export * from './espana-indemnizacion-despido';
 export * from './mexico-prima-vacacional';
 export * from './argentina-vacaciones';
 export * from './uruguay-licencia-salario-vacacional';
+export * from './espana-hipoteca';
 export * from './registry';

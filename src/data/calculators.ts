@@ -907,4 +907,54 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Se puede fraccionar la licencia?', respuesta: 'Como regla se toma en un período continuo. Un convenio colectivo aprobado puede dividirla en dos, sin que ninguno tenga menos de 10 días. Los trabajadores rurales tienen reglas propias.' },
     ],
   },
+  {
+    slug: 'espana-hipoteca',
+    pais: 'ES',
+    categoria: 'Ahorro e Inversión',
+    titulo: 'Cuota de hipoteca (sistema francés)',
+    tituloSeo: 'Calculadora de hipoteca España: cuota mensual',
+    descripcion: 'Calcula la cuota de tu hipoteca con el sistema francés, a tipo fijo o variable (euríbor + diferencial): intereses totales y capital pendiente.',
+    vigencia: '2026 (euríbor a 12 meses de noviembre: 3,314 %)',
+    campos: [
+      { id: 'importe', etiqueta: 'Importe del préstamo (EUR)', tipo: 'number', valor: 150000, min: 1000, max: 100000000, paso: 1 },
+      { id: 'anios', etiqueta: 'Plazo (años)', tipo: 'number', valor: 25, min: 1, max: 50, paso: 1 },
+      { id: 'tipoInteres', etiqueta: 'Tipo de interés', tipo: 'select', valor: 1, opciones: [{ valor: 1, texto: 'Fijo' }, { valor: 2, texto: 'Variable (euríbor + diferencial)' }] },
+      { id: 'tin', etiqueta: 'TIN anual (%), si es fijo', ayuda: 'El de tu oferta. El valor inicial es solo un ejemplo.', tipo: 'number', valor: 3, min: 0, max: 30, paso: 0.001 },
+      { id: 'euribor', etiqueta: 'Euríbor (%), si es variable', ayuda: 'A 12 meses, noviembre de 2026. Cámbialo por el de tu revisión.', tipo: 'number', valor: 3.314, min: -5, max: 20, paso: 0.001 },
+      { id: 'diferencial', etiqueta: 'Diferencial (%), si es variable', ayuda: 'El de tu oferta. El valor inicial es solo un ejemplo.', tipo: 'number', valor: 0.75, min: 0, max: 10, paso: 0.001 },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo funciona el sistema francés',
+        parrafos: [
+          'La cuota mensual es constante mientras no cambie el tipo de interés. Se calcula como C · i / (1 − (1 + i)^−n), donde C es el capital, i el TIN anual dividido entre 12 y n el número de meses.',
+          'Al principio gran parte de la cuota son intereses y poca amortización. Con cada pago baja el capital pendiente, así que los intereses disminuyen y la amortización crece.',
+        ],
+      },
+      {
+        titulo: 'Tipo fijo y tipo variable',
+        parrafos: [
+          'En la hipoteca fija el interés no cambia. En la variable se revisa cada cierto tiempo, normalmente sumando un diferencial al euríbor, y la cuota se recalcula con el capital y el plazo que quedan.',
+          'Para la variable, el resultado supone que el euríbor se mantiene durante toda la vida del préstamo. Es una fotografía de la cuota actual, no una previsión.',
+        ],
+      },
+      {
+        titulo: 'Qué no incluye esta estimación',
+        parrafos: [
+          'No incluye seguros, comisiones, productos vinculados, tasación, impuestos ni gastos de la compraventa, por lo que no calcula la TAE. Tampoco contempla carencias, tramos mixtos ni amortizaciones anticipadas.',
+          'Los totales se calculan sin redondear cada cuota. El cuadro de tu banco puede diferir en céntimos o por el cómputo de días.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'BOE: Banco de España, tipos de referencia de noviembre de 2026', url: 'https://www.boe.es/boe/dias/2026/12/02/pdfs/BOE-A-2026-25354.pdf' },
+      { nombre: 'BOE: Ley 5/2019, de contratos de crédito inmobiliario', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuánto pago al mes por una hipoteca de 150.000 € a 25 años?', respuesta: 'Con un TIN fijo del 3 % la cuota es de 711,32 € al mes y los intereses totales suman 63.395,09 €. Con otro tipo de interés el resultado cambia.' },
+      { pregunta: '¿Cuánto me pueden cobrar por amortizar antes de tiempo?', respuesta: 'La Ley 5/2019 limita la comisión sobre el capital reembolsado. En tipo fijo: hasta 2 % en los 10 primeros años y 1,5 % después. En variable, según el contrato: hasta 0,25 % los 3 primeros años o hasta 0,15 % los 5 primeros. Solo se cobra si está pactada y no puede superar la pérdida financiera del banco. Los contratos anteriores al 16 de junio de 2019 pueden tener otras condiciones.' },
+      { pregunta: '¿Puede ser negativo el interés de una hipoteca variable?', respuesta: 'No. En los préstamos a tipo variable regulados por la Ley 5/2019 el interés no puede ser negativo, y tampoco se puede pactar un suelo.' },
+      { pregunta: '¿Qué interés de demora se aplica si no pago?', respuesta: 'En préstamos a personas físicas garantizados con hipoteca sobre un inmueble residencial, el interés del préstamo más 3 puntos, solo sobre el principal vencido y pendiente.' },
+    ],
+  },
 ];

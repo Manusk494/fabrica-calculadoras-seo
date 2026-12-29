@@ -16,6 +16,7 @@ import { calcularIndemnizacionDespido, CAUSAS_DESPIDO, type CausaDespido } from 
 import { calcularPrimaVacacional } from './mexico-prima-vacacional';
 import { calcularVacacionesArgentina } from './argentina-vacaciones';
 import { calcularLicenciaUruguay } from './uruguay-licencia-salario-vacacional';
+import { calcularHipoteca, type TipoInteres } from './espana-hipoteca';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -413,6 +414,28 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         m('Salario vacacional después de IRPF', r.vacacionalDespuesIrpf),
       ],
       nota: `Te corresponden ${r.diasCorresponden.toLocaleString('es-UY')} días de licencia. El sueldo de esos días reemplaza al habitual y tiene los descuentos normales.`,
+    };
+  },
+  'espana-hipoteca': (v) => {
+    const r = calcularHipoteca({
+      importe: n(v, 'importe'),
+      anios: n(v, 'anios'),
+      tipoInteres: n(v, 'tipoInteres') as TipoInteres,
+      tin: n(v, 'tin'),
+      euribor: n(v, 'euribor'),
+      diferencial: n(v, 'diferencial'),
+    });
+    return {
+      principal: m('Cuota mensual', r.cuota),
+      filas: [
+        m('Intereses de la primera cuota', r.primerInteres),
+        m('Amortización de la primera cuota', r.primeraAmortizacion),
+        m('Intereses del primer año', r.interesesPrimerAnio),
+        m('Capital pendiente tras 12 cuotas', r.pendienteTrasPrimerAnio),
+        m('Intereses totales', r.totalIntereses),
+        m('Total a devolver', r.totalPagado),
+      ],
+      nota: `TIN aplicado: ${r.tin.toLocaleString('es-ES')} % durante ${r.meses} meses. No incluye seguros, comisiones ni gastos.`,
     };
   },
 };
