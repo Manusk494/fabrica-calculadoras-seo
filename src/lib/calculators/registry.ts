@@ -19,6 +19,7 @@ import { calcularLicenciaUruguay } from './uruguay-licencia-salario-vacacional';
 import { calcularHipoteca, type TipoInteres } from './espana-hipoteca';
 import { calcularIva } from './mexico-iva';
 import { calcularIvaArgentina } from './argentina-iva';
+import { calcularIvaEspana } from './espana-iva';
 import { calcularMonotributo, ACTIVIDADES, CONDICIONES } from './argentina-monotributo';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
@@ -490,6 +491,17 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         m('Margen de ingresos antes del tope', r.margenIngresos),
       ],
       nota: `Categoría determinada por: ${r.determinadaPor.join(', ')}. Valores vigentes desde el 01/08/2026.`,
+    };
+  },
+  'espana-iva': (v) => {
+    const incluyeIva = Boolean(v.incluyeIva);
+    const r = calcularIvaEspana({ importe: n(v, 'importe'), tipo: n(v, 'tipo'), incluyeIva });
+    const base = m('Base imponible (sin IVA)', r.base);
+    const total = m('Total con IVA', r.total);
+    return {
+      principal: incluyeIva ? base : total,
+      filas: [incluyeIva ? total : base, m(`Cuota de IVA (${r.tipo} %)`, r.cuota)],
+      nota: r.tipo === 21 ? undefined : 'Este tipo solo se aplica a las operaciones que indica el art. 91 de la Ley del IVA.',
     };
   },
 };

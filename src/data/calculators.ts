@@ -1124,4 +1124,57 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Hay un monto a partir del cual cambia la alícuota?', respuesta: 'El art. 28 no fija un tope de importe para pasar de una alícuota a otra: depende del tipo de bien o servicio y, en algunos casos, de quién compra.' },
     ],
   },
+  {
+    slug: 'espana-iva',
+    pais: 'ES',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de IVA: 21 %, 10 % y 4 % (España)',
+    tituloSeo: 'Calculadora de IVA España: 21 %, 10 % y 4 %',
+    descripcion: 'Añade o desglosa el IVA en España con el tipo general del 21 %, el reducido del 10 % o el superreducido del 4 %.',
+    vigencia: '2026 (revisado el 30/12/2026)',
+    campos: [
+      { id: 'importe', etiqueta: 'Importe (EUR)', tipo: 'number', valor: 100, min: 0, paso: 0.01 },
+      { id: 'tipo', etiqueta: 'Tipo de IVA', tipo: 'select', valor: 21, opciones: [
+        { valor: 21, texto: '21 % (general)' },
+        { valor: 10, texto: '10 % (reducido)' },
+        { valor: 4, texto: '4 % (superreducido)' },
+      ] },
+      { id: 'incluyeIva', etiqueta: 'El importe ya incluye IVA', tipo: 'checkbox', valor: false },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo añadir o desglosar el IVA',
+        parrafos: [
+          'Para añadirlo, multiplica la base imponible por 0,21 (0,10 o 0,04) y suma el resultado. Con 100 € al 21 %, la cuota es de 21 € y el total de 121 €.',
+          'Para desglosarlo de un precio que ya lo incluye, divide entre 1,21 (1,10 o 1,04). Con 100 € al 21 %, la base es de 82,64 € y la cuota de 17,36 €. No sirve restar el 21 % al total.',
+        ],
+      },
+      {
+        titulo: 'Qué tipo de IVA corresponde',
+        parrafos: [
+          'El 21 % es el tipo general: se aplica a todo lo que la ley no incluye en un tipo reducido ni declara exento.',
+          'El 10 % alcanza, entre otros, a la mayoría de los alimentos, el agua, el transporte de viajeros, la hostelería y los restaurantes, y la venta de viviendas nuevas. Las bebidas alcohólicas y los refrescos, zumos y gaseosas con azúcares o edulcorantes añadidos tributan al 21 %.',
+          'El 4 % se aplica, entre otros, al pan común, la leche, los quesos, los huevos, las frutas, verduras, legumbres y cereales naturales, los aceites de oliva, los libros y periódicos que no sean fundamentalmente publicidad y los medicamentos de uso humano.',
+          'Cada categoría tiene condiciones y excepciones: comprueba los artículos 90 y 91 de la Ley del IVA.',
+        ],
+      },
+      {
+        titulo: 'Qué no calcula',
+        parrafos: [
+          'No sirve para Canarias, Ceuta ni Melilla, donde no se aplica el IVA. Tampoco calcula el recargo de equivalencia, retenciones de IRPF, el tipo del 0 %, exenciones, tipos temporales ni la liquidación del modelo 303.',
+          'Redondea a céntimos sobre el importe total; una factura con varios conceptos puede diferir en algún céntimo.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'BOE: Ley 37/1992 del IVA, arts. 3, 90 y 91', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740' },
+      { nombre: 'Agencia Tributaria: tipos impositivos en el IVA 2026', url: 'https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/IVA_reperc/Tipos_IVA_2026_26_02_2026.pdf' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuáles son los tipos de IVA en España?', respuesta: 'El general del 21 %, el reducido del 10 % y el superreducido del 4 %. La ley prevé además un 0 % para ciertos donativos a entidades sin fines lucrativos, así como operaciones exentas.' },
+      { pregunta: '¿Cómo calculo el precio sin IVA?', respuesta: 'Divide el precio final entre 1,21 si lleva el 21 %, entre 1,10 si lleva el 10 % o entre 1,04 si lleva el 4 %.' },
+      { pregunta: '¿Qué IVA llevan los alimentos?', respuesta: 'En general, el 10 %. Los básicos, como el pan común, la leche, los huevos, la fruta, la verdura o el aceite de oliva, llevan el 4 %. Las bebidas alcohólicas y los refrescos azucarados o edulcorados, el 21 %.' },
+      { pregunta: '¿Se paga IVA en Canarias, Ceuta y Melilla?', respuesta: 'No. Quedan fuera del territorio de aplicación del IVA y tienen su propia imposición indirecta: el IGIC en Canarias y el IPSI en Ceuta y Melilla.' },
+    ],
+  },
 ];
