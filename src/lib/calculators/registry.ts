@@ -18,6 +18,7 @@ import { calcularVacacionesArgentina } from './argentina-vacaciones';
 import { calcularLicenciaUruguay } from './uruguay-licencia-salario-vacacional';
 import { calcularHipoteca, type TipoInteres } from './espana-hipoteca';
 import { calcularIva } from './mexico-iva';
+import { calcularIvaArgentina } from './argentina-iva';
 import { calcularMonotributo, ACTIVIDADES, CONDICIONES } from './argentina-monotributo';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
@@ -451,6 +452,17 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
       nota: r.tasa === 8
         ? 'La tasa de 8 % solo aplica si se cumplen los requisitos del estímulo fronterizo.'
         : undefined,
+    };
+  },
+  'argentina-iva': (v) => {
+    const incluyeIva = Boolean(v.incluyeIva);
+    const r = calcularIvaArgentina({ importe: n(v, 'importe'), tasa: n(v, 'tasa'), incluyeIva });
+    const neto = m('Precio neto sin IVA', r.subtotal);
+    const total = m('Precio final con IVA', r.total);
+    return {
+      principal: incluyeIva ? neto : total,
+      filas: [incluyeIva ? total : neto, m(`IVA (${r.tasa.toLocaleString('es-AR')} %)`, r.iva)],
+      nota: r.tasa === 21 ? undefined : 'Esta alícuota solo aplica a las operaciones que indica el art. 28 de la Ley de IVA.',
     };
   },
   'argentina-monotributo': (v) => {

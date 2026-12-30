@@ -1072,4 +1072,56 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Qué pasa si supero los topes?', respuesta: 'Quedás excluido del Monotributo y tenés que pasar al régimen general. No se puede volver a ingresar hasta que pasen 3 años calendario desde la exclusión.' },
     ],
   },
+  {
+    slug: 'argentina-iva',
+    pais: 'AR',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de IVA: 21 %, 10,5 % y 27 % (Argentina)',
+    tituloSeo: 'Calculadora de IVA Argentina: 21 %, 10,5 % y 27 %',
+    descripcion: 'Sumá o discriminá el IVA en Argentina con la alícuota general de 21 %, la reducida de 10,5 % o la incrementada de 27 %.',
+    vigencia: '2026 (Ley 23.349, texto verificado el 30/12/2026)',
+    campos: [
+      { id: 'importe', etiqueta: 'Importe (ARS)', tipo: 'number', valor: 1000, min: 0, paso: 0.01 },
+      { id: 'tasa', etiqueta: 'Alícuota de IVA', tipo: 'select', valor: 21, opciones: [
+        { valor: 21, texto: '21 % (general)' },
+        { valor: 10.5, texto: '10,5 % (reducida)' },
+        { valor: 27, texto: '27 % (incrementada)' },
+      ] },
+      { id: 'incluyeIva', etiqueta: 'El importe ya incluye IVA', tipo: 'checkbox', valor: false },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo sumar o discriminar el IVA',
+        parrafos: [
+          'Para sumarlo, multiplicá el precio neto por 0,21 (o 0,105 o 0,27) y agregá el resultado. Sobre $ 1.000 al 21 %, el IVA es de $ 210 y el precio final de $ 1.210.',
+          'Para discriminarlo de un precio final, dividí por 1,21 (o 1,105 o 1,27). De $ 100 con IVA al 21 %, el neto es $ 82,64 y el impuesto $ 17,36. No sirve restar el 21 % al total.',
+        ],
+      },
+      {
+        titulo: 'Cuándo se aplica cada alícuota',
+        parrafos: [
+          'El 21 % es la alícuota general.',
+          'El 27 % alcanza a las telecomunicaciones y a la provisión de gas, electricidad y agua regulada por medidor, además de cloacas y desagües, cuando se prestan fuera de domicilios destinados exclusivamente a vivienda, casas de recreo o veraneo o terrenos baldíos, y el comprador es responsable inscripto o monotributista.',
+          'El 10,5 % se aplica, entre otros casos, a animales vivos y carnes de las especies que enumera la ley, frutas, legumbres y hortalizas frescas, miel a granel, granos, harina de trigo, obras destinadas a vivienda, transporte de pasajeros no exento, ciertos servicios de salud y los bienes de las planillas anexas. Cada caso tiene condiciones: revisá el art. 28.',
+        ],
+      },
+      {
+        titulo: 'Qué no calcula',
+        parrafos: [
+          'No determina qué alícuota le corresponde a tu operación ni si está exenta. No incluye otras alícuotas especiales, percepciones, retenciones, impuestos internos, Ingresos Brutos ni la liquidación mensual de IVA.',
+          'Redondea a centavos sobre el importe total; una factura con varios ítems puede diferir en centavos.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'InfoLeg: Ley 23.349 de IVA, texto actualizado (arts. 3 y 28)', url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/40000-44999/42701/texact.htm' },
+      { nombre: 'ARCA: Libro IVA Digital, tabla de alícuotas', url: 'https://arca.gob.ar/libro-iva-digital/documentos/Libro-IVA-Digital-Tablas-del-Sistema.pdf' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuánto es el IVA en Argentina?', respuesta: 'La alícuota general es de 21 %. La ley prevé además una reducida de 10,5 % y una incrementada de 27 % para operaciones específicas, y también hay exenciones.' },
+      { pregunta: '¿Cómo saco el IVA de un precio final?', respuesta: 'Dividí el total por 1,21 para obtener el neto y restalo del total. Con 10,5 % dividí por 1,105, y con 27 %, por 1,27.' },
+      { pregunta: '¿Por qué mi factura de luz o gas tiene 27 % de IVA?', respuesta: 'Porque el servicio está regulado por medidor, se presta fuera de una vivienda y el usuario es responsable inscripto o monotributista, por ejemplo en un local comercial.' },
+      { pregunta: '¿Hay un monto a partir del cual cambia la alícuota?', respuesta: 'El art. 28 no fija un tope de importe para pasar de una alícuota a otra: depende del tipo de bien o servicio y, en algunos casos, de quién compra.' },
+    ],
+  },
 ];
