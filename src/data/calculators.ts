@@ -1010,4 +1010,66 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Cómo saco el IVA de un total?', respuesta: 'Divide el total entre 1.16 para obtener el precio sin IVA y réstalo del total. Con la tasa fronteriza, divide entre 1.08.' },
     ],
   },
+  {
+    slug: 'argentina-monotributo',
+    pais: 'AR',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Categoría y cuota de Monotributo (Argentina)',
+    tituloSeo: 'Monotributo Argentina: calculá tu categoría y cuota',
+    descripcion: 'Calculá tu categoría de Monotributo y la cuota mensual según ingresos, local, energía y alquileres, con los valores de ARCA desde agosto de 2026.',
+    vigencia: 'desde el 01/08/2026 (ARCA)',
+    campos: [
+      { id: 'actividad', etiqueta: 'Actividad', tipo: 'select', valor: 1, opciones: [
+        { valor: 1, texto: 'Servicios o locaciones' },
+        { valor: 2, texto: 'Venta de cosas muebles' },
+      ] },
+      { id: 'condicion', etiqueta: 'Tu situación previsional', tipo: 'select', valor: 1, opciones: [
+        { valor: 1, texto: 'Aporto jubilación y obra social por el Monotributo' },
+        { valor: 2, texto: 'Ya aporto por otro régimen (ej. relación de dependencia)' },
+        { valor: 3, texto: 'Jubilado/a (sin aporte de obra social)' },
+      ] },
+      { id: 'ingresos', etiqueta: 'Ingresos brutos de los últimos 12 meses (ARS)', tipo: 'number', valor: 20000000, min: 0, paso: 0.01 },
+      { id: 'superficie', etiqueta: 'Superficie afectada a la actividad (m²)', tipo: 'number', valor: 0, min: 0, paso: 1, ayuda: 'Poné 0 si no tenés local.' },
+      { id: 'energia', etiqueta: 'Energía eléctrica consumida en 12 meses (kWh)', tipo: 'number', valor: 0, min: 0, paso: 1 },
+      { id: 'alquileres', etiqueta: 'Alquileres devengados en 12 meses (ARS)', tipo: 'number', valor: 0, min: 0, paso: 0.01 },
+      { id: 'precioUnitario', etiqueta: 'Mayor precio unitario de venta (ARS)', tipo: 'number', valor: 0, min: 0, paso: 0.01, ayuda: 'Solo se evalúa si vendés cosas muebles.' },
+      { id: 'adherentes', etiqueta: 'Adherentes a tu obra social', tipo: 'number', valor: 0, min: 0, max: 20, paso: 1 },
+      { id: 'localidadChica', etiqueta: 'Mi ciudad tiene hasta 40.000 habitantes (no contar superficie)', tipo: 'checkbox', valor: false },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se determina tu categoría',
+        parrafos: [
+          'Las categorías van de la A a la K. Se miran los ingresos brutos de los últimos 12 meses, la superficie del local, la energía eléctrica consumida y los alquileres. Te corresponde la categoría más alta que exija cualquiera de esos parámetros.',
+          'En ciudades de hasta 40.000 habitantes la superficie no se considera, salvo en las zonas, regiones o actividades que determine ARCA.',
+        ],
+      },
+      {
+        titulo: 'Qué incluye la cuota mensual',
+        parrafos: [
+          'La cuota suma el impuesto integrado, el aporte al SIPA y el aporte de obra social. Cada adherente agrega otro aporte de obra social del mismo importe.',
+          'Quien ya aporta por otro régimen paga solo el impuesto integrado. Las personas jubiladas no pagan obra social; si se jubilaron por las leyes 18.037 o 18.038 (hasta junio de 1994), tampoco el aporte al SIPA, caso que esta calculadora no contempla.',
+        ],
+      },
+      {
+        titulo: 'Qué no calcula',
+        parrafos: [
+          'No contempla trabajadores independientes promovidos, efectores sociales, cooperativas, actividades primarias, locadores de bienes, sucesiones indivisas ni menores de 18 años. Tampoco incluye Ingresos Brutos provinciales ni tasas municipales.',
+          'Es una estimación: hay actividades en las que no se computan la superficie o la energía, y existen otras causales de exclusión. Confirmá tu situación en ARCA.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'ARCA: montos y categorías vigentes del Monotributo', url: 'https://www.arca.gob.ar/monotributo/categorias.asp' },
+      { nombre: 'ARCA: parámetros de las categorías', url: 'https://arca.gob.ar/monotributo/ayuda/parametros.asp' },
+      { nombre: 'ARCA: recategorización', url: 'https://arca.gob.ar/monotributo/ayuda/recategorizacion.asp' },
+      { nombre: 'ARCA: exclusión del Monotributo', url: 'https://arca.gob.ar/monotributo/ayuda/exclusion.asp' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuándo tengo que recategorizarme?', respuesta: 'La recategorización se evalúa dos veces por año, en febrero y en agosto, mirando los últimos 12 meses de actividad. Corresponde hacerla si tus parámetros cambiaron de categoría.' },
+      { pregunta: '¿Cuál es el máximo de facturación del Monotributo?', respuesta: 'Desde el 1 de agosto de 2026, el tope de la categoría K es de $ 126.610.838,75 de ingresos brutos anuales, tanto para servicios como para venta de cosas muebles.' },
+      { pregunta: '¿Cuánto se paga en la categoría A?', respuesta: 'Desde agosto de 2026, $ 49.527,18 por mes con todos los aportes. Si ya aportás por otro régimen, solo el impuesto integrado: $ 5.585,77.' },
+      { pregunta: '¿Qué pasa si supero los topes?', respuesta: 'Quedás excluido del Monotributo y tenés que pasar al régimen general. No se puede volver a ingresar hasta que pasen 3 años calendario desde la exclusión.' },
+    ],
+  },
 ];

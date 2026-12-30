@@ -17,4 +17,5 @@ export * from './argentina-vacaciones';
 export * from './uruguay-licencia-salario-vacacional';
 export * from './espana-hipoteca';
 export * from './mexico-iva';
+export * from './argentina-monotributo';
 export * from './registry';

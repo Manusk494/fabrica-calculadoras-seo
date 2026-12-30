@@ -18,6 +18,7 @@ import { calcularVacacionesArgentina } from './argentina-vacaciones';
 import { calcularLicenciaUruguay } from './uruguay-licencia-salario-vacacional';
 import { calcularHipoteca, type TipoInteres } from './espana-hipoteca';
 import { calcularIva } from './mexico-iva';
+import { calcularMonotributo, ACTIVIDADES, CONDICIONES } from './argentina-monotributo';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -450,6 +451,33 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
       nota: r.tasa === 8
         ? 'La tasa de 8 % solo aplica si se cumplen los requisitos del estímulo fronterizo.'
         : undefined,
+    };
+  },
+  'argentina-monotributo': (v) => {
+    const clave = <T extends Record<string, number>>(mapa: T, k: string) =>
+      Object.keys(mapa).find((c) => mapa[c] === n(v, k)) as keyof T;
+    const r = calcularMonotributo({
+      actividad: clave(ACTIVIDADES, 'actividad'),
+      condicion: clave(CONDICIONES, 'condicion'),
+      ingresos: n(v, 'ingresos'),
+      superficie: n(v, 'superficie'),
+      energia: n(v, 'energia'),
+      alquileres: n(v, 'alquileres'),
+      precioUnitario: n(v, 'precioUnitario'),
+      localidadChica: Boolean(v.localidadChica),
+      adherentes: n(v, 'adherentes'),
+    });
+    return {
+      principal: m(`Categoría ${r.categoria}: cuota mensual`, r.cuota),
+      filas: [
+        m('Impuesto integrado', r.impuesto),
+        m('Aporte jubilatorio (SIPA)', r.sipa),
+        m('Obra social', r.obraSocial),
+        m('Total en 12 meses con esta cuota', r.cuotaAnual),
+        m(`Tope de ingresos de la categoría ${r.categoria}`, r.topeIngresos),
+        m('Margen de ingresos antes del tope', r.margenIngresos),
+      ],
+      nota: `Categoría determinada por: ${r.determinadaPor.join(', ')}. Valores vigentes desde el 01/08/2026.`,
     };
   },
 };
