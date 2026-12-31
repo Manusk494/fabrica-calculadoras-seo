@@ -1177,4 +1177,58 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Se paga IVA en Canarias, Ceuta y Melilla?', respuesta: 'No. Quedan fuera del territorio de aplicación del IVA y tienen su propia imposición indirecta: el IGIC en Canarias y el IPSI en Ceuta y Melilla.' },
     ],
   },
+  {
+    slug: 'mexico-horas-extras',
+    pais: 'MX',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de horas extras dobles y triples (México)',
+    tituloSeo: 'Horas extras dobles y triples México 2027: calculadora',
+    descripcion: 'Calcula cuánto te pagan por horas extra dobles y triples en México y qué parte queda exenta de ISR, con las reglas de 2026 y 2027.',
+    vigencia: '2026 y 2027 (UMA $ 117.31 hasta el 31/01/2027)',
+    campos: [
+      { id: 'salarioMensual', etiqueta: 'Salario mensual por cuota diaria (MXN)', ayuda: 'Salario diario × 30.', tipo: 'number', valor: 15000, min: 0, paso: 0.01 },
+      { id: 'horasJornada', etiqueta: 'Horas de tu jornada diaria', ayuda: 'Normalmente 8 (diurna), 7 (nocturna) o 7.5 (mixta).', tipo: 'number', valor: 8, min: 1, max: 12, paso: 0.01 },
+      { id: 'horasExtra', etiqueta: 'Horas extra en la semana', ayuda: 'Máximo legal: 13 (9 dobles y 4 triples).', tipo: 'number', valor: 10, min: 0, max: 13, paso: 0.5 },
+      { id: 'esSalarioMinimo', etiqueta: 'Gano el salario mínimo', tipo: 'checkbox', valor: false },
+    ],
+    secciones: [
+      {
+        titulo: 'Cuándo se pagan dobles y cuándo triples',
+        parrafos: [
+          'En 2026 y 2027, las primeras 9 horas extra de la semana se pagan con un 100 % más que la hora ordinaria, es decir, al doble.',
+          'Las horas que superen ese límite, hasta un máximo de 4 más a la semana, se pagan con un 200 % más, es decir, al triple.',
+          'El límite de horas dobles subirá a 10 en 2028, 11 en 2029 y 12 en 2030.',
+          'Las horas dobles pueden repartirse en hasta 4 horas diarias, en un máximo de 4 días a la semana. La suma de jornada ordinaria y extra no puede pasar de 12 horas al día. La calculadora solo usa el total semanal y no revisa el reparto por día.',
+        ],
+      },
+      {
+        titulo: 'Cómo se calcula',
+        parrafos: [
+          'Salario diario (sueldo mensual entre 30) ÷ horas de tu jornada diaria = valor de la hora ordinaria. Ese valor se multiplica por 2 o por 3.',
+          'Con $ 15,000 al mes y jornada de 8 horas, la hora vale $ 62.50. Por 10 horas extra: 9 × $ 125 = $ 1,125 y 1 × $ 187.50, en total $ 1,312.50.',
+          'Si tu jornada o las percepciones que integran tu salario son distintas, el resultado puede cambiar. Revisa tu contrato.',
+        ],
+      },
+      {
+        titulo: 'Cuánto está exento de ISR',
+        parrafos: [
+          'Si ganas más que el salario mínimo, está exento el 50 % del pago de las horas extra dentro del límite legal, sin pasar de 5 UMA por semana: $ 586.55 hasta el 31/01/2027.',
+          'Si ganas el salario mínimo, las horas extra dentro del límite legal están exentas.',
+          'La calculadora trata las horas triples como gravadas en su totalidad. No calcula el ISR que se retiene sobre la parte gravada.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'DOF 01/05/2026: reforma a la Ley Federal del Trabajo sobre la jornada laboral', url: 'https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537' },
+      { nombre: 'Ley del ISR, art. 93 fracción I', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf' },
+      { nombre: 'INEGI: valor de la UMA 2026', url: 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf' },
+      { nombre: 'DOF: decreto de desindexación del salario mínimo', url: 'https://dof.gob.mx/nota_detalle.php?codigo=5423663&fecha=27/01/2016' },
+    ],
+    faqs: [
+      { pregunta: '¿Estoy obligado a trabajar horas extra triples?', respuesta: 'La ley establece que no estás obligado a trabajar más tiempo del permitido. Si el tiempo extra supera el límite de horas dobles, se paga al triple.' },
+      { pregunta: '¿Cuántas horas extra puedo trabajar a la semana en 2027?', respuesta: 'Hasta 9 con pago doble y hasta 4 más con pago triple.' },
+      { pregunta: '¿La jornada de 40 horas ya aplica?', respuesta: 'Se aplica de forma gradual: 48 horas semanales en 2026, 46 en 2027, 44 en 2028, 42 en 2029 y 40 en 2030. La reforma no permite reducir el salario.' },
+      { pregunta: '¿Las horas extra pagan ISR?', respuesta: 'Una parte puede estar exenta. Si ganas más que el mínimo, es el 50 % de las horas dentro del límite legal, con un tope de 5 UMA por semana.' },
+    ],
+  },
 ];

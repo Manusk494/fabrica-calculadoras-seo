@@ -20,6 +20,7 @@ import { calcularHipoteca, type TipoInteres } from './espana-hipoteca';
 import { calcularIva } from './mexico-iva';
 import { calcularIvaArgentina } from './argentina-iva';
 import { calcularIvaEspana } from './espana-iva';
+import { calcularHorasExtras } from './mexico-horas-extras';
 import { calcularMonotributo, ACTIVIDADES, CONDICIONES } from './argentina-monotributo';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
@@ -502,6 +503,26 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
       principal: incluyeIva ? base : total,
       filas: [incluyeIva ? total : base, m(`Cuota de IVA (${r.tipo} %)`, r.cuota)],
       nota: r.tipo === 21 ? undefined : 'Este tipo solo se aplica a las operaciones que indica el art. 91 de la Ley del IVA.',
+    };
+  },
+  'mexico-horas-extras': (v) => {
+    const r = calcularHorasExtras({
+      salarioMensual: n(v, 'salarioMensual'),
+      horasJornada: n(v, 'horasJornada'),
+      horasExtra: n(v, 'horasExtra'),
+      esSalarioMinimo: Boolean(v.esSalarioMinimo),
+    });
+    const horas = (h: number) => h.toLocaleString('es-MX');
+    return {
+      principal: m('Pago bruto por horas extra de la semana', r.total),
+      filas: [
+        m('Valor de la hora ordinaria', r.valorHora),
+        m(`Horas dobles (${horas(r.horasDobles)})`, r.pagoDobles),
+        m(`Horas triples (${horas(r.horasTriples)})`, r.pagoTriples),
+        m('Parte exenta de ISR', r.exento),
+        m('Parte gravada de ISR', r.gravado),
+      ],
+      nota: 'Importe bruto de una semana, adicional a tu sueldo. No calcula el ISR a retener sobre la parte gravada.',
     };
   },
 };
