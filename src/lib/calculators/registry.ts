@@ -25,15 +25,26 @@ import { calcularMonotributo, ACTIVIDADES, CONDICIONES } from './argentina-monot
 import { calcularDespidoUruguay } from './uruguay-despido-indemnizacion';
 import { calcularAlquiler, INDICES_ALQUILER } from './argentina-alquiler-icl';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
+import { calcularCobroUruguay, REGIMENES_UY } from './uruguay-cobro-exterior-usd';
+import { calcularCobroArgentina } from './argentina-cobro-exterior-monotributo';
+import { calcularResico } from './mexico-resico-exportacion-servicios';
+import { compararCobros } from './freelance-comparador-comisiones-cobro-internacional';
+import { calcularTarifa } from './freelance-tarifa-por-hora';
 
 export type Valores = Record<string, number | boolean>;
-export type Formato = 'moneda' | 'porcentaje';
-export interface Fila { etiqueta: string; valor: number; formato: Formato }
+export type Formato = 'moneda' | 'porcentaje' | 'numero';
+/** `moneda` (código ISO) reemplaza a la moneda del país en las filas de formato 'moneda'. */
+export interface Fila { etiqueta: string; valor: number; formato: Formato; moneda?: string }
 export interface Resultado { principal: Fila; filas: Fila[]; nota?: string }
 
 const m = (etiqueta: string, valor: number): Fila => ({ etiqueta, valor, formato: 'moneda' });
 const p = (etiqueta: string, valor: number): Fila => ({ etiqueta, valor, formato: 'porcentaje' });
 const n = (v: Valores, k: string): number => Number(v[k]);
+const usd = (etiqueta: string, valor: number): Fila => ({ ...m(etiqueta, valor), moneda: 'USD' });
+const en = (moneda: string) => (etiqueta: string, valor: number): Fila => ({ ...m(etiqueta, valor), moneda });
+/** Valores del selector «moneda de tus importes» en las calculadoras para varios países. */
+export const MONEDAS_LOCALES = ['EUR', 'UYU', 'ARS', 'MXN', 'COP'] as const;
+const monedaElegida = (v: Valores) => MONEDAS_LOCALES[n(v, 'moneda') - 1] ?? 'EUR';
 
 export const motores: Record<string, (v: Valores) => Resultado> = {
   'uruguay-salario-liquido-irpf': (v) => {
@@ -567,6 +578,143 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         p('Variación del índice', r.variacion),
       ],
       nota: 'Verificá en tu contrato el índice, la frecuencia y las fechas o meses a comparar.',
+    };
+  },
+  'uruguay-cobro-exterior-usd': (v) => {
+    const esIrae = n(v, 'regimen') === REGIMENES_UY.irae;
+    const r = calcularCobroUruguay({
+      montoUsd: n(v, 'montoUsd'),
+      tipoCambio: n(v, 'tipoCambio'),
+      comisionPorcentaje: n(v, 'comisionPorcentaje'),
+      comisionFijaUsd: n(v, 'comisionFijaUsd'),
+      regimen: esIrae ? 'irae' : 'irpf',
+      tasaIrae: n(v, 'tasaIrae'),
+      aportes: n(v, 'aportes'),
+      gastos: n(v, 'gastos'),
+      hijos: n(v, 'hijos'),
+      porcentajeDeduccionHijos: n(v, 'porcentajeDeduccionHijos') as 50 | 100,
+    });
+    return {
+      principal: m('Ingreso neto mensual estimado', r.neto),
+      filas: [
+        usd('Neto mensual en dólares', r.netoUsd),
+        m('Facturado convertido a pesos', r.facturado),
+        m('Comisiones de cobro', -r.comisiones),
+        ...(esIrae ? [] : [m('Base imponible de IRPF (70 %)', r.baseImponible)]),
+        m(esIrae ? 'IRAE (tasa efectiva)' : 'IRPF estimado', -r.impuesto),
+        m('Aportes (BPS/FONASA o Caja)', -r.aportes),
+        m('Otros gastos', -r.gastos),
+        p('Impuesto y aportes sobre lo facturado', r.cargaImpositiva),
+      ],
+      nota: 'Estimación mensual con la BPC 2026 ($ 6.864); la BPC 2027 no estaba publicada al 31/12/2026. El IRPF de independientes se anticipa por bimestre.',
+    };
+  },
+  'argentina-cobro-exterior-monotributo': (v) => {
+    const condicion = (Object.keys(CONDICIONES) as (keyof typeof CONDICIONES)[])
+      .find((k) => CONDICIONES[k] === n(v, 'condicion')) ?? 'general';
+    const r = calcularCobroArgentina({
+      montoUsd: n(v, 'montoUsd'),
+      tipoCambio: n(v, 'tipoCambio'),
+      comisionPorcentaje: n(v, 'comisionPorcentaje'),
+      comisionFijaUsd: n(v, 'comisionFijaUsd'),
+      iibb: n(v, 'iibb'),
+      condicion,
+    });
+    return {
+      principal: m('Ingreso neto mensual estimado', r.neto),
+      filas: [
+        usd('Neto mensual en dólares', r.netoUsd),
+        m('Facturado convertido a pesos', r.facturado),
+        m('Comisiones de cobro', -r.comisiones),
+        m('Ingresos Brutos', -r.iibb),
+        m(`Cuota de Monotributo (categoría ${r.categoria})`, -r.cuota),
+        m('Ingreso bruto anual proyectado', r.ingresoAnual),
+        m(`Tope anual de la categoría ${r.categoria}`, r.topeCategoria),
+        m('Margen anual antes del tope', r.margenAnual),
+      ],
+      nota: 'Categoría estimada solo por ingresos, con valores vigentes desde el 01/08/2026. ARCA los actualiza para febrero y agosto.',
+    };
+  },
+  'mexico-resico-exportacion-servicios': (v) => {
+    const r = calcularResico({
+      montoUsd: n(v, 'montoUsd'),
+      tipoCambio: n(v, 'tipoCambio'),
+      comisionPorcentaje: n(v, 'comisionPorcentaje'),
+      comisionFijaUsd: n(v, 'comisionFijaUsd'),
+      gastos: n(v, 'gastos'),
+      seguridadSocial: n(v, 'seguridadSocial'),
+    });
+    return {
+      principal: m('Ingreso neto mensual estimado', r.neto),
+      filas: [
+        usd('Neto mensual en dólares', r.netoUsd),
+        m('Ingreso cobrado en pesos', r.ingreso),
+        p('Tasa de ISR RESICO', r.tasa),
+        m('ISR del mes', -r.isr),
+        m('Comisiones de cobro', -r.comisiones),
+        m('Gastos fijos', -r.gastos),
+        m('Seguridad social voluntaria', -r.seguridadSocial),
+        m('Ingreso anual proyectado', r.ingresoAnual),
+      ],
+      nota: r.excedeTope2027
+        ? 'Alerta: tu ingreso anual proyectado supera el tope de RESICO de 2026 ($3,500,000) y el de 2027 ($5,000,000).'
+        : r.excedeTope2026
+          ? 'Alerta: tu ingreso anual proyectado supera el tope de RESICO de 2026 ($3,500,000), aunque no el de 2027 ($5,000,000).'
+          : 'IVA de exportación a tasa 0 % solo si cumples los requisitos legales. No calcula retenciones ni la declaración anual.',
+    };
+  },
+  'freelance-comparador-comisiones-cobro-internacional': (v) => {
+    const moneda = monedaElegida(v);
+    const local = en(moneda);
+    const letras = ['A', 'B', 'C'];
+    const r = compararCobros({
+      montoUsd: n(v, 'montoUsd'),
+      tipoCambio: n(v, 'tipoCambio'),
+      impuestoBancario: v.aplicarImpuesto ? n(v, 'impuestoBancario') : 0,
+      opciones: letras.map((l) => ({
+        comisionPorcentaje: n(v, `porcentaje${l}`),
+        comisionFijaUsd: n(v, `fija${l}`),
+        margen: n(v, `margen${l}`),
+      })),
+    });
+    const mejor = letras[r.mejor.indice]!;
+    return {
+      principal: usd(r.empate ? 'Empate en el mejor neto' : `Conviene la opción ${mejor}`, r.mejor.netoUsd),
+      filas: [
+        ...r.resultados.flatMap((o) => [
+          usd(`Opción ${letras[o.indice]}: neto en USD`, o.netoUsd),
+          local(`Opción ${letras[o.indice]}: neto en ${moneda}`, o.netoLocal),
+        ]),
+        usd('Ventaja sobre la segunda opción', r.diferenciaSegundaUsd),
+        usd('Ventaja sobre la peor opción', r.diferenciaPeorUsd),
+        local(`Ventaja sobre la peor opción en ${moneda}`, r.diferenciaPeorLocal),
+      ],
+      nota: 'El orden depende solo del resultado matemático con los valores que ingresaste. Verificá las tarifas vigentes antes de operar.',
+    };
+  },
+  'freelance-tarifa-por-hora': (v) => {
+    const local = en(monedaElegida(v));
+    const r = calcularTarifa({
+      netoMensual: n(v, 'netoMensual'),
+      gastos: n(v, 'gastos'),
+      aportes: n(v, 'aportes'),
+      impuesto: n(v, 'impuesto'),
+      horasMes: n(v, 'horasMes'),
+      mesesAnio: n(v, 'mesesAnio'),
+      cambioUsd: n(v, 'cambioUsd'),
+    });
+    return {
+      principal: local('Tarifa mínima por hora', r.tarifaHora),
+      filas: [
+        usd('Tarifa por hora en dólares', r.tarifaHoraUsd),
+        local('Tarifa diaria (8 horas)', r.tarifaDiaria),
+        local('Facturación mensual promedio (anual / 12)', r.facturacionMensual),
+        usd('Facturación mensual promedio en dólares', r.facturacionMensualUsd),
+        local('Facturación por mes trabajado', r.facturacionMesFacturable),
+        local('Facturación anual necesaria', r.facturacionAnual),
+        { etiqueta: 'Horas facturables por año', valor: r.horasAnuales, formato: 'numero' },
+      ],
+      nota: 'Importes sin IVA. Revisá que el tipo de cambio corresponda a la moneda que elegiste.',
     };
   },
 };

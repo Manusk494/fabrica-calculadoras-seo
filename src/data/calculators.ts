@@ -9,6 +9,8 @@ export type Campo = { id: string; etiqueta: string; ayuda?: string } & (
 export interface Calculadora {
   slug: string;
   pais: CodigoPais;
+  /** Otros países para los que también sirve (se usa en el filtro del inicio). */
+  paisesAdicionales?: CodigoPais[];
   categoria: Categoria;
   titulo: string;
   tituloSeo: string;
@@ -1344,6 +1346,258 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Hay un tope para el aumento del alquiler?', respuesta: 'Para los contratos regidos por el DNU 70/2023 la norma no fija un tope: se aplica el índice y la frecuencia que figuren en el contrato.' },
       { pregunta: '¿Cada cuánto se actualiza el alquiler?', respuesta: 'En contratos desde el 29/12/2023, con la frecuencia pactada. En los de la Ley 27.551, una vez por año.' },
       { pregunta: '¿Dónde consulto los índices?', respuesta: 'El ICL, en la serie diaria del BCRA; el IPC, en las series del INDEC. Los enlaces están en las fuentes de esta página.' },
+    ],
+  },
+  {
+    slug: 'uruguay-cobro-exterior-usd',
+    pais: 'UY',
+    categoria: 'Freelance y Exterior',
+    titulo: 'Calculadora de cobro del exterior en dólares (Uruguay)',
+    tituloSeo: 'Cobrar del exterior en Uruguay: IRPF y neto en USD',
+    descripcion: 'Estimá cuánto te queda al cobrar servicios al exterior en dólares desde Uruguay: comisiones, IRPF o IRAE, aportes y neto en pesos y USD.',
+    vigencia: '2026 (BPC $ 6.864; la BPC 2027 no estaba publicada al 31/12/2026)',
+    campos: [
+      { id: 'montoUsd', etiqueta: 'Facturado en el mes, sin IVA (USD)', tipo: 'number', valor: 3000, min: 0, paso: 0.01 },
+      { id: 'tipoCambio', etiqueta: 'Tipo de cambio (UYU por USD)', tipo: 'number', valor: 41.34, min: 0.01, paso: 0.01, ayuda: 'Referencia BCU del 30/12/2026. Ingresá el de tu cobro.' },
+      { id: 'comisionPorcentaje', etiqueta: 'Comisión de cobro (%)', tipo: 'number', valor: 1, min: 0, max: 100, paso: 0.01, ayuda: 'Valor de ejemplo: usá la tarifa de tu medio de cobro.' },
+      { id: 'comisionFijaUsd', etiqueta: 'Comisión fija (USD)', tipo: 'number', valor: 0, min: 0, paso: 0.01 },
+      { id: 'regimen', etiqueta: 'Impuesto a la renta', tipo: 'select', valor: 1, opciones: [
+        { valor: 1, texto: 'IRPF (Categoría II)' },
+        { valor: 2, texto: 'IRAE (tasa efectiva que ingreses)' },
+      ] },
+      { id: 'tasaIrae', etiqueta: 'Tasa efectiva de IRAE sobre lo facturado (%)', tipo: 'number', valor: 12, min: 0, max: 25, paso: 0.01, ayuda: 'Solo para IRAE. Es un ejemplo: confirmá la tuya con tu contador.' },
+      { id: 'aportes', etiqueta: 'Aportes mensuales BPS/FONASA o Caja (UYU)', tipo: 'number', valor: 8000, min: 0, paso: 1, ayuda: 'Valor de ejemplo: depende de tu categoría o profesión.' },
+      { id: 'gastos', etiqueta: 'Otros gastos mensuales (UYU)', tipo: 'number', valor: 0, min: 0, paso: 1 },
+      { id: 'hijos', etiqueta: 'Hijos menores a cargo (IRPF)', tipo: 'number', valor: 0, min: 0, max: 20, paso: 1 },
+      { id: 'porcentajeDeduccionHijos', etiqueta: 'Deducción por hijos que te corresponde', tipo: 'select', valor: 100, opciones: reparto },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se calcula el IRPF de un independiente',
+        parrafos: [
+          'A lo facturado sin IVA se le resta un 30 % fijo en concepto de gastos. Sobre el 70 % restante se aplica la escala mensual en BPC: 0 % hasta 7, 10 % hasta 10, 15 % hasta 15, 24 % hasta 30, 25 % hasta 50, 27 % hasta 75, 31 % hasta 115 y 36 % por encima.',
+          'Después se resta un crédito por deducciones (aportes e hijos): 14 % de su valor si facturás hasta 15 BPC al mes ($ 102.960) y 8 % si facturás más.',
+          'La DGI liquida los anticipos por bimestre y hay una declaración anual. Esta calculadora muestra una estimación de un mes típico y supone que los aportes ingresados son deducibles.',
+        ],
+      },
+      {
+        titulo: 'Exportación de servicios, IVA e IRAE',
+        parrafos: [
+          'Los servicios que se consideran exportación pueden estar exonerados de IVA, siempre que cumplan las condiciones que fija la DGI. No todo servicio prestado a un cliente del exterior califica: revisá tu caso.',
+          'Quien tributa IRAE, por opción u obligación, no paga IRPF por esa actividad. Como el IRAE depende de la contabilidad o del régimen ficto, acá ingresás directamente la tasa efectiva sobre lo facturado.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'DGI: IRPF para trabajadores independientes', url: 'https://www.gub.uy/direccion-general-impositiva/comunicacion/publicaciones/irpf-para-trabajadores-independientes' },
+      { nombre: 'DGI: Base de Prestaciones y Contribuciones (Decreto 11/026)', url: 'https://www.gub.uy/direccion-general-impositiva/comunicacion/publicaciones/base-prestaciones-contribuciones-bpc' },
+      { nombre: 'BPS: Comunicado R 5/2026, escalas de IRPF', url: 'https://www.bps.gub.uy/bps/file/23860/3/2026---comunicado-r-5---valores-escalas-irpf-2026.pdf' },
+      { nombre: 'BCU: cotizaciones', url: 'https://www.bcu.gub.uy/' },
+    ],
+    faqs: [
+      { pregunta: '¿Tengo que pagar IRPF si cobro del exterior?', respuesta: 'Si prestás el servicio desde Uruguay como trabajador independiente, en general sí: que el cliente esté fuera no lo deja por sí solo fuera del impuesto.' },
+      { pregunta: '¿La exportación de servicios paga IVA?', respuesta: 'Puede estar exonerada si se cumplen los requisitos de la DGI para considerarla exportación.' },
+      { pregunta: '¿Qué tipo de cambio conviene ingresar?', respuesta: 'Para estimar tu dinero disponible, el que realmente obtengas al convertir. Para liquidar impuestos, la DGI fija su propio criterio de conversión.' },
+    ],
+  },
+  {
+    slug: 'argentina-cobro-exterior-monotributo',
+    pais: 'AR',
+    categoria: 'Freelance y Exterior',
+    titulo: 'Calculadora de cobro del exterior con Monotributo (Argentina)',
+    tituloSeo: 'Cobrar en dólares con Monotributo: neto y categoría 2026',
+    descripcion: 'Calculá tu neto al exportar servicios desde Argentina: categoría y cuota de Monotributo, Ingresos Brutos y comisiones, en pesos y dólares.',
+    vigencia: '2026 (Monotributo desde el 01/08/2026; consultado el 31/12/2026)',
+    campos: [
+      { id: 'montoUsd', etiqueta: 'Facturación mensual (USD)', tipo: 'number', valor: 2000, min: 0, paso: 0.01 },
+      { id: 'tipoCambio', etiqueta: 'Tipo de cambio (ARS por USD)', tipo: 'number', valor: 1450, min: 0.01, paso: 0.01, ayuda: 'Es un valor de ejemplo, no una cotización: ingresá el del día.' },
+      { id: 'comisionPorcentaje', etiqueta: 'Comisión de cobro (%)', tipo: 'number', valor: 1, min: 0, max: 100, paso: 0.01, ayuda: 'Valor de ejemplo.' },
+      { id: 'comisionFijaUsd', etiqueta: 'Comisión fija (USD)', tipo: 'number', valor: 0, min: 0, paso: 0.01 },
+      { id: 'iibb', etiqueta: 'Ingresos Brutos (%)', tipo: 'number', valor: 0, min: 0, max: 10, paso: 0.01, ayuda: 'Dejalo en 0 si tu jurisdicción exime la exportación de servicios.' },
+      { id: 'condicion', etiqueta: 'Tu situación', tipo: 'select', valor: 1, opciones: [
+        { valor: 1, texto: 'Pago impuesto, jubilación y obra social' },
+        { valor: 2, texto: 'Ya aporto en otro régimen (solo impuesto)' },
+        { valor: 3, texto: 'Jubilado (sin obra social)' },
+      ] },
+    ],
+    secciones: [
+      {
+        titulo: 'Categoría según tu facturación proyectada',
+        parrafos: [
+          'La calculadora multiplica tu facturación mensual por 12, la convierte a pesos y busca la categoría cuyo tope la cubre: desde $ 12.009.410,45 en la A hasta $ 126.610.838,75 en la K. La cuota es la de prestación de servicios.',
+          'No considera superficie, energía ni alquileres, que también pueden subir tu categoría. ARCA actualiza los montos para febrero y agosto.',
+        ],
+      },
+      {
+        titulo: 'Factura E y cobro en moneda extranjera',
+        parrafos: [
+          'Las ventas al exterior se documentan con Factura E, que no lleva IVA.',
+          'La Comunicación "A" 8481 del BCRA (14/09/2026) eliminó para personas humanas el tope anual anterior de USD 36.000 para acreditar en una cuenta local en moneda extranjera los cobros por exportación de servicios, sin liquidación obligatoria en el mercado de cambios.',
+          'Ingresos Brutos es un impuesto provincial: la exención y la alícuota cambian según dónde estés inscripto.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'ARCA: categorías del Monotributo', url: 'https://www.arca.gob.ar/monotributo/categorias.asp' },
+      { nombre: 'BCRA: regulaciones de exterior y cambios (Com. "A" 8481)', url: 'https://www.bcra.gob.ar/SistemasFinancierosYdePagos/Regulaciones_exterior_y_cambios.asp' },
+    ],
+    faqs: [
+      { pregunta: '¿Puedo exportar servicios siendo monotributista?', respuesta: 'Sí. Facturás con Factura E y esos ingresos cuentan para tu categoría igual que los del mercado local.' },
+      { pregunta: '¿Estoy obligado a pasar a pesos los dólares que cobro?', respuesta: 'La Comunicación "A" 8481 permite a las personas humanas acreditarlos en una cuenta en moneda extranjera sin liquidación obligatoria. Verificá las condiciones con tu banco.' },
+      { pregunta: '¿Qué pasa si supero la categoría K?', respuesta: 'Quedás fuera del Monotributo y pasás al régimen general. La calculadora te avisa y no estima ese caso.' },
+    ],
+  },
+  {
+    slug: 'mexico-resico-exportacion-servicios',
+    pais: 'MX',
+    categoria: 'Freelance y Exterior',
+    titulo: 'Calculadora RESICO para exportación de servicios (México)',
+    tituloSeo: 'RESICO y cobros del exterior: calculadora de ISR México',
+    descripcion: 'Calcula el ISR en RESICO y tu neto al cobrar servicios al extranjero: tasa mensual, comisiones y gastos, en pesos y dólares.',
+    vigencia: '2026 (LISR art. 113-E; consultado el 31/12/2026)',
+    campos: [
+      { id: 'montoUsd', etiqueta: 'Cobrado en el mes, sin IVA (USD)', tipo: 'number', valor: 3000, min: 0, paso: 0.01 },
+      { id: 'tipoCambio', etiqueta: 'Tipo de cambio (MXN por USD)', tipo: 'number', valor: 18, min: 0.01, paso: 0.0001, ayuda: 'Es un valor de ejemplo, no una cotización.' },
+      { id: 'comisionPorcentaje', etiqueta: 'Comisión de cobro (%)', tipo: 'number', valor: 1, min: 0, max: 100, paso: 0.01, ayuda: 'Valor de ejemplo.' },
+      { id: 'comisionFijaUsd', etiqueta: 'Comisión fija (USD)', tipo: 'number', valor: 0, min: 0, paso: 0.01 },
+      { id: 'gastos', etiqueta: 'Gastos fijos mensuales (MXN)', tipo: 'number', valor: 0, min: 0, paso: 1 },
+      { id: 'seguridadSocial', etiqueta: 'Seguridad social voluntaria (MXN)', tipo: 'number', valor: 0, min: 0, paso: 1 },
+    ],
+    secciones: [
+      {
+        titulo: 'Tasas mensuales de RESICO',
+        parrafos: [
+          'La tasa se aplica sobre todo lo efectivamente cobrado sin IVA, sin restar deducciones: 1 % hasta $ 25,000; 1.10 % hasta $ 50,000; 1.50 % hasta $ 83,333.33; 2 % hasta $ 208,333.33 y 2.50 % por encima.',
+          'No es una escala por tramos: al pasar de un límite, la tasa nueva se aplica a todo el ingreso del mes. Las comisiones y gastos reducen lo que te queda, pero no el ISR.',
+        ],
+      },
+      {
+        titulo: 'Tope de ingresos e IVA de exportación',
+        parrafos: [
+          'El tope anual es de $ 3,500,000 en 2026 y de $ 5,000,000 a partir de 2027. La calculadora proyecta tu mes por 12 y muestra una alerta orientativa si lo superas.',
+          'La exportación de servicios puede gravarse con IVA a tasa 0 % (art. 29 de la LIVA) si se cumplen los requisitos: CFDI, aprovechamiento en el extranjero y pago desde una cuenta del exterior, entre otros.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'Ley del ISR, art. 113-E', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf' },
+      { nombre: 'Ley del IVA, art. 29', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf' },
+      { nombre: 'SAT', url: 'https://www.sat.gob.mx/' },
+    ],
+    faqs: [
+      { pregunta: '¿Cobrar en dólares me saca de RESICO?', respuesta: 'La moneda no lo determina. Importan los requisitos del régimen y el tope de ingresos, medidos en pesos.' },
+      { pregunta: '¿Las comisiones reducen el ISR?', respuesta: 'No. En RESICO el ISR se calcula sobre el ingreso cobrado sin deducciones.' },
+      { pregunta: '¿Toda venta al extranjero va a tasa 0 % de IVA?', respuesta: 'No. Solo si el servicio está entre los supuestos de la ley y cumples las condiciones y la documentación.' },
+    ],
+  },
+  {
+    slug: 'freelance-comparador-comisiones-cobro-internacional',
+    pais: 'CO',
+    paisesAdicionales: ['UY', 'AR', 'MX', 'ES'],
+    categoria: 'Freelance y Exterior',
+    titulo: 'Comparador de comisiones para cobrar del exterior',
+    tituloSeo: 'Comparar comisiones de cobro internacional para freelancers',
+    descripcion: 'Compará tres formas de cobrar en dólares: comisión, cargo fijo, margen de conversión e impuesto bancario, con el neto en USD y moneda local.',
+    vigencia: 'Referencias de tarifas consultadas el 31/12/2026 (editables)',
+    campos: [
+      { id: 'montoUsd', etiqueta: 'Monto a cobrar (USD)', tipo: 'number', valor: 1000, min: 0, paso: 0.01 },
+      { id: 'moneda', etiqueta: 'Tu moneda local', tipo: 'select', valor: 5, opciones: [
+        { valor: 5, texto: 'Peso colombiano (COP)' },
+        { valor: 2, texto: 'Peso uruguayo (UYU)' },
+        { valor: 3, texto: 'Peso argentino (ARS)' },
+        { valor: 4, texto: 'Peso mexicano (MXN)' },
+        { valor: 1, texto: 'Euro (EUR)' },
+      ] },
+      { id: 'tipoCambio', etiqueta: 'Tipo de cambio (moneda local por USD)', tipo: 'number', valor: 3800, min: 0.0001, paso: 0.0001, ayuda: 'Ejemplo en COP. Si cambiás de moneda, actualizá este valor.' },
+      { id: 'porcentajeA', etiqueta: 'Opción A (ref. Wise): comisión (%)', tipo: 'number', valor: 0, min: 0, max: 100, paso: 0.01 },
+      { id: 'fijaA', etiqueta: 'Opción A: comisión fija (USD)', tipo: 'number', valor: 6.11, min: 0, paso: 0.01, ayuda: 'Cargo por recibir un wire. Poné 0 si recibís por ACH local.' },
+      { id: 'margenA', etiqueta: 'Opción A: conversión o retiro (%)', tipo: 'number', valor: 0.5, min: 0, max: 100, paso: 0.01, ayuda: 'Ejemplo: la conversión parte de 0,23 % según la moneda.' },
+      { id: 'porcentajeB', etiqueta: 'Opción B (ref. Payoneer): comisión (%)', tipo: 'number', valor: 1, min: 0, max: 100, paso: 0.01 },
+      { id: 'fijaB', etiqueta: 'Opción B: comisión fija (USD)', tipo: 'number', valor: 0, min: 0, paso: 0.01 },
+      { id: 'margenB', etiqueta: 'Opción B: conversión o retiro (%)', tipo: 'number', valor: 2, min: 0, max: 100, paso: 0.01, ayuda: 'Ejemplo dentro del rango publicado de 1,2 % a 4 %.' },
+      { id: 'porcentajeC', etiqueta: 'Opción C (ejemplo): comisión (%)', tipo: 'number', valor: 3.49, min: 0, max: 100, paso: 0.01, ayuda: 'No corresponde a ninguna empresa: cargá tu billetera o banco.' },
+      { id: 'fijaC', etiqueta: 'Opción C (ejemplo): comisión fija (USD)', tipo: 'number', valor: 0.49, min: 0, paso: 0.01 },
+      { id: 'margenC', etiqueta: 'Opción C (ejemplo): conversión o retiro (%)', tipo: 'number', valor: 3, min: 0, max: 100, paso: 0.01 },
+      { id: 'aplicarImpuesto', etiqueta: 'Aplicar impuesto bancario (por ejemplo, GMF en Colombia)', tipo: 'checkbox', valor: false },
+      { id: 'impuestoBancario', etiqueta: 'Impuesto bancario (%)', tipo: 'number', valor: 0.4, min: 0, max: 100, paso: 0.01, ayuda: 'El GMF (4x1000) es 0,4 %. Una cuenta marcada está exenta hasta 350 UVT por mes.' },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se comparan las opciones',
+        parrafos: [
+          'En cada opción se resta primero la comisión porcentual y la fija. Sobre el saldo se descuenta el margen de conversión o retiro y, si lo activás, el impuesto bancario.',
+          'El orden surge solo de la cuenta. Ninguna opción está patrocinada ni recibe trato preferente.',
+        ],
+      },
+      {
+        titulo: 'De dónde salen los valores iniciales',
+        parrafos: [
+          'La opción A toma como referencia las tarifas publicadas por Wise y la B las de Payoneer, consultadas el 31/12/2026. La C es un ejemplo inventado para que cargues otra alternativa.',
+          'Las tarifas cambian según país, moneda, método de pago y tipo de cuenta. Además, un tipo de cambio peor que el de mercado es un costo aunque no figure como comisión.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'Wise: precios (página del proveedor)', url: 'https://wise.com/us/pricing/' },
+      { nombre: 'Payoneer: precios (página del proveedor)', url: 'https://www.payoneer.com/about/pricing/' },
+      { nombre: 'DIAN (GMF, Estatuto Tributario art. 879)', url: 'https://www.dian.gov.co/' },
+    ],
+    faqs: [
+      { pregunta: '¿Por qué una opción sin comisión puede salir más cara?', respuesta: 'Porque el costo puede estar en el margen de conversión o en un cargo fijo. Lo que importa es el neto que recibís.' },
+      { pregunta: '¿Conviene siempre la misma opción?', respuesta: 'No. Los cargos fijos pesan más en cobros chicos y los porcentuales en cobros grandes. Probá con tus montos habituales.' },
+      { pregunta: '¿Estas tarifas son las que me van a cobrar?', respuesta: 'Son puntos de partida. Confirmá las que correspondan a tu cuenta y reemplazalas.' },
+    ],
+  },
+  {
+    slug: 'freelance-tarifa-por-hora',
+    pais: 'ES',
+    paisesAdicionales: ['UY', 'AR', 'MX', 'CO'],
+    categoria: 'Freelance y Exterior',
+    titulo: 'Calculadora de tarifa por hora para freelancers',
+    tituloSeo: 'Tarifa por hora freelance: cuánto cobrar en 2026',
+    descripcion: 'Calcula cuánto cobrar por hora y por día según el neto que quieres, tus gastos, aportes, impuestos y horas facturables, con su equivalente en USD.',
+    vigencia: 'Valores de ejemplo consultados el 31/12/2026 (editables)',
+    campos: [
+      { id: 'moneda', etiqueta: 'Moneda de tus importes', tipo: 'select', valor: 1, opciones: [
+        { valor: 1, texto: 'Euro (EUR)' },
+        { valor: 2, texto: 'Peso uruguayo (UYU)' },
+        { valor: 3, texto: 'Peso argentino (ARS)' },
+        { valor: 4, texto: 'Peso mexicano (MXN)' },
+        { valor: 5, texto: 'Peso colombiano (COP)' },
+      ] },
+      { id: 'netoMensual', etiqueta: 'Ingreso neto mensual deseado', tipo: 'number', valor: 2000, min: 0, paso: 0.01 },
+      { id: 'gastos', etiqueta: 'Gastos fijos mensuales', tipo: 'number', valor: 200, min: 0, paso: 0.01 },
+      { id: 'aportes', etiqueta: 'Aportes o cuota mensual', tipo: 'number', valor: 300, min: 0, paso: 0.01, ayuda: 'Ejemplo basado en la cuota de autónomos en España (tramo general 1).' },
+      { id: 'impuesto', etiqueta: 'Impuesto efectivo sobre el beneficio (%)', tipo: 'number', valor: 20, min: 0, max: 99, paso: 0.1, ayuda: 'Por ejemplo, tu tipo medio de IRPF.' },
+      { id: 'horasMes', etiqueta: 'Horas facturables por mes', tipo: 'number', valor: 100, min: 1, max: 744, paso: 1 },
+      { id: 'mesesAnio', etiqueta: 'Meses facturables por año', tipo: 'number', valor: 11, min: 1, max: 12, paso: 0.5 },
+      { id: 'cambioUsd', etiqueta: 'USD que equivalen a 1 unidad de tu moneda', tipo: 'number', valor: 1.1, min: 0.000001, paso: 0.000001, ayuda: 'Ejemplo EUR→USD. Si cambias de moneda, actualiza este valor.' },
+    ],
+    secciones: [
+      {
+        titulo: 'La fórmula',
+        parrafos: [
+          'Facturación anual = 12 × (neto mensual / (1 − impuesto) + gastos + aportes). La tarifa por hora es esa cifra dividida entre las horas mensuales por los meses facturables. La tarifa diaria supone 8 horas.',
+          'Los gastos, los aportes y tu sueldo se cubren los 12 meses, aunque factures menos: las vacaciones y los parones ya quedan repartidos en la tarifa.',
+        ],
+      },
+      {
+        titulo: 'Cómo elegir los datos',
+        parrafos: [
+          'No todas las horas de trabajo se facturan: vender, administrar y formarse también ocupan tiempo.',
+          'Como referencia para España, la base mínima del tramo general 1 es de 950,98 €: con un tipo de 31,5 % en 2026 la cuota es de 299,56 €, y con 31,6 % en 2027, de 300,51 €. En otros países, introduce tus propios aportes.',
+          'El resultado es un mínimo sin IVA. El mercado, tu experiencia y el riesgo de cada proyecto pueden justificar una tarifa mayor.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'Seguridad Social (España)', url: 'https://www.seg-social.es/' },
+      { nombre: 'Agencia Tributaria: IRPF', url: 'https://sede.agenciatributaria.gob.es/' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuántas horas facturables debo poner?', respuesta: 'Las que realmente puedes cobrar. Si trabajas 160 horas al mes, es habitual que parte se vaya en tareas no facturables; revisa tus meses anteriores.' },
+      { pregunta: '¿La tarifa incluye IVA?', respuesta: 'No. Si tu operación lleva IVA u otro impuesto al consumo, se suma aparte.' },
+      { pregunta: '¿Puedo usarla fuera de España?', respuesta: 'Sí. Elige tu moneda, actualiza el tipo de cambio y reemplaza los aportes y el impuesto por los de tu país.' },
     ],
   },
 ];

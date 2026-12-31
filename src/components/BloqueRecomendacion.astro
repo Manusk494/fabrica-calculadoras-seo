@@ -1,0 +1,30 @@
+---
+import type { CodigoPais } from '../data/countries';
+import { obtenerRecomendaciones } from '../data/recomendaciones';
+
+interface Props {
+  slug: string;
+  pais: CodigoPais;
+}
+const { slug, pais } = Astro.props;
+const items = obtenerRecomendaciones(slug, pais);
+---
+{items.length > 0 && (
+  <aside class="recomendaciones-bloque" data-recomendaciones>
+    <p class="suave">Publicidad: enlaces de afiliado. Podemos recibir una comisión sin costo adicional para ti.</p>
+    <ul>
+      {items.map((r) => (
+        <li class="tarjeta">
+          <h3>{r.titulo}</h3>
+          <p>{r.texto}</p>
+          <a href={r.url!} rel="sponsored nofollow noopener" target="_blank">{r.textoEnlace}</a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
+
+<style>
+  .recomendaciones-bloque { margin-top: 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+</style>

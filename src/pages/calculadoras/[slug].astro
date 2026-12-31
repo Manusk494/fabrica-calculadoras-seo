@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CalculadorasRelacionadas from '../../components/CalculadorasRelacionadas.astro';
+import BloqueRecomendacion from '../../components/BloqueRecomendacion.astro';
 import { calculadoras, type Calculadora } from '../../data/calculators';
 import { paises } from '../../data/countries';
 import { motores } from '../../lib/calculators/registry';
@@ -63,16 +64,22 @@ const jsonLd = [
       <noscript>Activa JavaScript para calcular con tus datos; se muestra un ejemplo.</noscript>
     </form>
 
-    <section class="tarjeta" aria-live="polite">
-      <h2 id="principal-etiqueta">{inicial.principal.etiqueta}</h2>
-      <p class="destacado" id="principal-valor">{ver(inicial.principal)}</p>
-      <p class="error" id="error" hidden></p>
-      <table class="tabla">
-        <tbody id="filas">
-          {inicial.filas.map((f) => <tr><th scope="row">{f.etiqueta}</th><td>{ver(f)}</td></tr>)}
-        </tbody>
-      </table>
-      <p class="suave" id="nota">{inicial.nota}</p>
+    <section class="tarjeta">
+      <div aria-live="polite">
+        <h2 id="principal-etiqueta">{inicial.principal.etiqueta}</h2>
+        <p class="destacado" id="principal-valor">{ver(inicial.principal)}</p>
+        <p class="error" id="error" hidden></p>
+        <table class="tabla">
+          <tbody id="filas">
+            {inicial.filas.map((f) => <tr><th scope="row">{f.etiqueta}</th><td>{ver(f)}</td></tr>)}
+          </tbody>
+        </table>
+        <p class="suave" id="nota">{inicial.nota}</p>
+      </div>
+      {calc.categoria === 'Freelance y Exterior' && (
+        <p class="suave aviso-orientativo">Este resultado es orientativo y no sustituye el asesoramiento contable, fiscal ni legal.</p>
+      )}
+      <BloqueRecomendacion slug={calc.slug} pais={calc.pais} />
     </section>
   </div>
 
@@ -105,6 +112,7 @@ const jsonLd = [
   const { slug, locale, moneda } = form.dataset as Record<string, string>;
   const el = (id: string) => document.getElementById(id)!;
   const ver = (f: Fila) => formatear(f, locale!, moneda!);
+  const recomendaciones = document.querySelector<HTMLElement>('[data-recomendaciones]');
 
   function recalcular() {
     const valores: Record<string, number | boolean> = {};
@@ -117,6 +125,7 @@ const jsonLd = [
     try {
       const r = motores[slug!]!(valores);
       el('error').hidden = true;
+      if (recomendaciones) recomendaciones.hidden = false;
       el('principal-etiqueta').textContent = r.principal.etiqueta;
       el('principal-valor').textContent = ver(r.principal);
       el('nota').textContent = r.nota ?? '';
@@ -135,6 +144,7 @@ const jsonLd = [
     } catch (e) {
       el('error').textContent = e instanceof Error ? e.message : 'Revisa los datos ingresados.';
       el('error').hidden = false;
+      if (recomendaciones) recomendaciones.hidden = true;
       el('principal-valor').textContent = '—';
       el('filas').replaceChildren();
       el('nota').textContent = '';

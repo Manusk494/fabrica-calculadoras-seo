@@ -4,7 +4,8 @@ import { calculadorasRelacionadas } from '../src/data/relacionadas';
 
 describe('calculadoras relacionadas', () => {
   it('enlaza calculadoras del mismo país o completa con otros países, sin enlazarse a sí misma', () => {
-    for (const calc of calculadoras) {
+    // La vertical «Freelance y Exterior» tiene su propio criterio (ver más abajo).
+    for (const calc of calculadoras.filter((c) => c.categoria !== 'Freelance y Exterior')) {
       const resultado = calculadorasRelacionadas(calc);
       const mismas = calculadoras.filter((c) => c.pais === calc.pais && c.slug !== calc.slug);
       const slugs = resultado.map((c) => c.slug);
@@ -41,5 +42,22 @@ describe('calculadoras relacionadas', () => {
     expect(pocas.map((c) => c.slug)).toEqual(['uy-0', 'ar-ahorro', 'ar-sueldo']);
     expect(calculadorasRelacionadas(actual, lista.filter((c) => c.slug === 'actual' || c.pais === 'AR')).map((c) => c.slug))
       .toEqual(['ar-ahorro', 'ar-sueldo']);
+  });
+
+  it('en «Freelance y Exterior» prioriza la vertical aunque sea de otro país y completa con el mismo país', () => {
+    const baseCalc = calculadoras[0]!;
+    const crear = (slug: string, pais: Calculadora['pais'], categoria: Calculadora['categoria']): Calculadora =>
+      ({ ...baseCalc, slug, pais, categoria });
+    const actual = crear('actual', 'UY', 'Freelance y Exterior');
+    const lista = [
+      actual,
+      ...Array.from({ length: 5 }, (_, i) => crear(`uy-${i}`, 'UY', 'Salarios e Impuestos')),
+      crear('ar-free', 'AR', 'Freelance y Exterior'),
+      crear('mx-free', 'MX', 'Freelance y Exterior'),
+      crear('ar-sueldo', 'AR', 'Salarios e Impuestos'),
+    ];
+    expect(calculadorasRelacionadas(actual, lista).map((c) => c.slug))
+      .toEqual(['ar-free', 'mx-free', 'uy-0', 'uy-1', 'uy-2', 'uy-3']);
+    expect(calculadorasRelacionadas(actual, [actual, lista[6]!, lista[8]!]).map((c) => c.slug)).toEqual(['ar-free']);
   });
 });

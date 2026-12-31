@@ -27,7 +27,7 @@ const nombrePais = (codigo: string) => paises[codigo as keyof typeof paises].nom
   <h2>Disponibles</h2>
   <div class="grilla">
     {calculadoras.map((c) => (
-      <article class="tarjeta" data-item data-pais={c.pais} data-categoria={c.categoria}>
+      <article class="tarjeta" data-item data-pais={c.pais} data-paises={[c.pais, ...(c.paisesAdicionales ?? [])].join(',')} data-categoria={c.categoria}>
         <p class="suave">{paises[c.pais].nombre} · {c.categoria}</p>
         <h3><a href={`/calculadoras/${c.slug}/`}>{c.titulo}</a></h3>
         <p>{c.descripcion}</p>
@@ -44,7 +44,12 @@ const nombrePais = (codigo: string) => paises[codigo as keyof typeof paises].nom
 
 <script>
   const estado: Record<string, string> = { pais: '', categoria: '' };
-  const coincide = (el: HTMLElement, clave: string) => !estado[clave] || el.dataset[clave] === estado[clave];
+  const coincide = (el: HTMLElement, clave: string) => {
+    if (!estado[clave]) return true;
+    // Las calculadoras pueden servir para varios países (data-paises).
+    if (clave === 'pais' && el.dataset.paises) return el.dataset.paises.split(',').includes(estado[clave]!);
+    return el.dataset[clave] === estado[clave];
+  };
 
   document.querySelectorAll<HTMLElement>('[data-filtro]').forEach((grupo) => {
     grupo.addEventListener('click', (ev) => {
