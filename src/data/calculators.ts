@@ -1288,4 +1288,62 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Y si el despido fue por notoria mala conducta?', respuesta: 'No corresponde indemnización, pero la notoria mala conducta la debe probar el empleador.' },
     ],
   },
+  {
+    slug: 'argentina-alquiler-icl',
+    pais: 'AR',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Actualización de alquiler por ICL e IPC (Argentina)',
+    tituloSeo: 'Actualizar alquiler por ICL o IPC: calculadora Argentina',
+    descripcion: 'Calculá el nuevo valor de tu alquiler en Argentina según la variación del ICL del BCRA o del IPC del INDEC.',
+    vigencia: '2026 (índices y normas consultados el 31/12/2026)',
+    campos: [
+      { id: 'montoActual', etiqueta: 'Alquiler actual (ARS)', tipo: 'number', valor: 500000, min: 0, paso: 0.01 },
+      { id: 'indice', etiqueta: 'Índice que indica tu contrato', tipo: 'select', valor: 1, opciones: [
+        { valor: 1, texto: 'ICL (BCRA)' },
+        { valor: 2, texto: 'IPC (INDEC)' },
+      ] },
+      { id: 'iclInicial', etiqueta: 'ICL en la fecha inicial', tipo: 'number', valor: 29.37, min: 0, paso: 0.01, ayuda: 'Solo si ajustás por ICL. El valor inicial corresponde al 31/12/2025.' },
+      { id: 'iclFinal', etiqueta: 'ICL en la fecha de actualización', tipo: 'number', valor: 38.71, min: 0, paso: 0.01, ayuda: 'Solo si ajustás por ICL. El valor inicial corresponde al 31/12/2026.' },
+      { id: 'ipcInicial', etiqueta: 'IPC del mes base', tipo: 'number', valor: 9841.3581, min: 0, paso: 0.0001, ayuda: 'Solo si ajustás por IPC. Índice nacional de nivel general; el valor inicial es de noviembre de 2025.' },
+      { id: 'ipcFinal', etiqueta: 'IPC del último mes a computar', tipo: 'number', valor: 12980.678, min: 0, paso: 0.0001, ayuda: 'Solo si ajustás por IPC. El valor inicial es de noviembre de 2026.' },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se calcula el nuevo alquiler',
+        parrafos: [
+          'Se divide el índice final por el índice inicial y se multiplica por el alquiler actual. Con $ 500.000 y un ICL que pasa de 29,37 a 38,71, el nuevo alquiler es $ 659.005,79.',
+          'Con ICL se comparan dos días: el de inicio y el de actualización. Con IPC se comparan dos meses: para sumar la inflación de diciembre de 2025 a noviembre de 2026, el mes base es noviembre de 2025 y el último es noviembre de 2026. Usá los meses que indique tu contrato.',
+          'Usá el número índice publicado, no el porcentaje de variación mensual. Los porcentajes mensuales no se suman.',
+        ],
+      },
+      {
+        titulo: 'Qué reglas rigen según la fecha del contrato',
+        parrafos: [
+          'Desde el 29/12/2023 (DNU 70/2023), las partes pactan libremente el índice y la frecuencia del ajuste. La norma no fija un tope de aumento.',
+          'Los contratos anteriores conservan, en general, las reglas vigentes al firmarse. Los de la Ley 27.551 (desde el 01/07/2020 hasta el 17/10/2023) ajustan una vez por año por ICL.',
+          'Los firmados entre el 18/10/2023 y el 28/12/2023 siguen la Ley 27.737, con ajustes cada seis meses o más y otro coeficiente. Esta calculadora no sirve para esos contratos.',
+        ],
+      },
+      {
+        titulo: 'Qué no calcula',
+        parrafos: [
+          'No incluye expensas, impuestos, servicios, depósito ni punitorios. Tampoco busca los índices: tenés que ingresar los valores publicados por el BCRA o el INDEC.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'BCRA: Comunicación "A" 7096, método del ICL', url: 'https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A7096.pdf' },
+      { nombre: 'BCRA: serie diaria del ICL', url: 'https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/diar_icl.xls' },
+      { nombre: 'INDEC: serie del IPC por divisiones', url: 'https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv' },
+      { nombre: 'InfoLeg: DNU 70/2023, locaciones', url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/395000-399999/395521/norma.htm' },
+      { nombre: 'Boletín Oficial: Ley 27.737', url: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/296093/20231017' },
+      { nombre: 'InfoLeg: Código Civil y Comercial, arts. 5 y 7', url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/235000-239999/235975/texact.htm' },
+    ],
+    faqs: [
+      { pregunta: '¿Qué es el ICL?', respuesta: 'El Índice para Contratos de Locación que publica el BCRA. Combina en partes iguales la variación de los precios al consumidor (IPC) y de los salarios (RIPTE).' },
+      { pregunta: '¿Hay un tope para el aumento del alquiler?', respuesta: 'Para los contratos regidos por el DNU 70/2023 la norma no fija un tope: se aplica el índice y la frecuencia que figuren en el contrato.' },
+      { pregunta: '¿Cada cuánto se actualiza el alquiler?', respuesta: 'En contratos desde el 29/12/2023, con la frecuencia pactada. En los de la Ley 27.551, una vez por año.' },
+      { pregunta: '¿Dónde consulto los índices?', respuesta: 'El ICL, en la serie diaria del BCRA; el IPC, en las series del INDEC. Los enlaces están en las fuentes de esta página.' },
+    ],
+  },
 ];

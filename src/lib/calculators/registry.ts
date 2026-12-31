@@ -23,6 +23,7 @@ import { calcularIvaEspana } from './espana-iva';
 import { calcularHorasExtras } from './mexico-horas-extras';
 import { calcularMonotributo, ACTIVIDADES, CONDICIONES } from './argentina-monotributo';
 import { calcularDespidoUruguay } from './uruguay-despido-indemnizacion';
+import { calcularAlquiler, INDICES_ALQUILER } from './argentina-alquiler-icl';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -549,6 +550,23 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
       nota: r.mensualidades === 0 && v.notoriaMalaConducta
         ? 'El despido por notoria mala conducta, que debe probar el empleador, no genera indemnización.'
         : 'No incluye la liquidación por egreso (aguinaldo, licencia y salario vacacional pendientes). No vale para jornaleros ni para quien ya puede jubilarse.',
+    };
+  },
+  'argentina-alquiler-icl': (v) => {
+    const esIpc = n(v, 'indice') === INDICES_ALQUILER.ipc;
+    const r = calcularAlquiler({
+      montoActual: n(v, 'montoActual'),
+      indiceInicial: n(v, esIpc ? 'ipcInicial' : 'iclInicial'),
+      indiceFinal: n(v, esIpc ? 'ipcFinal' : 'iclFinal'),
+    });
+    return {
+      principal: m(`Nuevo alquiler mensual por ${esIpc ? 'IPC' : 'ICL'}`, r.nuevoAlquiler),
+      filas: [
+        m('Alquiler actual', r.montoActual),
+        m('Diferencia por mes', r.diferencia),
+        p('Variación del índice', r.variacion),
+      ],
+      nota: 'Verificá en tu contrato el índice, la frecuencia y las fechas o meses a comparar.',
     };
   },
 };
