@@ -1231,4 +1231,61 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Las horas extra pagan ISR?', respuesta: 'Una parte puede estar exenta. Si ganas más que el mínimo, es el 50 % de las horas dentro del límite legal, con un tope de 5 UMA por semana.' },
     ],
   },
+  {
+    slug: 'uruguay-despido-indemnizacion',
+    pais: 'UY',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de indemnización por despido (Uruguay)',
+    tituloSeo: 'Indemnización por despido Uruguay 2026',
+    descripcion: 'Calculá tu indemnización por despido en Uruguay: una mensualidad por año o fracción, con aguinaldo, licencia y salario vacacional, hasta 6.',
+    vigencia: '2026 (reglas verificadas el 31/12/2026)',
+    campos: [
+      { id: 'salarioNominal', etiqueta: 'Sueldo nominal mensual (UYU)', ayuda: 'Para mensuales. Sumá el promedio de horas extra, comisiones y otras partidas salariales habituales.', tipo: 'number', valor: 80000, min: 0, paso: 1 },
+      { id: 'anios', etiqueta: 'Años completos de antigüedad', tipo: 'number', valor: 3, min: 0, max: 60, paso: 1 },
+      { id: 'meses', etiqueta: 'Meses adicionales', tipo: 'number', valor: 0, min: 0, max: 11, paso: 1 },
+      { id: 'dias', etiqueta: 'Días adicionales', tipo: 'number', valor: 0, min: 0, max: 30, paso: 1 },
+      { id: 'hijos', etiqueta: 'Hijos menores a cargo', ayuda: 'Se usa para estimar tu sueldo líquido y el salario vacacional.', tipo: 'number', valor: 0, min: 0, max: 20, paso: 1 },
+      { id: 'porcentajeDeduccionHijos', etiqueta: 'Deducción por hijos que te corresponde', tipo: 'select', valor: 100, opciones: reparto },
+      { id: 'conyugeACargo', etiqueta: 'Tengo cónyuge o concubino a cargo (sin cobertura SNIS propia)', tipo: 'checkbox', valor: false },
+      { id: 'incluirSalarioVacacional', etiqueta: 'Incluir el salario vacacional en la base', tipo: 'checkbox', valor: true },
+      { id: 'notoriaMalaConducta', etiqueta: 'El despido fue por notoria mala conducta', tipo: 'checkbox', valor: false },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se calcula la indemnización de un mensual',
+        parrafos: [
+          'Corresponde una remuneración mensual total por cada año o fracción trabajado, con un máximo de 6 mensualidades. No se exige antigüedad mínima.',
+          'La mensualidad es más que el sueldo: suma la parte proporcional de aguinaldo (sueldo / 12), de licencia (sueldo / 30 × 1,66 con 20 días, o × 1,75 con 21) y de salario vacacional.',
+          'El MTSS señala que un decreto del año 2000 excluye el salario vacacional de la base, pero que la mayoría de la doctrina y la jurisprudencia sí lo computa. Por eso viene incluido y podés desmarcarlo.',
+        ],
+      },
+      {
+        titulo: 'Impuestos y descuentos',
+        parrafos: [
+          'La indemnización no tiene descuento jubilatorio y no paga IRPF hasta el mínimo legal. Lo que se cobre por encima de ese mínimo sí está gravado.',
+        ],
+      },
+      {
+        titulo: 'Qué no contempla',
+        parrafos: [
+          'No calcula jornaleros ni destajistas, ni regímenes especiales (como el despido por embarazo o enfermedad, el servicio doméstico o el trabajo a domicilio). Tampoco los contratos a término, zafrales o a prueba.',
+          'Si ya tenés derecho a jubilación, no uses este resultado: el artículo 4 de la Ley 10.489 prevé un máximo de 3 mensualidades en ese caso. Consultá con el MTSS o con un abogado cómo se aplica hoy.',
+          'La liquidación por egreso (aguinaldo, licencia no gozada y salario vacacional pendientes) se paga aparte.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'IMPO: Ley 10.489, art. 4', url: 'https://www.impo.com.uy/bases/leyes/10489-1944/4' },
+      { nombre: 'MTSS: despido, régimen común', url: 'https://www.gub.uy/ministerio-trabajo-seguridad-social/institucional/derecho-laboral-uruguayo/despido-regimen-comun' },
+      { nombre: 'MTSS: método de cálculo', url: 'https://www.gub.uy/ministerio-trabajo-seguridad-social/politicas-y-gestion/derecho-reglamentacion-laboral/derecho-laboral-uruguayo/despido-regimen-comun/metodo-calculo' },
+      { nombre: 'MTSS: alícuotas en el despido', url: 'https://www.gub.uy/ministerio-trabajo-seguridad-social/politicas-y-gestion/derecho-reglamentacion-laboral/derecho-laboral-uruguayo/despido-regimen-comun/ali-cuotas-incidencias-despido' },
+      { nombre: 'DGI: indemnización por despido e IRPF', url: 'https://www.gub.uy/direccion-general-impositiva/comunicacion/publicaciones/indemnizacion-despido-gravada-irpf' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuánto me corresponde por despido en Uruguay?', respuesta: 'Si sos mensual, una mensualidad total por cada año o fracción, hasta 6. Con $ 80.000 nominales, 3 años y sin hijos ni cónyuge a cargo, la estimación es de $ 283.577,34.' },
+      { pregunta: '¿Me corresponde si trabajé menos de un año?', respuesta: 'Para los mensuales el MTSS indica que no se exige antigüedad: una fracción de año cuenta como un año. Los contratos a término o a prueba requieren revisar el caso.' },
+      { pregunta: '¿Se descuenta IRPF o aportes?', respuesta: 'No tiene descuento jubilatorio y no paga IRPF hasta el mínimo legal.' },
+      { pregunta: '¿Y si el despido fue por notoria mala conducta?', respuesta: 'No corresponde indemnización, pero la notoria mala conducta la debe probar el empleador.' },
+    ],
+  },
 ];

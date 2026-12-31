@@ -22,6 +22,7 @@ import { calcularIvaArgentina } from './argentina-iva';
 import { calcularIvaEspana } from './espana-iva';
 import { calcularHorasExtras } from './mexico-horas-extras';
 import { calcularMonotributo, ACTIVIDADES, CONDICIONES } from './argentina-monotributo';
+import { calcularDespidoUruguay } from './uruguay-despido-indemnizacion';
 import { LIMITE_SUBSIDIO } from './mexico-salario-neto-isr';
 
 export type Valores = Record<string, number | boolean>;
@@ -523,6 +524,31 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         m('Parte gravada de ISR', r.gravado),
       ],
       nota: 'Importe bruto de una semana, adicional a tu sueldo. No calcula el ISR a retener sobre la parte gravada.',
+    };
+  },
+  'uruguay-despido-indemnizacion': (v) => {
+    const r = calcularDespidoUruguay({
+      salarioNominal: n(v, 'salarioNominal'),
+      anios: n(v, 'anios'),
+      meses: n(v, 'meses'),
+      dias: n(v, 'dias'),
+      hijos: n(v, 'hijos'),
+      porcentajeDeduccionHijos: n(v, 'porcentajeDeduccionHijos') as 50 | 100,
+      conyugeACargo: Boolean(v.conyugeACargo),
+      incluirSalarioVacacional: Boolean(v.incluirSalarioVacacional),
+      notoriaMalaConducta: Boolean(v.notoriaMalaConducta),
+    });
+    return {
+      principal: m('Indemnización por despido estimada', r.indemnizacion),
+      filas: [
+        m('Alícuota de aguinaldo', r.alicuotaAguinaldo),
+        m('Alícuota de licencia', r.alicuotaLicencia),
+        m('Alícuota de salario vacacional', r.alicuotaVacacional),
+        m(`Mensualidad de cálculo (se pagan ${r.mensualidades})`, r.mensualidad),
+      ],
+      nota: r.mensualidades === 0 && v.notoriaMalaConducta
+        ? 'El despido por notoria mala conducta, que debe probar el empleador, no genera indemnización.'
+        : 'No incluye la liquidación por egreso (aguinaldo, licencia y salario vacacional pendientes). No vale para jornaleros ni para quien ya puede jubilarse.',
     };
   },
 };

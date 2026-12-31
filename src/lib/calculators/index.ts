@@ -21,4 +21,5 @@ export * from './argentina-monotributo';
 export * from './argentina-iva';
 export * from './espana-iva';
 export * from './mexico-horas-extras';
+export * from './uruguay-despido-indemnizacion';
 export * from './registry';
