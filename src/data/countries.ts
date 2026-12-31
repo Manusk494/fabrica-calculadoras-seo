@@ -7,5 +7,5 @@ export const paises = {
   CL: { nombre: 'Chile', hreflang: 'es-CL', moneda: 'CLP' },
 } as const;
 export type CodigoPais = keyof typeof paises;
-export const categorias = ['Salarios e Impuestos', 'Ahorro e Inversión', 'Freelance y Exterior'] as const;
+export const categorias = ['Salarios e Impuestos', 'Ahorro e Inversión', 'Freelance y Exterior', 'E-commerce y Tiendas Online'] as const;
 export type Categoria = (typeof categorias)[number];

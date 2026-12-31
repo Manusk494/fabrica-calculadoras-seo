@@ -30,6 +30,11 @@ import { calcularCobroArgentina } from './argentina-cobro-exterior-monotributo';
 import { calcularResico } from './mexico-resico-exportacion-servicios';
 import { compararCobros } from './freelance-comparador-comisiones-cobro-internacional';
 import { calcularTarifa } from './freelance-tarifa-por-hora';
+import { calcularPrecioVenta } from './ecommerce-precio-de-venta-margen';
+import { calcularRoas } from './ecommerce-roas-minimo-punto-equilibrio';
+import { compararCanales, type Canal } from './ecommerce-tienda-propia-vs-marketplace';
+import { calcularCobroParaNeto } from './ecommerce-cuanto-cobrar-para-recibir-neto';
+import { calcularEnvioGratis } from './ecommerce-envio-gratis-ticket-minimo';
 
 export type Valores = Record<string, number | boolean>;
 export type Formato = 'moneda' | 'porcentaje' | 'numero';
@@ -45,6 +50,16 @@ const en = (moneda: string) => (etiqueta: string, valor: number): Fila => ({ ...
 /** Valores del selector «moneda de tus importes» en las calculadoras para varios países. */
 export const MONEDAS_LOCALES = ['EUR', 'UYU', 'ARS', 'MXN', 'COP'] as const;
 const monedaElegida = (v: Valores) => MONEDAS_LOCALES[n(v, 'moneda') - 1] ?? 'EUR';
+
+/** Valores del selector de moneda en las calculadoras de e-commerce. */
+export const MONEDAS_ECOMMERCE = ['UYU', 'ARS', 'MXN', 'COP', 'EUR', 'USD'] as const;
+/** Con USD el tipo de cambio es siempre 1, sin importar el campo. */
+const cambioEcommerce = (v: Valores) => {
+  const moneda = MONEDAS_ECOMMERCE[n(v, 'moneda') - 1] ?? 'UYU';
+  return { local: en(moneda), tipoCambio: moneda === 'USD' ? 1 : n(v, 'tipoCambio') };
+};
+const num = (etiqueta: string, valor: number): Fila => ({ etiqueta, valor, formato: 'numero' });
+const nombreCanal: Record<Canal, string> = { marketplace: 'Marketplace', propia: 'Tienda propia' };
 
 export const motores: Record<string, (v: Valores) => Resultado> = {
   'uruguay-salario-liquido-irpf': (v) => {
@@ -715,6 +730,131 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         { etiqueta: 'Horas facturables por año', valor: r.horasAnuales, formato: 'numero' },
       ],
       nota: 'Importes sin IVA. Revisá que el tipo de cambio corresponda a la moneda que elegiste.',
+    };
+  },
+  'ecommerce-precio-de-venta-margen': (v) => {
+    const { local, tipoCambio } = cambioEcommerce(v);
+    const r = calcularPrecioVenta({
+      costoProducto: n(v, 'costoProducto'), envio: n(v, 'envio'), empaque: n(v, 'empaque'), iva: n(v, 'iva'),
+      comision: n(v, 'comision'), comisionFija: n(v, 'comisionFija'), margen: n(v, 'margen'), tipoCambio,
+    });
+    return {
+      principal: local('Precio final sugerido (con IVA)', r.precio),
+      filas: [
+        usd('Precio final en dólares', r.precioUsd),
+        local('Venta sin IVA', r.ventaSinIva),
+        local('IVA', r.iva),
+        local('Comisión total', r.comisionTotal),
+        local('Costos totales por unidad', r.costosTotales),
+        local('Ganancia neta por unidad', r.ganancia),
+        usd('Ganancia neta por unidad en dólares', r.gananciaUsd),
+        p('Margen neto sobre venta sin IVA', r.margenNeto),
+        ...(r.markup === null ? [] : [p('Markup sobre costo', r.markup)]),
+      ],
+      nota: 'Cargá costos sin el IVA que puedas descontar. La comisión se calcula sobre el precio con IVA.',
+    };
+  },
+  'ecommerce-roas-minimo-punto-equilibrio': (v) => {
+    const { local, tipoCambio } = cambioEcommerce(v);
+    const r = calcularRoas({
+      precio: n(v, 'precio'), costoVariable: n(v, 'costoVariable'), iva: n(v, 'iva'), comision: n(v, 'comision'),
+      comisionFija: n(v, 'comisionFija'), recargoAds: n(v, 'recargoAds'), cpa: n(v, 'cpa'),
+      costosFijos: n(v, 'costosFijos'), tipoCambio,
+    });
+    const equilibrio = r.pedidosEquilibrio === null ? [] : [
+      num('Pedidos para el punto de equilibrio', r.pedidosEquilibrio),
+      local('Facturación de equilibrio (con IVA)', r.facturacionEquilibrio!),
+      usd('Facturación de equilibrio en dólares', r.facturacionEquilibrioUsd!),
+    ];
+    return {
+      principal: num('ROAS mínimo (ventas con IVA)', r.roasMinimo),
+      filas: [
+        num('ROAS mínimo sin IVA', r.roasMinimoSinIva),
+        local('CPA máximo', r.cpaMaximo),
+        usd('CPA máximo en dólares', r.cpaMaximoUsd),
+        local('Margen de contribución por pedido', r.margenContribucion),
+        usd('Margen de contribución en dólares', r.margenContribucionUsd),
+        ...equilibrio,
+      ],
+      nota: r.pedidosEquilibrio === null
+        ? 'Con ese CPA no se cubren los costos fijos a ningún volumen: cada pedido no deja excedente después de la publicidad.'
+        : 'El punto de equilibrio usa el CPA previsto y cuenta pedidos mensuales enteros.',
+    };
+  },
+  'ecommerce-tienda-propia-vs-marketplace': (v) => {
+    const { local, tipoCambio } = cambioEcommerce(v);
+    const canal = (s: 'Mkt' | 'Propia') => ({
+      precio: n(v, `precio${s}`), comision: n(v, `comision${s}`), comisionFija: n(v, `comisionFija${s}`),
+      envio: n(v, `envio${s}`), publicidad: s === 'Propia' ? n(v, 'publicidadPropia') : 0, costoFijo: n(v, `costoFijo${s}`),
+    });
+    const r = compararCanales({
+      pedidos: n(v, 'pedidos'), costoProducto: n(v, 'costoProducto'), iva: n(v, 'iva'),
+      marketplace: canal('Mkt'), propia: canal('Propia'), tipoCambio,
+    });
+    const nota = r.pedidosCruce !== null
+      ? `Los dos canales se igualan en ${r.pedidosCruce.toLocaleString('es-UY')} pedidos al mes; por encima conviene ${nombreCanal[r.mejorSobreCruce!]}.`
+      : r.domina
+        ? `${nombreCanal[r.domina]} domina: gana con cualquier volumen de pedidos mayor que cero.`
+        : 'Los dos canales dan el mismo resultado con cualquier volumen.';
+    return {
+      principal: local(r.mejor ? `Conviene: ${nombreCanal[r.mejor]} (ganancia mensual)` : 'Empate (ganancia mensual)', r.gananciaMejor),
+      filas: [
+        usd('Ganancia del canal más rentable en dólares', r.gananciaMejorUsd),
+        local('Ganancia mensual en marketplace', r.gananciaMarketplace),
+        usd('Ganancia en marketplace en dólares', r.gananciaMarketplaceUsd),
+        local('Ganancia mensual en tienda propia', r.gananciaPropia),
+        usd('Ganancia en tienda propia en dólares', r.gananciaPropiaUsd),
+        local('Diferencia mensual', r.diferencia),
+        local('Contribución por pedido en marketplace', r.contribucionMarketplace),
+        local('Contribución por pedido en tienda propia', r.contribucionPropia),
+        ...(r.pedidosCruce === null ? [] : [num('Volumen de cruce (pedidos al mes)', r.pedidosCruce)]),
+      ],
+      nota,
+    };
+  },
+  'ecommerce-cuanto-cobrar-para-recibir-neto': (v) => {
+    const { local, tipoCambio } = cambioEcommerce(v);
+    const r = calcularCobroParaNeto({
+      neto: n(v, 'neto'), comision: n(v, 'comision'), comisionFija: n(v, 'comisionFija'),
+      impuestoComision: n(v, 'impuestoComision'), retencion: n(v, 'retencion'), tipoCambio,
+    });
+    return {
+      principal: local('Importe a cobrar', r.cobrar),
+      filas: [
+        usd('Importe a cobrar en dólares', r.cobrarUsd),
+        local('Neto recibido', r.netoRecibido),
+        usd('Neto recibido en dólares', r.netoRecibidoUsd),
+        local('Comisión de la pasarela', r.comision),
+        local('Impuesto sobre la comisión', r.impuesto),
+        local('Retención', r.retencion),
+        local('Costo total descontado', r.costoTotal),
+        p('Porcentaje efectivo descontado', r.porcentajeEfectivo),
+      ],
+      nota: 'El importe se redondea hacia arriba al centavo. La comisión fija debe estar en la moneda elegida.',
+    };
+  },
+  'ecommerce-envio-gratis-ticket-minimo': (v) => {
+    const { local, tipoCambio } = cambioEcommerce(v);
+    const r = calcularEnvioGratis({
+      ticket: n(v, 'ticket'), envioCliente: n(v, 'envioCliente'), costoEnvio: n(v, 'costoEnvio'),
+      mercaderia: n(v, 'mercaderia'), iva: n(v, 'iva'), comision: n(v, 'comision'),
+      comisionFija: n(v, 'comisionFija'), tipoCambio,
+    });
+    return {
+      principal: local('Ticket mínimo para envío gratis', r.ticketMinimo),
+      filas: [
+        usd('Ticket mínimo en dólares', r.ticketMinimoUsd),
+        local('Aumento necesario del ticket', r.aumentoTicket),
+        p('Aumento del ticket', r.aumentoTicketPorcentaje),
+        local('Alternativa sin mínimo: precio con envío incluido', r.precioAlternativo),
+        p('Suba de precio de la alternativa', r.subaPrecioPorcentaje),
+        local('Ganancia por pedido hoy (cobrando el envío)', r.gananciaAntes),
+        local('Ganancia por pedido con envío gratis al mínimo', r.gananciaDespues),
+        usd('Ganancia por pedido en dólares', r.gananciaDespuesUsd),
+      ],
+      nota: r.gananciaAntes < 0
+        ? 'Atención: hoy cada pedido promedio ya deja pérdida; el mínimo solo mantiene ese mismo resultado.'
+        : 'El ticket mínimo mantiene la ganancia por pedido que tenés hoy.',
     };
   },
 };

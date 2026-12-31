@@ -14,12 +14,12 @@ const prueba = (id: string, extra: Partial<Recomendacion> = {}): Recomendacion =
 describe('recomendaciones', () => {
   it('están apagadas y sin enlaces', () => {
     expect(afiliadosActivos).toBe(false);
-    expect(recomendaciones).toHaveLength(10);
+    expect(recomendaciones).toHaveLength(30);
     expect(recomendaciones.every((r) => r.activo === false && r.url === null)).toBe(true);
   });
 
   it('admite varias categorías por calculadora', () => {
-    expect(slugs).toHaveLength(5);
+    expect(slugs).toHaveLength(10);
     expect(categoriasPorSlug[uy]).toEqual(['facturacion-contable', 'billetera-usd']);
   });
 
@@ -43,5 +43,23 @@ describe('recomendaciones', () => {
     expect(ids(uy)).toEqual(['billetera', 'facturacion']);
     expect(ids('freelance-comparador-comisiones-cobro-internacional')).toEqual(['billetera']);
     expect(ids('slug-desconocido')).toEqual([]);
+  });
+
+  it('asigna categorías a las 5 calculadoras de e-commerce, todas apagadas', () => {
+    const tienda = {
+      'ecommerce-precio-de-venta-margen': ['plataforma-ecommerce', 'pasarela-pago', 'facturacion-contable'],
+      'ecommerce-roas-minimo-punto-equilibrio': ['marketing-ads'],
+      'ecommerce-tienda-propia-vs-marketplace': ['plataforma-ecommerce', 'logistica'],
+      'ecommerce-cuanto-cobrar-para-recibir-neto': ['pasarela-pago'],
+      'ecommerce-envio-gratis-ticket-minimo': ['logistica', 'plataforma-ecommerce'],
+    };
+    expect(afiliadosActivos).toBe(false);
+    expect(recomendaciones.some((r) => r.activo === true || r.url !== null)).toBe(false);
+    for (const [slug, categorias] of Object.entries(tienda)) {
+      expect(categoriasPorSlug[slug]).toEqual(categorias);
+      for (const pais of ['UY', 'AR', 'MX', 'CO', 'ES'] as const) {
+        expect(obtenerRecomendaciones(slug, pais)).toEqual([]);
+      }
+    }
   });
 });

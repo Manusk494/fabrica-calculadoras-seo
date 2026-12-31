@@ -76,7 +76,7 @@ const jsonLd = [
         </table>
         <p class="suave" id="nota">{inicial.nota}</p>
       </div>
-      {calc.categoria === 'Freelance y Exterior' && (
+      {(calc.categoria === 'Freelance y Exterior' || calc.categoria === 'E-commerce y Tiendas Online') && (
         <p class="suave aviso-orientativo">Este resultado es orientativo y no sustituye el asesoramiento contable, fiscal ni legal.</p>
       )}
       <BloqueRecomendacion slug={calc.slug} pais={calc.pais} />

@@ -4,8 +4,9 @@ import { calculadorasRelacionadas } from '../src/data/relacionadas';
 
 describe('calculadoras relacionadas', () => {
   it('enlaza calculadoras del mismo país o completa con otros países, sin enlazarse a sí misma', () => {
-    // La vertical «Freelance y Exterior» tiene su propio criterio (ver más abajo).
-    for (const calc of calculadoras.filter((c) => c.categoria !== 'Freelance y Exterior')) {
+    // Las verticales con criterio propio se prueban más abajo.
+    const propias = ['Freelance y Exterior', 'E-commerce y Tiendas Online'];
+    for (const calc of calculadoras.filter((c) => !propias.includes(c.categoria))) {
       const resultado = calculadorasRelacionadas(calc);
       const mismas = calculadoras.filter((c) => c.pais === calc.pais && c.slug !== calc.slug);
       const slugs = resultado.map((c) => c.slug);
@@ -59,5 +60,36 @@ describe('calculadoras relacionadas', () => {
     expect(calculadorasRelacionadas(actual, lista).map((c) => c.slug))
       .toEqual(['ar-free', 'mx-free', 'uy-0', 'uy-1', 'uy-2', 'uy-3']);
     expect(calculadorasRelacionadas(actual, [actual, lista[6]!, lista[8]!]).map((c) => c.slug)).toEqual(['ar-free']);
+  });
+
+  it('en «E-commerce y Tiendas Online» prioriza la vertical, luego IVA y luego el mismo país', () => {
+    const baseCalc = calculadoras[0]!;
+    const crear = (slug: string, pais: Calculadora['pais'], categoria: Calculadora['categoria']): Calculadora =>
+      ({ ...baseCalc, slug, pais, categoria });
+    const actual = crear('actual', 'UY', 'E-commerce y Tiendas Online');
+    const lista = [
+      actual,
+      crear('uy-1', 'UY', 'Salarios e Impuestos'),
+      crear('uy-2', 'UY', 'Ahorro e Inversión'),
+      crear('ar-sueldo', 'AR', 'Salarios e Impuestos'),
+      crear('ar-iva', 'AR', 'Salarios e Impuestos'),
+      crear('mx-iva', 'MX', 'Salarios e Impuestos'),
+      crear('tienda-a', 'UY', 'E-commerce y Tiendas Online'),
+      crear('tienda-b', 'UY', 'E-commerce y Tiendas Online'),
+      crear('uy-3', 'UY', 'Salarios e Impuestos'),
+    ];
+    expect(calculadorasRelacionadas(actual, lista).map((c) => c.slug))
+      .toEqual(['tienda-a', 'tienda-b', 'ar-iva', 'mx-iva', 'uy-1', 'uy-2']);
+  });
+
+  it('en el catálogo real, cada calculadora de e-commerce enlaza las otras cuatro y dos de IVA', () => {
+    const tienda = calculadoras.filter((c) => c.categoria === 'E-commerce y Tiendas Online');
+    expect(tienda).toHaveLength(5);
+    for (const calc of tienda) {
+      const resultado = calculadorasRelacionadas(calc);
+      expect(resultado).toHaveLength(6);
+      expect(resultado.slice(0, 4).every((c) => c.categoria === calc.categoria && c.slug !== calc.slug)).toBe(true);
+      expect(resultado.slice(4).every((c) => c.slug.endsWith('-iva'))).toBe(true);
+    }
   });
 });

@@ -24,6 +24,15 @@ export interface Calculadora {
 
 const reparto = [{ valor: 100, texto: '100 %' }, { valor: 50, texto: '50 %' }];
 
+const monedasEcommerce = [
+  { valor: 1, texto: 'Peso uruguayo (UYU)' },
+  { valor: 2, texto: 'Peso argentino (ARS)' },
+  { valor: 3, texto: 'Peso mexicano (MXN)' },
+  { valor: 4, texto: 'Peso colombiano (COP)' },
+  { valor: 5, texto: 'Euro (EUR)' },
+  { valor: 6, texto: 'Dólar estadounidense (USD)' },
+];
+
 export const calculadoras: Calculadora[] = [
   {
     slug: 'uruguay-salario-liquido-irpf',
@@ -1346,6 +1355,296 @@ export const calculadoras: Calculadora[] = [
       { pregunta: '¿Hay un tope para el aumento del alquiler?', respuesta: 'Para los contratos regidos por el DNU 70/2023 la norma no fija un tope: se aplica el índice y la frecuencia que figuren en el contrato.' },
       { pregunta: '¿Cada cuánto se actualiza el alquiler?', respuesta: 'En contratos desde el 29/12/2023, con la frecuencia pactada. En los de la Ley 27.551, una vez por año.' },
       { pregunta: '¿Dónde consulto los índices?', respuesta: 'El ICL, en la serie diaria del BCRA; el IPC, en las series del INDEC. Los enlaces están en las fuentes de esta página.' },
+    ],
+  },
+  {
+    slug: 'ecommerce-precio-de-venta-margen',
+    pais: 'UY',
+    paisesAdicionales: ['AR', 'MX', 'CO', 'ES'],
+    categoria: 'E-commerce y Tiendas Online',
+    titulo: 'Calculadora de precio de venta y margen neto para tienda online',
+    tituloSeo: 'Precio de venta para tienda online: margen e IVA',
+    descripcion: 'Calculá a cuánto vender un producto en tu tienda online para ganar el margen que buscás, con IVA, envío, empaque y comisiones.',
+    vigencia: 'Parámetros verificados al 31/12/2026 (valores de ejemplo editables)',
+    campos: [
+      { id: 'moneda', etiqueta: 'Moneda de tus importes', tipo: 'select', valor: 1, opciones: monedasEcommerce },
+      { id: 'tipoCambio', etiqueta: 'Tipo de cambio (moneda local por 1 USD)', tipo: 'number', valor: 40, min: 0.0001, paso: 0.0001, ayuda: 'Ejemplo para pesos uruguayos; actualizalo. Si elegís USD se usa 1. Al cambiar de moneda, cambiá también los importes.' },
+      { id: 'costoProducto', etiqueta: 'Costo del producto', tipo: 'number', valor: 500, min: 0, paso: 0.01 },
+      { id: 'envio', etiqueta: 'Envío que asume la tienda', tipo: 'number', valor: 150, min: 0, paso: 0.01 },
+      { id: 'empaque', etiqueta: 'Empaque', tipo: 'number', valor: 30, min: 0, paso: 0.01 },
+      { id: 'iva', etiqueta: 'IVA (%)', tipo: 'number', valor: 22, min: 0, max: 100, paso: 0.1, ayuda: 'Uruguay 22 %, Argentina y España 21 %, Colombia 19 %, México 16 %.' },
+      { id: 'comision', etiqueta: 'Comisión porcentual (%)', tipo: 'number', valor: 6, min: 0, max: 100, paso: 0.01, ayuda: 'Ejemplo editable: varía por plataforma, país, plan y plazo de cobro.' },
+      { id: 'comisionFija', etiqueta: 'Comisión fija por venta', tipo: 'number', valor: 12, min: 0, paso: 0.01, ayuda: 'En la moneda elegida. Ejemplo: USD 0,30 a 40 por dólar.' },
+      { id: 'margen', etiqueta: 'Margen neto deseado (% sobre venta sin IVA)', tipo: 'number', valor: 20, min: 0, max: 100, paso: 0.1 },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se calcula el precio',
+        parrafos: [
+          'Precio = (costos + comisión fija) / ((1 − margen) / (1 + IVA) − comisión porcentual). Los costos suman producto, envío y empaque.',
+          'La comisión se aplica sobre el precio final con IVA, mientras que el margen se mide sobre la venta sin IVA. Por eso no alcanza con sumar porcentajes al costo.',
+        ],
+      },
+      {
+        titulo: 'Margen y markup no son lo mismo',
+        parrafos: [
+          'El margen neto es la ganancia dividida entre la venta sin IVA. El markup compara la venta sin IVA con los costos de producto, envío y empaque.',
+          'Tasas generales verificadas al 31/12/2026: Uruguay 22 % (mínima 10 %), Argentina 21 % (también 10,5 % y 27 %), México 16 % (8 % en frontera hasta el 31/12/2027), Colombia 19 % (reducida 5 %) y España 21 % (10 % y 4 % reducidas). Poné la que corresponda a tu producto.',
+        ],
+      },
+      {
+        titulo: 'Qué comisiones cargar',
+        parrafos: [
+          'Las tarifas de plataformas y medios de cobro cambian según país, plan y plazo de acreditación. Los valores iniciales son solo ejemplos: revisá los de tu cuenta.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'DGI Uruguay: IVA (T.O. 2023, Título 10)', url: 'https://www.impo.com.uy/bases/todgi2023/101-2024/34_T10' },
+      { nombre: 'ARCA: IVA, Ley 23.349 art. 28', url: 'https://www.arca.gob.ar/' },
+      { nombre: 'SAT México: Ley del IVA, art. 1o', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf' },
+      { nombre: 'DIAN: Estatuto Tributario, art. 468', url: 'https://www.dian.gov.co/' },
+      { nombre: 'AEAT: IVA, Ley 37/1992', url: 'https://sede.agenciatributaria.gob.es/' },
+      { nombre: 'Mercado Pago: cargos y comisiones', url: 'https://www.mercadopago.com.uy/ayuda/cargos-comisiones-cobros-online-qr-tarjeta-prepaga_26442' },
+      { nombre: 'Tiendanube: costos por transacción', url: 'https://ayuda.tiendanube.com/es_AR/123484-costos-por-transaccion/que-son-los-costos-por-transaccion-de-tiendanube' },
+      { nombre: 'Mercado Libre: costos para vender', url: 'https://www.mercadolibre.com.mx/ayuda/Costos-para-vender-productos_870' },
+    ],
+    faqs: [
+      { pregunta: '¿Los costos van con o sin IVA?', respuesta: 'Sin el IVA que puedas descontar. Si tu régimen no permite recuperarlo, cargá el costo completo.' },
+      { pregunta: '¿Por qué aparece un error con márgenes altos?', respuesta: 'Porque la comisión y el margen juntos superan lo que queda de cada venta: ningún precio permite cumplir ambos.' },
+      { pregunta: '¿Incluye publicidad o impuesto a la renta?', respuesta: 'No. Podés sumar la publicidad por unidad al empaque; los impuestos sobre las ganancias se calculan aparte.' },
+    ],
+  },
+  {
+    slug: 'ecommerce-roas-minimo-punto-equilibrio',
+    pais: 'UY',
+    paisesAdicionales: ['AR', 'MX', 'CO', 'ES'],
+    categoria: 'E-commerce y Tiendas Online',
+    titulo: 'Calculadora de ROAS mínimo y punto de equilibrio para anuncios',
+    tituloSeo: 'ROAS mínimo y punto de equilibrio en Meta y Google Ads',
+    descripcion: 'Calculá el ROAS mínimo, el CPA máximo y cuántos pedidos necesitás para no perder dinero con Meta Ads o Google Ads.',
+    vigencia: 'Parámetros verificados al 31/12/2026 (valores de ejemplo editables)',
+    campos: [
+      { id: 'moneda', etiqueta: 'Moneda de tus importes', tipo: 'select', valor: 1, opciones: monedasEcommerce },
+      { id: 'tipoCambio', etiqueta: 'Tipo de cambio (moneda local por 1 USD)', tipo: 'number', valor: 40, min: 0.0001, paso: 0.0001, ayuda: 'Ejemplo para pesos uruguayos; actualizalo. Si elegís USD se usa 1. Al cambiar de moneda, cambiá también los importes.' },
+      { id: 'precio', etiqueta: 'Precio de venta por pedido (con IVA)', tipo: 'number', valor: 2000, min: 0.01, paso: 0.01 },
+      { id: 'costoVariable', etiqueta: 'Costo variable por pedido (sin IVA recuperable)', tipo: 'number', valor: 900, min: 0, paso: 0.01, ayuda: 'Producto, envío y empaque.' },
+      { id: 'iva', etiqueta: 'IVA (%)', tipo: 'number', valor: 22, min: 0, max: 100, paso: 0.1, ayuda: 'Uruguay 22 %, Argentina y España 21 %, Colombia 19 %, México 16 %.' },
+      { id: 'comision', etiqueta: 'Comisión porcentual (%)', tipo: 'number', valor: 6, min: 0, max: 100, paso: 0.01, ayuda: 'Ejemplo editable: varía por plataforma, país, plan y plazo de cobro.' },
+      { id: 'comisionFija', etiqueta: 'Comisión fija por venta', tipo: 'number', valor: 12, min: 0, paso: 0.01, ayuda: 'En la moneda elegida. Ejemplo: USD 0,30 a 40 por dólar.' },
+      { id: 'recargoAds', etiqueta: 'Recargo o impuesto no recuperable sobre anuncios (%)', tipo: 'number', valor: 0, min: 0, max: 500, paso: 0.1, ayuda: 'Cargos que encarecen la pauta y no podés descontar.' },
+      { id: 'cpa', etiqueta: 'CPA previsto (costo publicitario por pedido)', tipo: 'number', valor: 300, min: 0, paso: 0.01 },
+      { id: 'costosFijos', etiqueta: 'Costos fijos mensuales', tipo: 'number', valor: 30000, min: 0, paso: 0.01 },
+    ],
+    secciones: [
+      {
+        titulo: 'Las fórmulas',
+        parrafos: [
+          'Margen de contribución = precio / (1 + IVA) − costo variable − (comisión × precio + comisión fija).',
+          'El CPA máximo es ese margen dividido entre 1 más el recargo sobre anuncios. El ROAS mínimo es el precio dividido entre el CPA máximo.',
+          'Los pedidos de equilibrio son los costos fijos divididos entre lo que deja cada pedido después de pagar la publicidad, redondeados hacia arriba.',
+        ],
+      },
+      {
+        titulo: 'Cómo leer el ROAS',
+        parrafos: [
+          'Las plataformas suelen informar el ingreso que les envía tu tienda. Si envía importes con IVA, compará con el ROAS mínimo con IVA; si envía importes netos, con el ROAS sin IVA.',
+          'Un ROAS igual al mínimo solo cubre los costos variables: para pagar los fijos necesitás un resultado superior.',
+        ],
+      },
+      {
+        titulo: 'IVA por país',
+        parrafos: [
+          'Tasas generales verificadas al 31/12/2026: Uruguay 22 % (mínima 10 %), Argentina 21 % (también 10,5 % y 27 %), México 16 % (8 % en frontera hasta el 31/12/2027), Colombia 19 % (reducida 5 %) y España 21 % (10 % y 4 % reducidas). Poné la que corresponda a tu producto.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'DGI Uruguay: IVA (T.O. 2023, Título 10)', url: 'https://www.impo.com.uy/bases/todgi2023/101-2024/34_T10' },
+      { nombre: 'ARCA: IVA, Ley 23.349 art. 28', url: 'https://www.arca.gob.ar/' },
+      { nombre: 'SAT México: Ley del IVA, art. 1o', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf' },
+      { nombre: 'DIAN: Estatuto Tributario, art. 468', url: 'https://www.dian.gov.co/' },
+      { nombre: 'AEAT: IVA, Ley 37/1992', url: 'https://sede.agenciatributaria.gob.es/' },
+      { nombre: 'Stripe: precios', url: 'https://stripe.com/pricing' },
+    ],
+    faqs: [
+      { pregunta: '¿Qué ROAS es bueno?', respuesta: 'Depende de tus márgenes. Todo valor por encima del mínimo deja contribución; la meta razonable también debe cubrir costos fijos y utilidad.' },
+      { pregunta: '¿Por qué no aparecen los pedidos de equilibrio?', respuesta: 'Porque el CPA previsto es igual o mayor que el CPA máximo, de modo que vender más no alcanza para cubrir los costos fijos.' },
+      { pregunta: '¿Se consideran devoluciones?', respuesta: 'No de forma separada. Podés incorporarlas como un costo promedio dentro del costo variable.' },
+    ],
+  },
+  {
+    slug: 'ecommerce-tienda-propia-vs-marketplace',
+    pais: 'UY',
+    paisesAdicionales: ['AR', 'MX', 'CO', 'ES'],
+    categoria: 'E-commerce y Tiendas Online',
+    titulo: 'Comparador de costos: tienda propia vs. marketplace',
+    tituloSeo: 'Tienda propia o marketplace: comparador de costos',
+    descripcion: 'Compará cuánto ganás al mes vendiendo en tu tienda propia o en un marketplace y descubrí a partir de qué volumen cambia la respuesta.',
+    vigencia: 'Parámetros verificados al 31/12/2026 (valores de ejemplo editables)',
+    campos: [
+      { id: 'moneda', etiqueta: 'Moneda de tus importes', tipo: 'select', valor: 1, opciones: monedasEcommerce },
+      { id: 'tipoCambio', etiqueta: 'Tipo de cambio (moneda local por 1 USD)', tipo: 'number', valor: 40, min: 0.0001, paso: 0.0001, ayuda: 'Ejemplo para pesos uruguayos; actualizalo. Si elegís USD se usa 1. Al cambiar de moneda, cambiá también los importes.' },
+      { id: 'pedidos', etiqueta: 'Pedidos mensuales', tipo: 'number', valor: 100, min: 0, paso: 1 },
+      { id: 'costoProducto', etiqueta: 'Costo del producto', tipo: 'number', valor: 600, min: 0, paso: 0.01 },
+      { id: 'iva', etiqueta: 'IVA (%)', tipo: 'number', valor: 22, min: 0, max: 100, paso: 0.1, ayuda: 'Uruguay 22 %, Argentina y España 21 %, Colombia 19 %, México 16 %.' },
+      { id: 'precioMkt', etiqueta: 'Marketplace: precio con IVA', tipo: 'number', valor: 1500, min: 0, paso: 0.01 },
+      { id: 'comisionMkt', etiqueta: 'Marketplace: comisión (%)', tipo: 'number', valor: 18, min: 0, max: 100, paso: 0.01, ayuda: 'Ejemplo: varía por categoría, país y tipo de publicación.' },
+      { id: 'comisionFijaMkt', etiqueta: 'Marketplace: comisión fija por venta', tipo: 'number', valor: 0, min: 0, paso: 0.01 },
+      { id: 'envioMkt', etiqueta: 'Marketplace: envío que asumís', tipo: 'number', valor: 150, min: 0, paso: 0.01 },
+      { id: 'costoFijoMkt', etiqueta: 'Marketplace: costo fijo mensual', tipo: 'number', valor: 0, min: 0, paso: 0.01 },
+      { id: 'precioPropia', etiqueta: 'Tienda propia: precio con IVA', tipo: 'number', valor: 1500, min: 0, paso: 0.01 },
+      { id: 'comisionPropia', etiqueta: 'Tienda propia: comisión de cobro (%)', tipo: 'number', valor: 6, min: 0, max: 100, paso: 0.01, ayuda: 'Ejemplo editable.' },
+      { id: 'comisionFijaPropia', etiqueta: 'Tienda propia: comisión fija por venta', tipo: 'number', valor: 12, min: 0, paso: 0.01 },
+      { id: 'envioPropia', etiqueta: 'Tienda propia: envío que asumís', tipo: 'number', valor: 150, min: 0, paso: 0.01 },
+      { id: 'publicidadPropia', etiqueta: 'Tienda propia: publicidad por pedido', tipo: 'number', valor: 150, min: 0, paso: 0.01 },
+      { id: 'costoFijoPropia', etiqueta: 'Tienda propia: costo fijo mensual', tipo: 'number', valor: 1560, min: 0, paso: 0.01, ayuda: 'Plan, apps y dominio. Ejemplo: Shopify Basic USD 39 mensual (USD 29 con pago anual) a 40 por dólar, sin apps.' },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se compara',
+        parrafos: [
+          'Para cada canal: contribución = precio / (1 + IVA) − producto − envío − publicidad − comisiones. La ganancia mensual es pedidos por contribución menos costos fijos.',
+          'El volumen de cruce es la diferencia de costos fijos dividida entre la diferencia de contribuciones. Si no existe un cruce positivo, un canal gana con cualquier volumen o ambos empatan.',
+        ],
+      },
+      {
+        titulo: 'Lo que el número no muestra',
+        parrafos: [
+          'Un marketplace aporta tráfico propio; una tienda propia exige generarlo, pero te deja la relación con el cliente. Por eso conviene estimar la publicidad por pedido con datos reales.',
+          'El comparador supone la misma cantidad de pedidos en ambos canales.',
+        ],
+      },
+      {
+        titulo: 'Tarifas e IVA',
+        parrafos: [
+          'Al 31/12/2026 Shopify Basic figura a USD 29 por mes con pago anual o USD 39 mensual. Las tarifas de otros servicios varían por país, plan y plazo: consultá sus centros de ayuda.',
+          'Tasas generales verificadas al 31/12/2026: Uruguay 22 % (mínima 10 %), Argentina 21 % (también 10,5 % y 27 %), México 16 % (8 % en frontera hasta el 31/12/2027), Colombia 19 % (reducida 5 %) y España 21 % (10 % y 4 % reducidas). Poné la que corresponda a tu producto.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'Shopify: precios', url: 'https://www.shopify.com/pricing' },
+      { nombre: 'Mercado Libre: costos para vender', url: 'https://www.mercadolibre.com.mx/ayuda/Costos-para-vender-productos_870' },
+      { nombre: 'Tiendanube: costos por transacción', url: 'https://ayuda.tiendanube.com/es_AR/123484-costos-por-transaccion/que-son-los-costos-por-transaccion-de-tiendanube' },
+      { nombre: 'DGI Uruguay: IVA (T.O. 2023, Título 10)', url: 'https://www.impo.com.uy/bases/todgi2023/101-2024/34_T10' },
+      { nombre: 'ARCA: IVA, Ley 23.349 art. 28', url: 'https://www.arca.gob.ar/' },
+      { nombre: 'SAT México: Ley del IVA, art. 1o', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf' },
+      { nombre: 'DIAN: Estatuto Tributario, art. 468', url: 'https://www.dian.gov.co/' },
+      { nombre: 'AEAT: IVA, Ley 37/1992', url: 'https://sede.agenciatributaria.gob.es/' },
+    ],
+    faqs: [
+      { pregunta: '¿Puedo vender en ambos canales?', respuesta: 'Sí. Esta herramienta compara cada uno por separado con el mismo volumen; si combinás canales, evaluá cuántos pedidos aporta cada uno.' },
+      { pregunta: '¿Dónde cargo la publicidad del marketplace?', respuesta: 'Si pagás anuncios dentro del marketplace, sumá su costo por pedido a la comisión fija de ese canal.' },
+      { pregunta: '¿Qué significa que un canal domina?', respuesta: 'Que no hay un volumen positivo en el que el otro lo supere.' },
+    ],
+  },
+  {
+    slug: 'ecommerce-cuanto-cobrar-para-recibir-neto',
+    pais: 'UY',
+    paisesAdicionales: ['AR', 'MX', 'CO', 'ES'],
+    categoria: 'E-commerce y Tiendas Online',
+    titulo: 'Comisiones de pasarelas de pago: cuánto cobrar para recibir un neto',
+    tituloSeo: 'Cuánto cobrar para recibir un neto tras las comisiones',
+    descripcion: 'Calculá el importe a cobrar para que, descontadas comisión, impuesto y retenciones de la pasarela, te quede el neto que querés.',
+    vigencia: 'Parámetros verificados al 31/12/2026 (valores de ejemplo editables)',
+    campos: [
+      { id: 'moneda', etiqueta: 'Moneda de tus importes', tipo: 'select', valor: 1, opciones: monedasEcommerce },
+      { id: 'tipoCambio', etiqueta: 'Tipo de cambio (moneda local por 1 USD)', tipo: 'number', valor: 40, min: 0.0001, paso: 0.0001, ayuda: 'Ejemplo para pesos uruguayos; actualizalo. Si elegís USD se usa 1. Al cambiar de moneda, cambiá también los importes.' },
+      { id: 'neto', etiqueta: 'Monto neto que querés recibir', tipo: 'number', valor: 1000, min: 0, paso: 0.01 },
+      { id: 'comision', etiqueta: 'Comisión porcentual (%)', tipo: 'number', valor: 2.9, min: 0, max: 100, paso: 0.01, ayuda: 'Referencia Stripe con tarjetas domésticas de EE. UU.; varía por país y medio de pago.' },
+      { id: 'comisionFija', etiqueta: 'Comisión fija por venta', tipo: 'number', valor: 12, min: 0, paso: 0.01, ayuda: 'En la moneda elegida. Ejemplo: USD 0,30 a 40 por dólar.' },
+      { id: 'impuestoComision', etiqueta: 'Impuesto sobre la comisión (%)', tipo: 'number', valor: 22, min: 0, max: 100, paso: 0.1, ayuda: 'Por ejemplo, IVA sobre la comisión.' },
+      { id: 'retencion', etiqueta: 'Retención sobre el cobro (%)', tipo: 'number', valor: 0, min: 0, max: 100, paso: 0.1, ayuda: 'Opcional.' },
+    ],
+    secciones: [
+      {
+        titulo: 'La fórmula',
+        parrafos: [
+          'Importe = (neto + fija × (1 + impuesto)) / (1 − comisión × (1 + impuesto) − retención). Se redondea hacia arriba al centavo para que nunca recibas menos de lo pedido.',
+          'Sumar el porcentaje de comisión al neto no alcanza, porque la comisión también se calcula sobre ese recargo.',
+        ],
+      },
+      {
+        titulo: 'Referencias de tarifas',
+        parrafos: [
+          'Stripe publica 2,9 % + USD 0,30 por transacción exitosa con tarjetas domésticas de EE. UU. Mercado Pago, PayPal y otros servicios tienen condiciones que cambian por país, medio y plazo.',
+          'Antes de trasladar recargos al comprador, revisá las reglas de tu pasarela y la normativa de consumo de tu país.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'Stripe: precios', url: 'https://stripe.com/pricing' },
+      { nombre: 'Mercado Pago: cargos y comisiones', url: 'https://www.mercadopago.com.uy/ayuda/cargos-comisiones-cobros-online-qr-tarjeta-prepaga_26442' },
+      { nombre: 'PayPal', url: 'https://www.paypal.com/' },
+      { nombre: 'DGI Uruguay: IVA (T.O. 2023, Título 10)', url: 'https://www.impo.com.uy/bases/todgi2023/101-2024/34_T10' },
+      { nombre: 'ARCA: IVA, Ley 23.349 art. 28', url: 'https://www.arca.gob.ar/' },
+      { nombre: 'SAT México: Ley del IVA, art. 1o', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf' },
+      { nombre: 'DIAN: Estatuto Tributario, art. 468', url: 'https://www.dian.gov.co/' },
+      { nombre: 'AEAT: IVA, Ley 37/1992', url: 'https://sede.agenciatributaria.gob.es/' },
+    ],
+    faqs: [
+      { pregunta: '¿Por qué el neto puede superar en centavos lo pedido?', respuesta: 'Porque el importe se redondea hacia arriba.' },
+      { pregunta: '¿La retención es un costo definitivo?', respuesta: 'No siempre: algunas retenciones son pagos a cuenta que después se descuentan de impuestos. Aquí se restan porque reducen lo que se acredita.' },
+      { pregunta: '¿Incluye la conversión de moneda?', respuesta: 'No. Si tu pasarela cobra por convertir, sumá ese porcentaje a la comisión como aproximación.' },
+    ],
+  },
+  {
+    slug: 'ecommerce-envio-gratis-ticket-minimo',
+    pais: 'UY',
+    paisesAdicionales: ['AR', 'MX', 'CO', 'ES'],
+    categoria: 'E-commerce y Tiendas Online',
+    titulo: 'Calculadora de envío gratis: ticket mínimo o suba de precio',
+    tituloSeo: 'Envío gratis: ticket mínimo para no perder margen',
+    descripcion: 'Calculá desde qué monto podés ofrecer envío gratis sin ganar menos por pedido, o cuánto subir el precio si no ponés mínimo.',
+    vigencia: 'Parámetros verificados al 31/12/2026 (valores de ejemplo editables)',
+    campos: [
+      { id: 'moneda', etiqueta: 'Moneda de tus importes', tipo: 'select', valor: 1, opciones: monedasEcommerce },
+      { id: 'tipoCambio', etiqueta: 'Tipo de cambio (moneda local por 1 USD)', tipo: 'number', valor: 40, min: 0.0001, paso: 0.0001, ayuda: 'Ejemplo para pesos uruguayos; actualizalo. Si elegís USD se usa 1. Al cambiar de moneda, cambiá también los importes.' },
+      { id: 'ticket', etiqueta: 'Ticket promedio de productos (con IVA)', tipo: 'number', valor: 1500, min: 0.01, paso: 0.01 },
+      { id: 'envioCliente', etiqueta: 'Envío que hoy paga el cliente', tipo: 'number', valor: 200, min: 0, paso: 0.01 },
+      { id: 'costoEnvio', etiqueta: 'Costo real del envío', tipo: 'number', valor: 220, min: 0, paso: 0.01 },
+      { id: 'mercaderia', etiqueta: 'Costo de mercadería (% del ticket)', tipo: 'number', valor: 50, min: 0, max: 100, paso: 0.1 },
+      { id: 'iva', etiqueta: 'IVA (%)', tipo: 'number', valor: 22, min: 0, max: 100, paso: 0.1, ayuda: 'Uruguay 22 %, Argentina y España 21 %, Colombia 19 %, México 16 %.' },
+      { id: 'comision', etiqueta: 'Comisión porcentual (%)', tipo: 'number', valor: 6, min: 0, max: 100, paso: 0.01, ayuda: 'Ejemplo editable: varía por plataforma, país, plan y plazo de cobro.' },
+      { id: 'comisionFija', etiqueta: 'Comisión fija por venta', tipo: 'number', valor: 12, min: 0, paso: 0.01, ayuda: 'En la moneda elegida. Ejemplo: USD 0,30 a 40 por dólar.' },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se calcula el mínimo',
+        parrafos: [
+          'Cada peso adicional de compra deja 1 / (1 + IVA) − mercadería − comisión. El ticket mínimo es el actual más el envío que dejás de cobrar, neto de IVA y comisión, dividido entre ese margen.',
+          'Así la ganancia por pedido queda igual que hoy.',
+        ],
+      },
+      {
+        titulo: 'La alternativa sin mínimo',
+        parrafos: [
+          'Si preferís ofrecer envío gratis en todas las compras, podés sumar al precio de los productos lo que hoy paga el cliente por el envío y conservar la misma ganancia.',
+          'Ninguna de las dos opciones prevé cómo reaccionará la demanda: probala y medí conversión y ticket real.',
+        ],
+      },
+      {
+        titulo: 'IVA y comisiones',
+        parrafos: [
+          'Tasas generales verificadas al 31/12/2026: Uruguay 22 % (mínima 10 %), Argentina 21 % (también 10,5 % y 27 %), México 16 % (8 % en frontera hasta el 31/12/2027), Colombia 19 % (reducida 5 %) y España 21 % (10 % y 4 % reducidas). Poné la que corresponda a tu producto.',
+          'Las comisiones de cada plataforma varían; verificalas en tu cuenta.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'DGI Uruguay: IVA (T.O. 2023, Título 10)', url: 'https://www.impo.com.uy/bases/todgi2023/101-2024/34_T10' },
+      { nombre: 'ARCA: IVA, Ley 23.349 art. 28', url: 'https://www.arca.gob.ar/' },
+      { nombre: 'SAT México: Ley del IVA, art. 1o', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf' },
+      { nombre: 'DIAN: Estatuto Tributario, art. 468', url: 'https://www.dian.gov.co/' },
+      { nombre: 'AEAT: IVA, Ley 37/1992', url: 'https://sede.agenciatributaria.gob.es/' },
+      { nombre: 'Tiendanube: costos por transacción', url: 'https://ayuda.tiendanube.com/es_AR/123484-costos-por-transaccion/que-son-los-costos-por-transaccion-de-tiendanube' },
+      { nombre: 'Mercado Pago: cargos y comisiones', url: 'https://www.mercadopago.com.uy/ayuda/cargos-comisiones-cobros-online-qr-tarjeta-prepaga_26442' },
+    ],
+    faqs: [
+      { pregunta: '¿El porcentaje de mercadería se calcula con IVA?', respuesta: 'Se mide sobre el ticket con IVA: si vendés a 1.000 y la mercadería cuesta 500, es 50 %.' },
+      { pregunta: '¿Qué pasa si el margen es muy bajo?', respuesta: 'Si vender más no deja margen, ningún mínimo compensa el envío y la calculadora lo indica.' },
+      { pregunta: '¿Los clientes llegarán al mínimo?', respuesta: 'No está garantizado. Compará el aumento necesario con la distribución real de tus pedidos.' },
     ],
   },
   {

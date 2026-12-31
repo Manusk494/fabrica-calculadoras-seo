@@ -16,6 +16,14 @@ export function calculadorasRelacionadas(calc: Calculadora, todas: Calculadora[]
     return [...vertical, ...delPais].slice(0, 6);
   }
 
+  if (calc.categoria === 'E-commerce y Tiendas Online') {
+    const vertical = otras.filter((c) => c.categoria === calc.categoria);
+    const resto = otras.filter((c) => c.categoria !== calc.categoria);
+    const iva = resto.filter((c) => c.slug.endsWith('-iva'));
+    const delPais = resto.filter((c) => !c.slug.endsWith('-iva') && c.pais === calc.pais);
+    return [...vertical, ...iva, ...delPais].slice(0, 6);
+  }
+
   const mismoPais = priorizarCategoria(otras.filter((c) => c.pais === calc.pais));
   if (mismoPais.length >= 3) return mismoPais.slice(0, 6);
 
