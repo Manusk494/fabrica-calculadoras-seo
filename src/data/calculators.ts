@@ -1189,6 +1189,59 @@ export const calculadoras: Calculadora[] = [
     ],
   },
   {
+    slug: 'espana-cuota-autonomos',
+    pais: 'ES',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Cuota de autónomos por ingresos reales (España)',
+    tituloSeo: 'Cuota de autónomos 2027 por ingresos reales',
+    descripcion: 'Calcula tu cuota de autónomos 2027 según tus ingresos y gastos: tramo, base mínima y máxima y cuota mensual con el tipo del 31,60 %.',
+    vigencia: '2027 (revisado el 01/01/2027)',
+    campos: [
+      { id: 'ingresos', etiqueta: 'Ingresos del año sin IVA (EUR)', tipo: 'number', valor: 30000, min: 0, paso: 0.01 },
+      { id: 'gastos', etiqueta: 'Gastos deducibles del año, sin la cuota de autónomos (EUR)', tipo: 'number', valor: 6000, min: 0, paso: 0.01 },
+      { id: 'meses', etiqueta: 'Meses de alta en el año', tipo: 'number', valor: 12, min: 1, max: 12, paso: 1, ayuda: 'Los ingresos y gastos deben ser los de esos meses.' },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se calcula el rendimiento neto',
+        parrafos: [
+          'A los ingresos se restan los gastos deducibles, sin descontar la cuota de autónomos. Sobre el resultado se aplica una deducción del 7 % por gastos genéricos y se divide entre los meses de alta.',
+          'Ejemplo: 30.000 € de ingresos y 6.000 € de gastos dan 24.000 €. Menos el 7 % son 22.320 €, es decir, 1.860 € al mes: tramo general 5, con una cuota mínima de 382,09 €.',
+        ],
+      },
+      {
+        titulo: 'Tramos y tipos en 2027',
+        parrafos: [
+          'En 2027 se mantienen las tablas de 2025: tres tramos reducidos y doce generales. La base máxima de los tramos generales 11 y 12 sube a 5.341,20 €.',
+          'El tipo total es del 31,60 %: 28,30 % de contingencias comunes, 1,30 % de profesionales, 0,90 % de cese de actividad, 0,10 % de formación profesional y 1 % del Mecanismo de Equidad Intergeneracional (MEI).',
+          'A 1 de enero de 2027 la orden de cotización del año aún estaba en fase de proyecto. Se usan los tipos de la Orden de 2026, que el proyecto mantiene, y el MEI que fija la ley para 2027.',
+        ],
+      },
+      {
+        titulo: 'Qué no calcula',
+        parrafos: [
+          'Es para autónomos personas físicas en estimación directa. No cubre autónomos societarios, familiares colaboradores, estimación objetiva (módulos), pluriactividad, tarifa plana ni otras bonificaciones o reducciones.',
+          'El importe cargado por la Seguridad Social puede diferir en algún céntimo por el redondeo de cada concepto.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'BOE: Real Decreto-ley 46/2026 (cotización 2027)', url: 'https://www.boe.es/eli/es/rdl/2026/12/15/46' },
+      { nombre: 'BOE: convalidación del Real Decreto-ley 46/2026', url: 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27038' },
+      { nombre: 'BOE: Real Decreto-ley 13/2022 (tramos y bases)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2022-12482' },
+      { nombre: 'BOE: Ley General de la Seguridad Social, art. 308 y disposición transitoria 43.ª', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724' },
+      { nombre: 'BOE: Orden PJC/297/2026 (tipos de cotización)', url: 'https://www.boe.es/eli/es/o/2026/03/30/pjc297/dof/spa/pdf' },
+      { nombre: 'Seguridad Social: Boletín de Noticias RED 17/2026', url: 'https://www.seg-social.es/wps/wcm/connect/wss/1b455b3f-ad15-4c95-b583-814e80df4101/BNR_17_2026.pdf?MOD=AJPERES' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuál es la cuota mínima de autónomos en 2027?', respuesta: 'Sin bonificaciones, 206,53 € al mes en el primer tramo reducido (rendimientos de hasta 670 € mensuales). En el primer tramo general es de 300,51 €.' },
+      { pregunta: '¿Debo incluir el IVA en los ingresos?', respuesta: 'No. Introduce los ingresos y los gastos sin el IVA que repercutes o te deduces.' },
+      { pregunta: '¿Qué pasa si mis ingresos reales son distintos de los previstos?', respuesta: 'La cuota que pagas es provisional. Cuando Hacienda comunica tus rendimientos, la Seguridad Social regulariza las bases y las cuotas del año.' },
+      { pregunta: '¿Puedo cotizar por más de la base mínima?', respuesta: 'Sí, puedes elegir una base entre la mínima y la máxima de tu tramo. Una base mayor supone una cuota más alta.' },
+      { pregunta: '¿La calculadora aplica la tarifa plana?', respuesta: 'No. Para 2027 la cuota reducida del artículo 38 ter del Estatuto del trabajo autónomo es de 80 €, con requisitos propios. Consulta en la Seguridad Social si te corresponde.' },
+    ],
+  },
+  {
     slug: 'mexico-horas-extras',
     pais: 'MX',
     categoria: 'Salarios e Impuestos',

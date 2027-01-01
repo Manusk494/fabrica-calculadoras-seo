@@ -36,6 +36,7 @@ import { compararCanales, type Canal } from './ecommerce-tienda-propia-vs-market
 import { calcularCobroParaNeto } from './ecommerce-cuanto-cobrar-para-recibir-neto';
 import { calcularEnvioGratis } from './ecommerce-envio-gratis-ticket-minimo';
 import { calcularCetes } from './mexico-cetes-rendimiento';
+import { calcularCuotaAutonomos } from './espana-cuota-autonomos';
 
 export type Valores = Record<string, number | boolean>;
 export type Formato = 'moneda' | 'porcentaje' | 'numero';
@@ -877,6 +878,20 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         p('Rendimiento neto anualizado (365 días)', r.rendimientoNetoAnual),
       ],
       nota: 'Estimación con tasa constante. La retención de ISR es la de 2027 y no incluye el ajuste de la declaración anual.',
+    };
+  },
+  'espana-cuota-autonomos': (v) => {
+    const r = calcularCuotaAutonomos({ ingresos: n(v, 'ingresos'), gastos: n(v, 'gastos'), meses: n(v, 'meses') });
+    return {
+      principal: m('Cuota mensual mínima de tu tramo', r.cuotaMinima),
+      filas: [
+        m('Rendimiento neto mensual computable', r.rendimientoMensual),
+        m('Base de cotización mínima', r.baseMinima),
+        m('Base de cotización máxima', r.baseMaxima),
+        m('Cuota mensual máxima de tu tramo', r.cuotaMaxima),
+        m('Total en los meses de alta (cuota mínima)', r.totalPeriodo),
+      ],
+      nota: `Tramo ${r.tramo}, tipo del 31,60 %. La cuota es provisional y se regulariza con los datos de Hacienda. No incluye tarifa plana ni bonificaciones, y no sirve para societarios ni familiares colaboradores.`,
     };
   },
 };

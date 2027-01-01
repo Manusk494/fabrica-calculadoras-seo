@@ -34,4 +34,5 @@ export * from './ecommerce-tienda-propia-vs-marketplace';
 export * from './ecommerce-cuanto-cobrar-para-recibir-neto';
 export * from './ecommerce-envio-gratis-ticket-minimo';
 export * from './mexico-cetes-rendimiento';
+export * from './espana-cuota-autonomos';
 export * from './registry';
