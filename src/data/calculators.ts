@@ -1454,6 +1454,56 @@ export const calculadoras: Calculadora[] = [
     ],
   },
   {
+    slug: 'mexico-credito-hipotecario',
+    pais: 'MX',
+    categoria: 'Ahorro e Inversión',
+    titulo: 'Crédito hipotecario y tabla de amortización (México)',
+    tituloSeo: 'Calculadora de crédito hipotecario México 2027',
+    descripcion: 'Calcula el pago mensual de tu crédito hipotecario a tasa fija en México, los intereses totales y el saldo al cierre de cada año.',
+    vigencia: '2027 (tasa de referencia: Banxico, noviembre de 2026, 11.09 %)',
+    campos: [
+      { id: 'monto', etiqueta: 'Monto del crédito (MXN)', ayuda: 'El valor de la vivienda menos el enganche.', tipo: 'number', valor: 800000, min: 1000, max: 1000000000, paso: 1 },
+      { id: 'anios', etiqueta: 'Plazo (años)', tipo: 'number', valor: 15, min: 1, max: 30, paso: 1 },
+      { id: 'tasaAnual', etiqueta: 'Tasa de interés anual fija (%)', ayuda: 'El valor inicial es el promedio de Banxico. Usa la de tu oferta.', tipo: 'number', valor: 11.09, min: 0, max: 50, paso: 0.01 },
+      { id: 'comisionApertura', etiqueta: 'Comisión por apertura (%)', ayuda: 'Según tu oferta. Déjala en 0 si no aplica.', tipo: 'number', valor: 0, min: 0, max: 10, paso: 0.01 },
+      { id: 'segurosMensuales', etiqueta: 'Seguros y cargos por mes (MXN)', ayuda: 'Vida, daños y administración, según tu oferta.', tipo: 'number', valor: 0, min: 0, max: 1000000, paso: 0.01 },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se calcula el pago mensual',
+        parrafos: [
+          'Con tasa fija y pagos iguales, el pago es C · i / (1 − (1 + i)^−n), donde C es el monto del crédito, i la tasa anual dividida entre 12 y n el número de meses.',
+          'Al inicio la mayor parte del pago son intereses. Con cada mensualidad baja el saldo, los intereses disminuyen y aumenta el abono a capital.',
+        ],
+      },
+      {
+        titulo: 'Cómo leer la tabla de amortización',
+        parrafos: [
+          'El resultado desglosa la primera mensualidad y muestra el saldo que quedaría al cierre de cada año del crédito (cada 12 pagos).',
+          'Banxico reporta para noviembre de 2026 una tasa promedio simple de 11.09 % en hipotecas a tasa fija en pesos, con un mínimo de 9.00 % y un máximo de 21.13 %. La tasa que te ofrezcan depende de tu perfil y del banco.',
+        ],
+      },
+      {
+        titulo: 'Qué no incluye esta estimación',
+        parrafos: [
+          'No calcula el CAT ni incluye avalúo, gastos notariales, impuestos de la compraventa o pagos anticipados. Tampoco modela pagos crecientes, tasas variables ni los esquemas de Infonavit o Fovissste.',
+          'Los importes se calculan sin redondear cada mensualidad, por lo que la tabla de tu banco puede diferir en centavos o por el cómputo de días.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'Banco de México: tasas y CAT de créditos hipotecarios (cuadro CF303)', url: 'https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?sector=18&accion=consultarCuadro&idCuadro=CF303&locale=es' },
+      { nombre: 'Ley del ISR, artículo 151, fracción IV', url: 'https://www.gob.mx/cms/uploads/attachment/file/984909/LISR_ART_151_FRACCION_IV.pdf' },
+      { nombre: 'SAT: deducción de intereses de créditos hipotecarios', url: 'https://www.sat.gob.mx/minisitio/DeduccionesPersonales/creditos_hipotecarios.html' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuánto se paga al mes por un crédito de 800,000 pesos a 15 años?', respuesta: 'Con una tasa fija de 11.09 % son $9,138.04 al mes y $844,846.89 de intereses en total, sin seguros ni comisiones.' },
+      { pregunta: '¿Puedo deducir los intereses de mi hipoteca?', respuesta: 'Puedes deducir los intereses reales (los que exceden la inflación) de un crédito para tu casa habitación, si el monto total de los créditos por ese inmueble no supera 750,000 UDIs y cumples los demás requisitos.' },
+      { pregunta: '¿La deducción de intereses tiene un límite anual?', respuesta: 'Sí. El total de tus deducciones personales sujetas al límite general no puede exceder el menor entre cinco veces el valor anual de la UMA y el 15 % de tus ingresos totales.' },
+      { pregunta: '¿La tasa de interés es lo mismo que el CAT?', respuesta: 'No. El CAT (Costo Anual Total) suma a los intereses las comisiones, seguros y otros cargos, y sirve para comparar ofertas. Esta calculadora no lo calcula.' },
+    ],
+  },
+  {
     slug: 'ecommerce-precio-de-venta-margen',
     pais: 'UY',
     paisesAdicionales: ['AR', 'MX', 'CO', 'ES'],

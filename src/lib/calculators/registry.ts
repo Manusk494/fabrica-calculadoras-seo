@@ -37,6 +37,7 @@ import { calcularCobroParaNeto } from './ecommerce-cuanto-cobrar-para-recibir-ne
 import { calcularEnvioGratis } from './ecommerce-envio-gratis-ticket-minimo';
 import { calcularCetes } from './mexico-cetes-rendimiento';
 import { calcularCuotaAutonomos } from './espana-cuota-autonomos';
+import { calcularCreditoHipotecario } from './mexico-credito-hipotecario';
 
 export type Valores = Record<string, number | boolean>;
 export type Formato = 'moneda' | 'porcentaje' | 'numero';
@@ -892,6 +893,30 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         m('Total en los meses de alta (cuota mínima)', r.totalPeriodo),
       ],
       nota: `Tramo ${r.tramo}, tipo del 31,60 %. La cuota es provisional y se regulariza con los datos de Hacienda. No incluye tarifa plana ni bonificaciones, y no sirve para societarios ni familiares colaboradores.`,
+    };
+  },
+  'mexico-credito-hipotecario': (v) => {
+    const r = calcularCreditoHipotecario({
+      monto: n(v, 'monto'),
+      anios: n(v, 'anios'),
+      tasaAnual: n(v, 'tasaAnual'),
+      comisionApertura: n(v, 'comisionApertura'),
+      segurosMensuales: n(v, 'segurosMensuales'),
+    });
+    const [primero] = r.tabla;
+    return {
+      principal: m('Pago mensual con seguros y cargos', r.pagoConSeguros),
+      filas: [
+        m('Pago mensual de capital e intereses', r.pago),
+        m('Intereses del primer pago', primero.interes),
+        m('Abono a capital del primer pago', primero.capital),
+        m('Intereses totales', r.totalIntereses),
+        m('Comisión por apertura', r.comision),
+        m('Seguros y cargos en todo el plazo', r.totalSeguros),
+        m('Total a pagar', r.totalPagado),
+        ...r.resumenAnual.map((a) => m(`Saldo al cierre del año ${a.anio}`, a.saldo)),
+      ],
+      nota: 'Estimación con tasa fija. No es el CAT ni incluye avalúo, notario o impuestos.',
     };
   },
 };
