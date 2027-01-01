@@ -35,6 +35,7 @@ import { calcularRoas } from './ecommerce-roas-minimo-punto-equilibrio';
 import { compararCanales, type Canal } from './ecommerce-tienda-propia-vs-marketplace';
 import { calcularCobroParaNeto } from './ecommerce-cuanto-cobrar-para-recibir-neto';
 import { calcularEnvioGratis } from './ecommerce-envio-gratis-ticket-minimo';
+import { calcularCetes } from './mexico-cetes-rendimiento';
 
 export type Valores = Record<string, number | boolean>;
 export type Formato = 'moneda' | 'porcentaje' | 'numero';
@@ -855,6 +856,27 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
       nota: r.gananciaAntes < 0
         ? 'Atención: hoy cada pedido promedio ya deja pérdida; el mínimo solo mantiene ese mismo resultado.'
         : 'El ticket mínimo mantiene la ganancia por pedido que tenés hoy.',
+    };
+  },
+  'mexico-cetes-rendimiento': (v) => {
+    const r = calcularCetes({
+      monto: n(v, 'monto'), tasa: n(v, 'tasa'), dias: n(v, 'dias'),
+      reinvertir: Boolean(v.reinvertir),
+      cantidadPlazos: v.reinvertir ? n(v, 'cantidadPlazos') : 1,
+    });
+    return {
+      principal: m('Monto final neto', r.montoFinal),
+      filas: [
+        num('CETES comprados (primera inversión)', r.titulos),
+        m('Precio por CETE', r.precio),
+        m('Importe invertido (primera inversión)', r.invertido),
+        m('Remanente sin invertir (primera inversión)', r.remanente),
+        m(`Interés bruto en ${r.diasTotales} días`, r.interesBruto),
+        m('Retención de ISR', -r.retencion),
+        m('Ganancia neta', r.interesNeto),
+        p('Rendimiento neto anualizado (365 días)', r.rendimientoNetoAnual),
+      ],
+      nota: 'Estimación con tasa constante. La retención de ISR es la de 2027 y no incluye el ajuste de la declaración anual.',
     };
   },
 };

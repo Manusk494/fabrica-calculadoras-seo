@@ -33,4 +33,5 @@ export * from './ecommerce-roas-minimo-punto-equilibrio';
 export * from './ecommerce-tienda-propia-vs-marketplace';
 export * from './ecommerce-cuanto-cobrar-para-recibir-neto';
 export * from './ecommerce-envio-gratis-ticket-minimo';
+export * from './mexico-cetes-rendimiento';
 export * from './registry';

@@ -1358,6 +1358,49 @@ export const calculadoras: Calculadora[] = [
     ],
   },
   {
+    slug: 'mexico-cetes-rendimiento',
+    pais: 'MX',
+    categoria: 'Ahorro e Inversión',
+    titulo: 'Calculadora de rendimiento de CETES (México)',
+    tituloSeo: 'Rendimiento de CETES 2027: calculadora con ISR',
+    descripcion: 'Calcula cuánto ganas en CETES: títulos que compras, interés bruto, retención de ISR 2027, monto neto y reinversión.',
+    vigencia: '2027 (retención ISR 0.68 %; tasas de la subasta del 29/12/2026)',
+    campos: [
+      { id: 'monto', etiqueta: 'Monto a invertir (MXN)', tipo: 'number', valor: 10000, min: 0, paso: 1 },
+      { id: 'dias', etiqueta: 'Plazo', tipo: 'select', valor: 28, opciones: [{ valor: 28, texto: '28 días' }, { valor: 91, texto: '91 días' }, { valor: 182, texto: '182 días' }, { valor: 364, texto: '364 días' }] },
+      { id: 'tasa', etiqueta: 'Tasa de rendimiento anual (%)', tipo: 'number', valor: 6.5, min: 0, max: 100, paso: 0.01, ayuda: 'Cámbiala según el plazo. Subasta del 29/12/2026: 28 días 6.50 %, 91 días 6.56 %, 182 días 6.73 %. 364 días 7.03 % (subasta del 22/12/2026).' },
+      { id: 'reinvertir', etiqueta: 'Reinvertir al vencimiento', tipo: 'checkbox', valor: false },
+      { id: 'cantidadPlazos', etiqueta: 'Cantidad de inversiones (si reinviertes)', tipo: 'number', valor: 13, min: 1, max: 120, paso: 1, ayuda: '13 inversiones de 28 días suman 364 días.' },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se calcula el rendimiento de los CETES',
+        parrafos: [
+          'Los CETES se compran con descuento y al vencimiento pagan su valor nominal de $10. El precio es 10 / (1 + tasa × días / 360), según la descripción técnica de Banxico.',
+          'Solo se compran títulos completos: el dinero que no alcanza para otro CETE queda sin invertir. La ganancia bruta es la diferencia entre el valor nominal y lo que pagaste.',
+        ],
+      },
+      {
+        titulo: 'Retención de ISR en 2027',
+        parrafos: [
+          'La Ley de Ingresos de la Federación 2027 (art. 24) fija una retención anual de 0.68 % sobre el capital invertido, no sobre el interés. Aquí se prorratea por días sobre 365.',
+          'La retención es, en general, un pago provisional: tu impuesto definitivo depende del interés real (descontando inflación) y de tu declaración anual, que esta calculadora no estima.',
+          'Las tasas cambian en cada subasta. Al reinvertir se supone que la tasa y la retención se mantienen, así que es una proyección, sobre todo si pasa de 2027.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'Banxico: tasas de la subasta de CETES', url: 'https://www.banxico.org.mx/tipcamb/llenarTasasInteresAction.do?idioma=sp' },
+      { nombre: 'Banxico: descripción técnica de los CETES', url: 'https://www.banxico.org.mx/mercados/d/%7B0DE0044F-662D-09D2-C8B3-4F1A8E43655F%7D.pdf' },
+      { nombre: 'DOF: Ley de Ingresos de la Federación 2027, art. 24', url: 'https://dof.gob.mx/nota_detalle_popup.php?codigo=5803757' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuánto ISR retienen los CETES en 2027?', respuesta: 'La tasa de retención anual es de 0.68 % sobre el capital. Por ejemplo, $10,000 durante 28 días generan una retención de unos $5.22.' },
+      { pregunta: '¿Cuánto cuesta un CETE?', respuesta: 'Su valor nominal es de $10 y se compra por debajo de ese precio. Con 6.50 % a 28 días cuesta aproximadamente $9.95.' },
+      { pregunta: '¿La tasa de CETES es fija?', respuesta: 'Queda fija para tu título si lo conservas hasta el vencimiento, pero cambia en cada subasta. Al reinvertir puedes obtener una tasa distinta.' },
+    ],
+  },
+  {
     slug: 'ecommerce-precio-de-venta-margen',
     pais: 'UY',
     paisesAdicionales: ['AR', 'MX', 'CO', 'ES'],
