@@ -1504,6 +1504,61 @@ export const calculadoras: Calculadora[] = [
     ],
   },
   {
+    slug: 'espana-prestacion-desempleo',
+    pais: 'ES',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de prestación por desempleo (paro) en España',
+    tituloSeo: 'Calculadora del paro 2027: cuánto cobro y cuánto dura',
+    descripcion: 'Calcula tu paro en España en 2027: cuantía mensual, topes según hijos, duración según lo cotizado y descuento de la Seguridad Social.',
+    vigencia: '2027 (IPREM 600 €)',
+    campos: [
+      { id: 'baseReguladora', etiqueta: 'Base de cotización media mensual (EUR)', ayuda: 'Promedio de la base por desempleo de los últimos 180 días, sin horas extra. Aparece en tu nómina.', tipo: 'number', valor: 1800, min: 1, max: 100000, paso: 0.01 },
+      { id: 'diasCotizados', etiqueta: 'Días cotizados en los últimos 6 años', ayuda: 'Solo los que no hayas usado ya para otra prestación o subsidio.', tipo: 'number', valor: 1080, min: 0, max: 2192, paso: 1 },
+      { id: 'hijos', etiqueta: 'Hijos a cargo', tipo: 'number', valor: 0, min: 0, max: 20, paso: 1 },
+      { id: 'jornada', etiqueta: 'Jornada media de los últimos 180 días (%)', ayuda: '100 si trabajabas a jornada completa.', tipo: 'number', valor: 100, min: 1, max: 100, paso: 0.01 },
+    ],
+    secciones: [
+      {
+        titulo: 'Cuánto se cobra de paro',
+        parrafos: [
+          'La prestación es el 70 % de tu base reguladora durante los primeros 180 días y el 60 % a partir del día 181. La base reguladora es el promedio de las bases de cotización de los últimos 180 días, sin horas extraordinarias.',
+          'En 2027, a jornada completa, el máximo es de 1.225 € al mes sin hijos, 1.400 € con un hijo y 1.575 € con dos o más. El mínimo es de 560 € sin hijos y de 749 € con hijos. Con jornada parcial los topes se reducen en proporción.',
+        ],
+      },
+      {
+        titulo: 'Cuánto dura',
+        parrafos: [
+          'Depende de los días cotizados en los seis años anteriores: de 360 a 539 días dan derecho a 120 días de paro; después, cada 180 días cotizados suman 60 días de prestación, hasta un máximo de 720 días con 2.160 o más.',
+        ],
+      },
+      {
+        titulo: 'Descuentos',
+        parrafos: [
+          'El SEPE paga la cuota empresarial a la Seguridad Social y descuenta de tu prestación la tuya: 4,87 % de la base reguladora en 2027 (4,70 % de contingencias comunes más 0,17 % del Mecanismo de Equidad Intergeneracional). La web del SEPE todavía muestra un 4,85 %, que corresponde al mecanismo de 2026.',
+          'La retención de IRPF, cuando procede, se descuenta aparte y no está incluida.',
+        ],
+      },
+      {
+        titulo: 'Qué no contempla esta estimación',
+        parrafos: [
+          'Está pensada para quien pierde su empleo en el Régimen General. No cubre suspensiones o reducciones de jornada (ERTE), el sistema especial agrario, los subsidios, la compatibilidad con un trabajo ni la capitalización. Tampoco ajusta la cotización cuando tu base queda por debajo de la mínima de tu grupo.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'BOE: Ley General de la Seguridad Social (arts. 269, 270 y 273)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724' },
+      { nombre: 'SEPE: cuantías anuales', url: 'https://www.sepe.es/HomeSepe/prestaciones-desempleo/Cuantias-anuales.html' },
+      { nombre: 'SEPE: prestación contributiva', url: 'https://www.sepe.es/HomeSepe/prestaciones-desempleo/prestacion-contributiva/prestacion-contributiva-mas-de-un-anyo' },
+      { nombre: 'BOE: Orden de cotización 2026 (PJC/297/2026)', url: 'https://www.boe.es/boe/dias/2026/03/31/pdfs/BOE-A-2026-7296.pdf' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuánto tiempo tengo que haber cotizado para cobrar el paro?', respuesta: 'Al menos 360 días en los seis años anteriores a la situación legal de desempleo. Con menos, puede que tengas derecho a un subsidio.' },
+      { pregunta: '¿Cobro el paro si me voy voluntariamente?', respuesta: 'Por regla general no: la baja voluntaria no es situación legal de desempleo. Hay excepciones, como ciertas extinciones por modificación de condiciones o por incumplimiento de la empresa.' },
+      { pregunta: '¿Quiénes cuentan como hijos a cargo?', respuesta: 'Según el SEPE, los menores de 26 años o mayores con discapacidad, y menores acogidos, que convivan o dependan económicamente de ti y no ingresen más que el salario mínimo.' },
+      { pregunta: '¿El paro tributa en el IRPF?', respuesta: 'Sí. Es un rendimiento del trabajo. El SEPE aplica la retención según lo que prevea pagarte en el año.' },
+    ],
+  },
+  {
     slug: 'ecommerce-precio-de-venta-margen',
     pais: 'UY',
     paisesAdicionales: ['AR', 'MX', 'CO', 'ES'],

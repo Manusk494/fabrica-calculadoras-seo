@@ -38,6 +38,7 @@ import { calcularEnvioGratis } from './ecommerce-envio-gratis-ticket-minimo';
 import { calcularCetes } from './mexico-cetes-rendimiento';
 import { calcularCuotaAutonomos } from './espana-cuota-autonomos';
 import { calcularCreditoHipotecario } from './mexico-credito-hipotecario';
+import { calcularDesempleo } from './espana-prestacion-desempleo';
 
 export type Valores = Record<string, number | boolean>;
 export type Formato = 'moneda' | 'porcentaje' | 'numero';
@@ -917,6 +918,36 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         ...r.resumenAnual.map((a) => m(`Saldo al cierre del año ${a.anio}`, a.saldo)),
       ],
       nota: 'Estimación con tasa fija. No es el CAT ni incluye avalúo, notario o impuestos.',
+    };
+  },
+  'espana-prestacion-desempleo': (v) => {
+    const r = calcularDesempleo({
+      baseReguladora: n(v, 'baseReguladora'),
+      diasCotizados: n(v, 'diasCotizados'),
+      hijos: n(v, 'hijos'),
+      jornada: n(v, 'jornada'),
+    });
+    const hayDerecho = r.duracionDias > 0;
+    return {
+      principal: m('Paro mensual neto de cotización (primeros 180 días)', r.inicial.neto),
+      filas: [
+        num('Duración de la prestación (días)', r.duracionDias),
+        ...(hayDerecho ? [
+          m('Bruto mensual al 70 %', r.inicial.bruto),
+          m('Cotización a la Seguridad Social al mes', -r.inicial.cotizacion),
+        ] : []),
+        ...(r.posterior.dias > 0 ? [
+          m('Bruto mensual desde el día 181 (60 %)', r.posterior.bruto),
+          m('Neto de cotización desde el día 181', r.posterior.neto),
+        ] : []),
+        m('Tope mínimo mensual que te corresponde', r.minimo),
+        m('Tope máximo mensual que te corresponde', r.maximo),
+        m('Total bruto de toda la prestación', r.totalBruto),
+        m('Total neto de cotización', r.totalNeto),
+      ],
+      nota: hayDerecho
+        ? 'Importes antes de la retención de IRPF, que depende de tu situación. Estimación orientativa: la resolución la emite el SEPE.'
+        : 'Con menos de 360 días cotizados no hay prestación contributiva. Consulta en el SEPE si puedes pedir un subsidio.',
     };
   },
 };
