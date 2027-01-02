@@ -1136,6 +1136,58 @@ export const calculadoras: Calculadora[] = [
     ],
   },
   {
+    slug: 'uruguay-iva',
+    pais: 'UY',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Calculadora de IVA: 22 % y tasa mínima 10 % (Uruguay)',
+    tituloSeo: 'Calculadora de IVA Uruguay: 22 % y 10 %',
+    descripcion: 'Agrega o desglosa el IVA en Uruguay con la tasa básica del 22 % o la tasa mínima del 10 %.',
+    vigencia: '2027 (revisado el 02/01/2027)',
+    campos: [
+      { id: 'importe', etiqueta: 'Importe (UYU)', tipo: 'number', valor: 1000, min: 0, paso: 0.01 },
+      { id: 'tasa', etiqueta: 'Tasa de IVA', tipo: 'select', valor: 22, opciones: [
+        { valor: 22, texto: '22 % (básica)' },
+        { valor: 10, texto: '10 % (mínima)' },
+      ] },
+      { id: 'incluyeIva', etiqueta: 'El importe ya incluye IVA', tipo: 'checkbox', valor: false },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo agregar o desglosar el IVA',
+        parrafos: [
+          'Para agregarlo, multiplica el precio sin IVA por 0,22 (o 0,10) y suma el resultado. Con $ 1.000 a la tasa básica, el IVA es de $ 220 y el total de $ 1.220.',
+          'Para desglosarlo de un precio que ya lo incluye, divide entre 1,22 (o 1,10). Con $ 1.220 a la tasa básica, el precio sin IVA es de $ 1.000. No sirve restar el 22 % al total.',
+        ],
+      },
+      {
+        titulo: 'Qué tasa corresponde',
+        parrafos: [
+          'La tasa básica del 22 % es la regla general: se aplica a lo que no está exonerado ni incluido en la tasa mínima.',
+          'La tasa mínima del 10 % alcanza, entre otros, a algunos alimentos básicos (como el pan blanco común, la carne y el pescado frescos), los medicamentos, el hospedaje en hoteles, los servicios de salud prestados fuera de la relación de dependencia y el gasoil.',
+          'Cada caso tiene condiciones y excepciones: revisa los artículos 36 y 38 (exoneraciones) del Título 10 del Texto Ordenado de la DGI.',
+        ],
+      },
+      {
+        titulo: 'Qué no calcula',
+        parrafos: [
+          'No aplica rebajas de IVA por el medio de pago ni otros beneficios, y no calcula exoneraciones, retenciones, percepciones ni la liquidación del impuesto (IVA ventas menos IVA compras).',
+          'Redondea a centésimos sobre el importe total; una factura con varios conceptos puede diferir en algún centésimo.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'IMPO: Título 10 del T.O. DGI 2023, art. 34 (tasas)', url: 'https://www.impo.com.uy/bases/todgi2023/101-2024/34_T10' },
+      { nombre: 'IMPO: Título 10 del T.O. DGI 2023, art. 36 (tasa mínima)', url: 'https://www.impo.com.uy/bases/todgi2023/101-2024/36_T10' },
+      { nombre: 'DGI: bienes y servicios gravados a la tasa básica del 22 %', url: 'https://www.gub.uy/direccion-general-impositiva/comunicacion/publicaciones/son-bienes-servicios-gravados-tasa-basica-del-22' },
+    ],
+    faqs: [
+      { pregunta: '¿Cuánto es el IVA en Uruguay?', respuesta: 'La tasa básica es del 22 % y la tasa mínima del 10 %. Además, algunos bienes y servicios están exonerados.' },
+      { pregunta: '¿Cómo calculo el precio sin IVA?', respuesta: 'Divide el precio final entre 1,22 si lleva la tasa básica o entre 1,10 si lleva la tasa mínima.' },
+      { pregunta: '¿Qué productos pagan el 10 %?', respuesta: 'Entre otros, algunos alimentos básicos, los medicamentos, el hospedaje en hoteles, ciertos servicios de salud y el gasoil. La lista completa y sus condiciones están en el artículo 36 del Título 10.' },
+      { pregunta: '¿La calculadora incluye la rebaja por pagar con tarjeta?', respuesta: 'No. Calcula el IVA a la tasa del 22 % o del 10 %, sin rebajas por medio de pago.' },
+    ],
+  },
+  {
     slug: 'espana-iva',
     pais: 'ES',
     categoria: 'Salarios e Impuestos',

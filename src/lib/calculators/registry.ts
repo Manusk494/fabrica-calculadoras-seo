@@ -20,6 +20,7 @@ import { calcularHipoteca, type TipoInteres } from './espana-hipoteca';
 import { calcularIva } from './mexico-iva';
 import { calcularIvaArgentina } from './argentina-iva';
 import { calcularIvaEspana } from './espana-iva';
+import { calcularIvaUruguay } from './uruguay-iva';
 import { calcularHorasExtras } from './mexico-horas-extras';
 import { calcularMonotributo, ACTIVIDADES, CONDICIONES } from './argentina-monotributo';
 import { calcularDespidoUruguay } from './uruguay-despido-indemnizacion';
@@ -486,6 +487,16 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
       nota: r.tasa === 8
         ? 'La tasa de 8 % solo aplica si se cumplen los requisitos del estímulo fronterizo.'
         : undefined,
+    };
+  },
+  'uruguay-iva': (v) => {
+    const incluyeIva = Boolean(v.incluyeIva);
+    const r = calcularIvaUruguay({ importe: n(v, 'importe'), tasa: n(v, 'tasa'), incluyeIva });
+    const subtotal = m('Precio sin IVA', r.subtotal);
+    const total = m('Total con IVA', r.total);
+    return {
+      principal: incluyeIva ? subtotal : total,
+      filas: [incluyeIva ? total : subtotal, m(`IVA (${r.tasa} %)`, r.iva)],
     };
   },
   'argentina-iva': (v) => {

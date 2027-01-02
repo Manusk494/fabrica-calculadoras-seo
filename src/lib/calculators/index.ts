@@ -37,4 +37,5 @@ export * from './mexico-cetes-rendimiento';
 export * from './espana-cuota-autonomos';
 export * from './mexico-credito-hipotecario';
 export * from './espana-prestacion-desempleo';
+export * from './uruguay-iva';
 export * from './registry';
