@@ -1901,6 +1901,57 @@ export const calculadoras: Calculadora[] = [
     ],
   },
   {
+    slug: 'espana-paga-extra',
+    pais: 'ES',
+    categoria: 'Salarios e Impuestos',
+    titulo: 'Paga extra y prorrateo salarial (España)',
+    tituloSeo: 'Calculadora de paga extra y prorrateo España 2027',
+    descripcion: 'Calcula cuánto cobras de paga extra, tu nómina con las pagas prorrateadas en 12 meses, la parte ya generada y si llegas al SMI 2027.',
+    vigencia: '2027',
+    campos: [
+      { id: 'brutoAnual', etiqueta: 'Salario bruto anual (EUR)', ayuda: 'Incluidas las pagas extra.', tipo: 'number', valor: 28000, min: 0, paso: 1 },
+      { id: 'numeroExtras', etiqueta: 'Pagas extra al año', ayuda: 'El mínimo legal es 2; tu convenio puede fijar más.', tipo: 'select', valor: 2, opciones: [{ valor: 2, texto: '2 (14 pagas)' }, { valor: 3, texto: '3 (15 pagas)' }, { valor: 4, texto: '4 (16 pagas)' }] },
+      { id: 'prorrateadas', etiqueta: 'Cómo cobras las pagas extra', tipo: 'select', valor: 0, opciones: [{ valor: 0, texto: 'Aparte' }, { valor: 1, texto: 'Prorrateadas en 12 mensualidades' }] },
+      { id: 'devengo', etiqueta: 'Devengo de cada paga extra', ayuda: 'Lo fija tu convenio.', tipo: 'select', valor: 1, opciones: [{ valor: 1, texto: 'Anual' }, { valor: 2, texto: 'Semestral' }] },
+      { id: 'diasDevengados', etiqueta: 'Días generados de la próxima paga extra', ayuda: 'Días naturales desde que empezó su devengo.', tipo: 'number', valor: 90, min: 0, max: 366, paso: 1 },
+      { id: 'jornada', etiqueta: 'Jornada (%)', ayuda: '100 es jornada completa.', tipo: 'number', valor: 100, min: 1, max: 100, paso: 0.1 },
+    ],
+    secciones: [
+      {
+        titulo: 'Cómo se calcula la paga extra',
+        parrafos: [
+          'El Estatuto de los Trabajadores reconoce al menos dos pagas extraordinarias al año: una en Navidad y otra en el mes que fije el convenio o el acuerdo de empresa. El convenio también determina su cuantía.',
+          'Esta calculadora supone que cada paga extra equivale a una mensualidad: divide el bruto anual entre 14, 15 o 16. Si tu convenio paga solo el salario base u otra cantidad, el importe real será distinto.',
+        ],
+      },
+      {
+        titulo: 'Qué significa prorratear las pagas',
+        parrafos: [
+          'Si el convenio lo permite, las pagas extra se reparten en las doce mensualidades. Cobras más cada mes (el bruto anual entre 12) y no recibes ingresos adicionales en verano ni en Navidad. El total anual es el mismo.',
+          'Para la Seguridad Social las pagas extra se prorratean siempre en la base de cotización, las cobres cada mes o aparte.',
+        ],
+      },
+      {
+        titulo: 'Salario mínimo en 2027',
+        parrafos: [
+          'El SMI de 2027 es de 1.286 € al mes en 14 pagas, con un mínimo de 18.004 € brutos al año a jornada completa (unos 1.500,33 € al mes en 12 pagas). A jornada parcial se reduce en proporción.',
+          'La comparación usa el salario bruto anual en dinero que indiques. No descuenta IRPF ni cotizaciones, y no contempla las reglas de los contratos temporales de hasta 120 días ni del empleo del hogar.',
+        ],
+      },
+    ],
+    fuentes: [
+      { nombre: 'BOE: Estatuto de los Trabajadores, art. 31', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430' },
+      { nombre: 'BOE: Real Decreto 1013/2026, SMI 2027', url: 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24189' },
+      { nombre: 'BOE: Ley General de la Seguridad Social, art. 147', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724' },
+    ],
+    faqs: [
+      { pregunta: '¿Es obligatorio cobrar 14 pagas?', respuesta: 'Hay derecho a dos pagas extra al año, pero el convenio colectivo puede acordar que se prorrateen en las doce mensualidades.' },
+      { pregunta: '¿Gano menos si me prorratean las pagas?', respuesta: 'No en el total bruto anual: cambia el reparto. Con prorrateo cobras más cada mes y no hay pagas en verano ni en Navidad.' },
+      { pregunta: '¿Cobro la paga extra si dejo la empresa antes?', respuesta: 'Sí, la parte ya generada se incluye en el finiquito, salvo que ya la estuvieras cobrando prorrateada.' },
+      { pregunta: '¿El importe mostrado es neto?', respuesta: 'No. Es bruto: la empresa aplicará la retención de IRPF y las cotizaciones que correspondan.' },
+    ],
+  },
+  {
     slug: 'uruguay-cobro-exterior-usd',
     pais: 'UY',
     categoria: 'Freelance y Exterior',

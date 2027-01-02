@@ -40,6 +40,7 @@ import { calcularCetes } from './mexico-cetes-rendimiento';
 import { calcularCuotaAutonomos } from './espana-cuota-autonomos';
 import { calcularCreditoHipotecario } from './mexico-credito-hipotecario';
 import { calcularDesempleo } from './espana-prestacion-desempleo';
+import { calcularPagaExtra } from './espana-paga-extra';
 
 export type Valores = Record<string, number | boolean>;
 export type Formato = 'moneda' | 'porcentaje' | 'numero';
@@ -198,6 +199,33 @@ export const motores: Record<string, (v: Valores) => Resultado> = {
         m('Total de descuentos', r.totalDescuentos),
       ],
       nota: 'No incluye el IRPF del aguinaldo, que se liquida en el ajuste anual y puede reducir lo que cobrás en diciembre.',
+    };
+  },
+  'espana-paga-extra': (v) => {
+    const prorrateadas = n(v, 'prorrateadas') === 1;
+    const r = calcularPagaExtra({
+      brutoAnual: n(v, 'brutoAnual'),
+      numeroExtras: n(v, 'numeroExtras'),
+      prorrateadas,
+      devengo: n(v, 'devengo') as 1 | 2,
+      diasDevengados: n(v, 'diasDevengados'),
+      jornada: n(v, 'jornada'),
+    });
+    return {
+      principal: prorrateadas
+        ? m('Mensualidad con pagas prorrateadas', r.mensualidadProrrateada)
+        : m('Importe de cada paga extra', r.importePagaExtra),
+      filas: [
+        m('Mensualidad sin prorrateo', r.mensualidadSinProrrateo),
+        m('Parte de pagas extra por mes', r.prorrataMensual),
+        m('Mensualidad con prorrateo', r.mensualidadProrrateada),
+        m('Paga extra ya generada', r.extraAcumulada),
+        m('SMI anual según tu jornada', r.smiAnual),
+        m('Diferencia hasta el SMI', r.diferenciaHastaSmi),
+      ],
+      nota: r.diferenciaHastaSmi > 0
+        ? 'Importes brutos. Tu salario queda por debajo del SMI 2027 para esa jornada; revisa tu caso.'
+        : 'Importes brutos. Supone que cada paga extra equivale a una mensualidad; tu convenio puede fijar otra cuantía.',
     };
   },
   'espana-finiquito': (v) => {
